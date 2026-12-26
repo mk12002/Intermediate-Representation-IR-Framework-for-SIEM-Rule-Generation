@@ -22,6 +22,11 @@ _NEG = {"!=": "==", "!~": "=~", "!in": "in", "!in~": "in~", "!has": "has", "!con
         "!startswith_cs": "startswith_cs", "!endswith_cs": "endswith_cs"}
 _EQ = {"==", "=~", "in", "in~"}
 DIR = "C:\\Windows\\System32\\"
+# Values without a folder that path columns really hold. "System", "-" and
+# "<unknown process>" were observed in the OTRF Security-Datasets recordings;
+# the rest are the other kernel processes that have no image file.
+PSEUDO = {"system", "-", "<unknown process>", "registry", "memcompression", "memory compression", "secure system",
+          "idle", "system idle process", "vmmem"}
 
 
 def _ip(v: str) -> bool:
@@ -41,6 +46,14 @@ def _one(shape: dict, op: str, v) -> tuple[str, str | None]:
         op = op[:-3]
     if s == "win_path":
         sep = "\\" in v or "/" in v
+        if v.lower() in PSEUDO:
+            return LIVE, v
+        # A Windows path never contains "*": written as a wildcard, it is
+        # compared literally. A full path never ends in a separator either.
+        if "*" in v and op in _EQ | {"startswith", "endswith", "contains"}:
+            return DEAD, None
+        if op in _EQ | {"endswith"} and v[-1] in "\\/":
+            return DEAD, None
         if op in _EQ:
             return (LIVE, v) if sep else (DEAD, None)
         if op == "startswith":
@@ -53,7 +66,7 @@ def _one(shape: dict, op: str, v) -> tuple[str, str | None]:
             return LIVE, (v if re.match(r"^[A-Za-z]:\\", v) else DIR + v.strip("\\"))
         return UNKNOWN, None
     if s == "basename":
-        if "\\" in v:
+        if "\\" in v or ("*" in v and op in _EQ | {"startswith", "endswith", "contains"}):
             return DEAD, None
         return LIVE, v
     if s == "hash":

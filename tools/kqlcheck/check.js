@@ -123,7 +123,7 @@ function analyze(kql) {
           col: col.Name, op: OPS[k], wrap, neg, disj,
           schemaCol: !!owner, table: owner ? owner.Name : null,
           values: right ? literals(right) : null,
-          text: n.toString().trim().slice(0, 300),
+          text: n.toString().trim().slice(0, 300), start: n.TextStart, end: n.End,
         });
       }
     }

@@ -1,0 +1,1522 @@
+[
+ {
+  "rule_id": "cbb9e3d1-2386-4e59-912e-62f1484f7a89",
+  "nl": "Conhost Spawned By Uncommon Parent Process. Detects when the Console Window Host (conhost.exe) process is spawned by an uncommon parent process, which could be indicative of potential code injection activity.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\conhost.exe\" and ((ParentProcessName endswith \"\\\\explorer.exe\" or ParentProcessName endswith \"\\\\lsass.exe\" or ParentProcessName endswith \"\\\\regsvr32.exe\" or ParentProcessName endswith \"\\\\rundll32.exe\" or ParentProcessName endswith \"\\\\services.exe\" or ParentProcessName endswith \"\\\\smss.exe\" or ParentProcessName endswith \"\\\\spoolsv.exe\" or ParentProcessName endswith \"\\\\svchost.exe\" or ParentProcessName endswith \"\\\\userinit.exe\" or ParentProcessName endswith \"\\\\wininit.exe\" or ParentProcessName endswith \"\\\\winlogon.exe\") or (ActingProcessName endswith \"\\\\explorer.exe\" or ActingProcessName endswith \"\\\\lsass.exe\" or ActingProcessName endswith \"\\\\regsvr32.exe\" or ActingProcessName endswith \"\\\\rundll32.exe\" or ActingProcessName endswith \"\\\\services.exe\" or ActingProcessName endswith \"\\\\smss.exe\" or ActingProcessName endswith \"\\\\spoolsv.exe\" or ActingProcessName endswith \"\\\\svchost.exe\" or ActingProcessName endswith \"\\\\userinit.exe\" or ActingProcessName endswith \"\\\\wininit.exe\" or ActingProcessName endswith \"\\\\winlogon.exe\"))) and (not((ActingProcessCommandLine contains \"-k apphost -s AppHostSvc\" or ActingProcessCommandLine contains \"-k imgsvc\" or ActingProcessCommandLine contains \"-k localService -p -s RemoteRegistry\" or ActingProcessCommandLine contains \"-k LocalSystemNetworkRestricted -p -s NgcSvc\" or ActingProcessCommandLine contains \"-k NetSvcs -p -s NcaSvc\" or ActingProcessCommandLine contains \"-k netsvcs -p -s NetSetupSvc\" or ActingProcessCommandLine contains \"-k netsvcs -p -s wlidsvc\" or ActingProcessCommandLine contains \"-k NetworkService -p -s DoSvc\" or ActingProcessCommandLine contains \"-k wsappx -p -s AppXSvc\" or ActingProcessCommandLine contains \"-k wsappx -p -s ClipSVC\" or ActingProcessCommandLine contains \"-k wusvcs -p -s WaaSMedicSvc\"))) and (not((ActingProcessCommandLine contains \"C:\\\\Program Files (x86)\\\\Dropbox\\\\Client\\\\\" or ActingProcessCommandLine contains \"C:\\\\Program Files\\\\Dropbox\\\\Client\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Tim Rauch, Elastic (idea)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+  "nl": "Cloudflared Portable Execution. Detects the execution of the \"cloudflared\" binary from a non standard location.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\cloudflared.exe\" and (not((TargetProcessName contains \":\\\\Program Files (x86)\\\\cloudflared\\\\\" or TargetProcessName contains \":\\\\Program Files\\\\cloudflared\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "90fb5e62-ca1f-4e22-b42e-cc521874c938",
+  "nl": "Suspicious Shells Spawn by Java Utility Keytool. Detects suspicious shell spawn from Java utility keytool process (e.g. adselfservice plus exploitation)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\keytool.exe\" or ActingProcessName endswith \"\\\\keytool.exe\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\sh.exe\" or TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\whoami.exe\" or TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\scrcons.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\hh.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\forfiles.exe\" or TargetProcessName endswith \"\\\\scriptrunner.exe\" or TargetProcessName endswith \"\\\\mftrace.exe\" or TargetProcessName endswith \"\\\\AppVLP.exe\" or TargetProcessName endswith \"\\\\systeminfo.exe\" or TargetProcessName endswith \"\\\\reg.exe\" or TargetProcessName endswith \"\\\\query.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Andreas Hunkeler (@Karneades)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "395907ee-96e5-4666-af2e-2ca91688e151",
+  "nl": "Wab Execution From Non Default Location. Detects execution of wab.exe (Windows Contacts) and Wabmig.exe (Microsoft Address Book Import Tool) from non default locations as seen with bumblebee activity",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\wab.exe\" or TargetProcessName endswith \"\\\\wabmig.exe\") and (not((TargetProcessName startswith \"C:\\\\Windows\\\\WinSxS\\\\\" or TargetProcessName startswith \"C:\\\\Program Files\\\\Windows Mail\\\\\" or TargetProcessName startswith \"C:\\\\Program Files (x86)\\\\Windows Mail\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "80e1f67a-4596-4351-98f5-a9c3efabac95",
+  "nl": "Suspicious Scheduled Task Write to System32 Tasks. Detects the creation of tasks from processes executed from suspicious locations",
+  "gt": "imFileEvent\n| where TargetFileName contains \"\\\\Windows\\\\System32\\\\Tasks\" and (TargetFilePath contains \"\\\\AppData\\\\\" or TargetFilePath contains \"C:\\\\PerfLogs\" or TargetFilePath contains \"\\\\Windows\\\\System32\\\\config\\\\systemprofile\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f53714ec-5077-420e-ad20-907ff9bb2958",
+  "nl": "Forfiles.EXE Child Process Masquerading. Detects the execution of \"forfiles\" from a non-default location, in order to potentially spawn a custom \"cmd.exe\" from the current working directory.",
+  "gt": "imProcessCreate\n| where ((ActingProcessCommandLine endswith \".exe\" or ActingProcessCommandLine endswith \".exe\\\"\") and TargetProcessName endswith \"\\\\cmd.exe\" and TargetProcessCommandLine startswith \"/c echo \\\"\") and (not((((ParentProcessName contains \":\\\\Windows\\\\System32\\\\\" or ParentProcessName contains \":\\\\Windows\\\\SysWOW64\\\\\") or (ActingProcessName contains \":\\\\Windows\\\\System32\\\\\" or ActingProcessName contains \":\\\\Windows\\\\SysWOW64\\\\\")) and (ParentProcessName endswith \"\\\\forfiles.exe\" or ActingProcessName endswith \"\\\\forfiles.exe\") and (TargetProcessName contains \":\\\\Windows\\\\System32\\\\\" or TargetProcessName contains \":\\\\Windows\\\\SysWOW64\\\\\") and TargetProcessName endswith \"\\\\cmd.exe\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), Anish Bogati",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e1e0b7d7-e10b-4ee4-ac49-a4bda05d320d",
+  "nl": "File Encryption/Decryption Via Gpg4win From Suspicious Locations. Detects usage of Gpg4win to encrypt/decrypt files located in potentially suspicious locations.",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\gpg.exe\" or TargetProcessName endswith \"\\\\gpg2.exe\") or TargetProcessFileProduct =~ \"GNU Privacy Guard (GnuPG)\" or TargetProcessFileDescription =~ \"GnuPG’s OpenPGP tool\") and TargetProcessCommandLine contains \"-passphrase\" and (TargetProcessCommandLine contains \":\\\\PerfLogs\\\\\" or TargetProcessCommandLine contains \":\\\\Temp\\\\\" or TargetProcessCommandLine contains \":\\\\Users\\\\Public\\\\\" or TargetProcessCommandLine contains \":\\\\Windows\\\\Temp\\\\\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), X__Junior (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "6f4191bb-912b-48a8-9ce7-682769541e6d",
+  "nl": "Suspicious Msiexec Execute Arbitrary DLL. Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.\nMsiexec.exe is the command-line utility for the Windows Installer and is thus commonly associated with executing installation packages (.msi)",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\msiexec.exe\" and (TargetProcessCommandLine contains \" -Y\" or TargetProcessCommandLine contains \" /Y\" or TargetProcessCommandLine contains \" –Y\" or TargetProcessCommandLine contains \" —Y\" or TargetProcessCommandLine contains \" ―Y\")) and (not((TargetProcessCommandLine contains \"\\\\MsiExec.exe\\\" /Y \\\"C:\\\\Program Files\\\\\" or TargetProcessCommandLine contains \"\\\\MsiExec.exe\\\" /Y \\\"C:\\\\Program Files (x86)\\\\\" or TargetProcessCommandLine contains \"\\\\MsiExec.exe\\\" /Y \\\"C:\\\\Windows\\\\System32\\\\\" or TargetProcessCommandLine contains \"\\\\MsiExec.exe\\\" /Y \\\"C:\\\\Windows\\\\SysWOW64\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "396f6630-f3ac-44e3-bfc8-1b161bc00c4e",
+  "nl": "Suspicious Child Process Of Wermgr.EXE. Detects suspicious Windows Error Reporting manager (wermgr.exe) child process",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\wermgr.exe\" or ActingProcessName endswith \"\\\\wermgr.exe\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\ipconfig.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\net.exe\" or TargetProcessName endswith \"\\\\net1.exe\" or TargetProcessName endswith \"\\\\netstat.exe\" or TargetProcessName endswith \"\\\\nslookup.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\systeminfo.exe\" or TargetProcessName endswith \"\\\\whoami.exe\" or TargetProcessName endswith \"\\\\wscript.exe\")) and (not((TargetProcessName endswith \"\\\\rundll32.exe\" and (TargetProcessCommandLine contains \"C:\\\\Windows\\\\system32\\\\WerConCpl.dll\" and TargetProcessCommandLine contains \"LaunchErcApp \") and (TargetProcessCommandLine contains \"-queuereporting\" or TargetProcessCommandLine contains \"-responsepester\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "589ac73f-8e12-409c-964e-31a2f5775ae2",
+  "nl": "HackTool - WSASS Execution. Detects execution of WSASS, a tool used to dump LSASS memory on Windows systems by leveraging WER's\n(Windows Error Reporting) WerFaultSecure.EXE to bypass PPL (Protected Process Light) protections.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\wsass.exe\" or TargetProcessIMPHASH startswith \"32F5095C9BBDCACF28FD4060EB4DFC42\" or TargetProcessCommandLine matches regex \"(?i)\\\\.exe[\\\\\\\"\\\\']?\\\\s+[^\\\\\\\"]{0,64}werfaultsecure\\\\.exe[\\\\\\\"\\\\']?\\\\s+\\\\d{2,10}\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d5eb7432-fda4-4bba-a37f-ffa74d9ed639",
+  "nl": "Serpent Backdoor Payload Execution Via Scheduled Task. Detects post exploitation execution technique of the Serpent backdoor.\nAccording to Proofpoint, one of the commands that the backdoor ran was via creating a temporary scheduled task using an unusual method.\nIt creates a fictitious windows event and a trigger in which once the event is created, it executes the payload.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\") and (TargetProcessCommandLine contains \"[System/EventID=\" and TargetProcessCommandLine contains \"/create\" and TargetProcessCommandLine contains \"/delete\" and TargetProcessCommandLine contains \"/ec\" and TargetProcessCommandLine contains \"/so\" and TargetProcessCommandLine contains \"/tn run\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "835e75bf-4bfd-47a4-b8a6-b766cac8bcb7",
+  "nl": "Uncommon Child Process Of Setres.EXE. Detects uncommon child process of Setres.EXE.\nSetres.EXE is a Windows server only process and tool that can be used to set the screen resolution.\nIt can potentially be abused in order to launch any arbitrary file with a name containing the word \"choice\" from the current execution path.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\setres.exe\" or ActingProcessName endswith \"\\\\setres.exe\") and TargetProcessName contains \"\\\\choice\") and (not((TargetProcessName endswith \"C:\\\\Windows\\\\System32\\\\choice.exe\" or TargetProcessName endswith \"C:\\\\Windows\\\\SysWOW64\\\\choice.exe\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@gott_cyber, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "883835a7-df45-43e4-bf1d-4268768afda4",
+  "nl": "Regedit as Trusted Installer. Detects a regedit started with TrustedInstaller privileges or by ProcessHacker.exe",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\regedit.exe\" and ((ParentProcessName endswith \"\\\\TrustedInstaller.exe\" or ParentProcessName endswith \"\\\\ProcessHacker.exe\") or (ActingProcessName endswith \"\\\\TrustedInstaller.exe\" or ActingProcessName endswith \"\\\\ProcessHacker.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1bf0ba65-9a39-42a2-9271-31d31bf2f0bf",
+  "nl": "Pikabot Fake DLL Extension Execution Via Rundll32.EXE. Detects specific process tree behavior linked to \"rundll32\" executions, wherein the associated DLL lacks a common \".dll\" extension, often signaling potential Pikabot activity.",
+  "gt": "imProcessCreate\n| where (((ParentProcessName endswith \"\\\\cmd.exe\" or ParentProcessName endswith \"\\\\cscript.exe\" or ParentProcessName endswith \"\\\\mshta.exe\" or ParentProcessName endswith \"\\\\powershell.exe\" or ParentProcessName endswith \"\\\\pwsh.exe\" or ParentProcessName endswith \"\\\\regsvr32.exe\" or ParentProcessName endswith \"\\\\wscript.exe\") or (ActingProcessName endswith \"\\\\cmd.exe\" or ActingProcessName endswith \"\\\\cscript.exe\" or ActingProcessName endswith \"\\\\mshta.exe\" or ActingProcessName endswith \"\\\\powershell.exe\" or ActingProcessName endswith \"\\\\pwsh.exe\" or ActingProcessName endswith \"\\\\regsvr32.exe\" or ActingProcessName endswith \"\\\\wscript.exe\")) and TargetProcessName endswith \"\\\\rundll32.exe\" and (TargetProcessCommandLine contains \":\\\\ProgramData\\\\\" or TargetProcessCommandLine contains \":\\\\Users\\\\Public\\\\\" or TargetProcessCommandLine contains \":\\\\Windows\\\\Installer\\\\\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\\")) and (not(((TargetProcessCommandLine contains \".cpl \" or TargetProcessCommandLine contains \".cpl,\" or TargetProcessCommandLine contains \".dll \" or TargetProcessCommandLine contains \".dll,\" or TargetProcessCommandLine contains \".inf \" or TargetProcessCommandLine contains \".inf,\") or (TargetProcessCommandLine endswith \".cpl\" or TargetProcessCommandLine endswith \".cpl\\\"\" or TargetProcessCommandLine endswith \".dll\" or TargetProcessCommandLine endswith \".dll\\\"\" or TargetProcessCommandLine endswith \".inf\" or TargetProcessCommandLine endswith \".inf\\\"\" or TargetProcessCommandLine endswith \".cpl'\" or TargetProcessCommandLine endswith \".dll'\" or TargetProcessCommandLine endswith \".inf'\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "fcdf69e5-a3d3-452a-9724-26f2308bf2b1",
+  "nl": "Phishing Pattern ISO in Archive. Detects cases in which an ISO files is opend within an archiver like 7Zip or Winrar, which is a sign of phishing as threat actors put small ISO files in archives as email attachments to bypass certain filters and protective measures (mark of web)",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\Winrar.exe\" or ParentProcessName endswith \"\\\\7zFM.exe\" or ParentProcessName endswith \"\\\\peazip.exe\") or (ActingProcessName endswith \"\\\\Winrar.exe\" or ActingProcessName endswith \"\\\\7zFM.exe\" or ActingProcessName endswith \"\\\\peazip.exe\")) and (TargetProcessName endswith \"\\\\isoburn.exe\" or TargetProcessName endswith \"\\\\PowerISO.exe\" or TargetProcessName endswith \"\\\\ImgBurn.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "0058b9e5-bcd7-40d4-9205-95ca5a16d7b2",
+  "nl": "UAC Bypass Using Windows Media Player - Process. Detects the pattern of UAC Bypass using Windows Media Player osksupport.dll (UACMe 32)",
+  "gt": "imProcessCreate\n| where (TargetProcessName =~ \"C:\\\\Program Files\\\\Windows Media Player\\\\osk.exe\" or (TargetProcessName =~ \"C:\\\\Windows\\\\System32\\\\cmd.exe\" and ActingProcessCommandLine =~ \"\\\"C:\\\\Windows\\\\system32\\\\mmc.exe\\\" \\\"C:\\\\Windows\\\\system32\\\\eventvwr.msc\\\" /s\")) and (TargetProcessIntegrityLevel in~ (\"High\", \"System\", \"S-1-16-16384\", \"S-1-16-12288\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Christian Burkard (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "11b1ed55-154d-4e82-8ad7-83739298f720",
+  "nl": "NTDS.DIT Creation By Uncommon Process. Detects creation of a file named \"ntds.dit\" (Active Directory Database) by an uncommon process or a process located in a suspicious directory",
+  "gt": "imFileEvent\n| where TargetFileName endswith \"\\\\ntds.dit\" and ((TargetFilePath endswith \"\\\\cmd.exe\" or TargetFilePath endswith \"\\\\cscript.exe\" or TargetFilePath endswith \"\\\\mshta.exe\" or TargetFilePath endswith \"\\\\powershell.exe\" or TargetFilePath endswith \"\\\\pwsh.exe\" or TargetFilePath endswith \"\\\\regsvr32.exe\" or TargetFilePath endswith \"\\\\rundll32.exe\" or TargetFilePath endswith \"\\\\wscript.exe\" or TargetFilePath endswith \"\\\\wsl.exe\" or TargetFilePath endswith \"\\\\wt.exe\") or (TargetFilePath contains \"\\\\AppData\\\\\" or TargetFilePath contains \"\\\\Temp\\\\\" or TargetFilePath contains \"\\\\Public\\\\\" or TargetFilePath contains \"\\\\PerfLogs\\\\\"))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d5866ddf-ce8f-4aea-b28e-d96485a20d3d",
+  "nl": "Files With System Process Name In Unsuspected Locations. Detects the creation of an executable with a system process name in folders other than the system ones (System32, SysWOW64, etc.).\nIt is highly recommended to perform an initial baseline before using this rule in production.",
+  "gt": "imFileEvent\n| where (TargetFileName endswith \"\\\\AtBroker.exe\" or TargetFileName endswith \"\\\\audiodg.exe\" or TargetFileName endswith \"\\\\backgroundTaskHost.exe\" or TargetFileName endswith \"\\\\bcdedit.exe\" or TargetFileName endswith \"\\\\bitsadmin.exe\" or TargetFileName endswith \"\\\\cmdl32.exe\" or TargetFileName endswith \"\\\\cmstp.exe\" or TargetFileName endswith \"\\\\conhost.exe\" or TargetFileName endswith \"\\\\csrss.exe\" or TargetFileName endswith \"\\\\dasHost.exe\" or TargetFileName endswith \"\\\\dfrgui.exe\" or TargetFileName endswith \"\\\\dllhost.exe\" or TargetFileName endswith \"\\\\dwm.exe\" or TargetFileName endswith \"\\\\eventcreate.exe\" or TargetFileName endswith \"\\\\eventvwr.exe\" or TargetFileName endswith \"\\\\explorer.exe\" or TargetFileName endswith \"\\\\extrac32.exe\" or TargetFileName endswith \"\\\\fontdrvhost.exe\" or TargetFileName endswith \"\\\\fsquirt.exe\" or TargetFileName endswith \"\\\\ipconfig.exe\" or TargetFileName endswith \"\\\\iscsicli.exe\" or TargetFileName endswith \"\\\\iscsicpl.exe\" or TargetFileName endswith \"\\\\logman.exe\" or TargetFileName endswith \"\\\\LogonUI.exe\" or TargetFileName endswith \"\\\\LsaIso.exe\" or TargetFileName endswith \"\\\\lsass.exe\" or TargetFileName endswith \"\\\\lsm.exe\" or TargetFileName endswith \"\\\\msiexec.exe\" or TargetFileName endswith \"\\\\msinfo32.exe\" or TargetFileName endswith \"\\\\mstsc.exe\" or TargetFileName endswith \"\\\\nbtstat.exe\" or TargetFileName endswith \"\\\\odbcconf.exe\" or TargetFileName endswith \"\\\\powershell.exe\" or TargetFileName endswith \"\\\\pwsh.exe\" or TargetFileName endswith \"\\\\regini.exe\" or TargetFileName endswith \"\\\\regsvr32.exe\" or TargetFileName endswith \"\\\\rundll32.exe\" or TargetFileName endswith \"\\\\RuntimeBroker.exe\" or TargetFileName endswith \"\\\\schtasks.exe\" or TargetFileName endswith \"\\\\SearchFilterHost.exe\" or TargetFileName endswith \"\\\\SearchIndexer.exe\" or TargetFileName endswith \"\\\\SearchProtocolHost.exe\" or TargetFileName endswith \"\\\\SecurityHealthService.exe\" or TargetFileName endswith \"\\\\SecurityHealthSystray.exe\" or TargetFileName endswith \"\\\\services.exe\" or TargetFileName endswith \"\\\\ShellAppRuntime.exe\" or TargetFileName endswith \"\\\\sihost.exe\" or TargetFileName endswith \"\\\\smartscreen.exe\" or TargetFileName endswith \"\\\\smss.exe\" or TargetFileName endswith \"\\\\spoolsv.exe\" or TargetFileName endswith \"\\\\svchost.exe\" or TargetFileName endswith \"\\\\SystemSettingsBroker.exe\" or TargetFileName endswith \"\\\\taskhost.exe\" or TargetFileName endswith \"\\\\taskhostw.exe\" or TargetFileName endswith \"\\\\Taskmgr.exe\" or TargetFileName endswith \"\\\\TiWorker.exe\" or TargetFileName endswith \"\\\\vssadmin.exe\" or TargetFileName endswith \"\\\\w32tm.exe\" or TargetFileName endswith \"\\\\WerFault.exe\" or TargetFileName endswith \"\\\\WerFaultSecure.exe\" or TargetFileName endswith \"\\\\wermgr.exe\" or TargetFileName endswith \"\\\\wevtutil.exe\" or TargetFileName endswith \"\\\\wininit.exe\" or TargetFileName endswith \"\\\\winlogon.exe\" or TargetFileName endswith \"\\\\winrshost.exe\" or TargetFileName endswith \"\\\\WinRTNetMUAHostServer.exe\" or TargetFileName endswith \"\\\\wlanext.exe\" or TargetFileName endswith \"\\\\wlrmdr.exe\" or TargetFileName endswith \"\\\\WmiPrvSE.exe\" or TargetFileName endswith \"\\\\wslhost.exe\" or TargetFileName endswith \"\\\\WSReset.exe\" or TargetFileName endswith \"\\\\WUDFHost.exe\" or TargetFileName endswith \"\\\\WWAHost.exe\") and (not(((TargetFileName contains \"C:\\\\$WINDOWS.~BT\\\\\" or TargetFileName contains \"C:\\\\$WinREAgent\\\\\" or TargetFileName contains \"C:\\\\Windows\\\\SoftwareDistribution\\\\\" or TargetFileName contains \"C:\\\\Windows\\\\System32\\\\\" or TargetFileName contains \"C:\\\\Windows\\\\SysWOW64\\\\\" or TargetFileName contains \"C:\\\\Windows\\\\WinSxS\\\\\" or TargetFileName contains \"C:\\\\Windows\\\\uus\\\\\") or ((TargetFilePath endswith \"\\\\TiWorker.exe\" or TargetFilePath endswith \"\\\\wuaucltcore.exe\") and TargetFileName startswith \"C:\\\\Windows\\\\Temp\\\\\") or ((TargetFilePath endswith \"C:\\\\Windows\\\\system32\\\\svchost.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\SysWOW64\\\\svchost.exe\") and (TargetFileName contains \"C:\\\\Program Files\\\\WindowsApps\\\\\" or TargetFileName contains \"C:\\\\Program Files (x86)\\\\WindowsApps\\\\\" or TargetFileName contains \"\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\\")) or (TargetFilePath in~ (\"C:\\\\Windows\\\\System32\\\\wuauclt.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\wuauclt.exe\", \"C:\\\\Windows\\\\UUS\\\\arm64\\\\wuaucltcore.exe\")) or TargetFileName endswith \"C:\\\\Windows\\\\explorer.exe\" or ((TargetFilePath endswith \"C:\\\\WINDOWS\\\\system32\\\\msiexec.exe\" or TargetFilePath endswith \"C:\\\\WINDOWS\\\\SysWOW64\\\\msiexec.exe\") and (TargetFileName startswith \"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" or TargetFileName startswith \"C:\\\\Program Files\\\\PowerShell\\\\7-preview\\\\pwsh.exe\" or TargetFileName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShellPreview\\\\\")) or (TargetFileName contains \"C:\\\\Windows\\\\System32\\\\SecurityHealth\\\\\" and TargetFileName endswith \"\\\\SecurityHealthSystray.exe\" and TargetFilePath endswith \"\\\\SecurityHealthSetup.exe\"))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Sander Wiebing, Tim Shelton, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7aa7009a-28b9-4344-8c1f-159489a390df",
+  "nl": "HackTool - Windows Credential Editor (WCE) Execution. Detects the use of Windows Credential Editor (WCE), a popular post-exploitation tool used to extract plaintext passwords, hash, PIN code and Kerberos tickets from memory.\nIt is often used by threat actors for credential dumping and lateral movement within compromised networks.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\WCE.exe\" or TargetProcessName endswith \"\\\\WCE64.exe\") or (TargetProcessIMPHASH startswith \"136F0A8572C058A96436C82E541E4C41\" or TargetProcessIMPHASH startswith \"589657C64DDE88533186C39F82FA1F50\" or TargetProcessIMPHASH startswith \"6BFE09EFCB4FFDE061EBDBAFC4DB84CF\" or TargetProcessIMPHASH startswith \"7D490037BF450877E6D0287BDCFF8D2E\" or TargetProcessIMPHASH startswith \"8AB93B061287C79F3088C5BC7E7D97ED\" or TargetProcessIMPHASH startswith \"A53A02B997935FD8EEDCB5F7ABAB9B9F\" or TargetProcessIMPHASH startswith \"BA434A7A729EEC20E136CA4C32D6C740\" or TargetProcessIMPHASH startswith \"BD1D1547DA13C0FCB6C15E86217D5EB8\" or TargetProcessIMPHASH startswith \"E96A73C7BF33A464C510EDE582318BF2\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4ac47ed3-44c2-4b1f-9d51-bf46e8914126",
+  "nl": "TrustedPath UAC Bypass Pattern. Detects indicators of a UAC bypass method by mocking directories",
+  "gt": "imProcessCreate\n| where TargetProcessName contains \"C:\\\\Windows \\\\System32\\\\\" or TargetProcessName contains \"C:\\\\Windows \\\\SysWOW64\\\\\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "933f0bb5-0681-4fe7-8a17-4e6cccbaac44",
+  "nl": "Potential Notepad++ CVE-2025-49144 Exploitation. Detects potential exploitation of CVE-2025-49144, a local privilege escalation vulnerability in Notepad++ installers (v8.8.1 and prior) where the installer calls regsvr32.exe without specifying the full path.\nThis allows an attacker to execute arbitrary code with elevated privileges by placing a malicious regsvr32.exe alongside this Legitimate Notepad++ installer.\nThe vulnerability is triggered when the installer attempts to register the NppShell.dll file, which is a component of Notepad++.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\regsvr32.exe\" and TargetProcessCommandLine startswith \"regsvr32 /s\" and TargetProcessCommandLine contains \"\\\\contextMenu\\\\NppShell.dll\") and (not((TargetProcessName in~ (\"C:\\\\Windows\\\\System32\\\\regsvr32.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\regsvr32.exe\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "53207cc2-0745-4c19-bc72-80be1cc16b3f",
+  "nl": "Potential CVE-2023-21554 QueueJumper Exploitation. Detects potential exploitation of CVE-2023-21554 (dubbed QueueJumper)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\Windows\\\\System32\\\\mqsvc.exe\" or ActingProcessName endswith \"\\\\Windows\\\\System32\\\\mqsvc.exe\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\wsl.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e99375eb-3ee0-407a-9f90-79569cc6a01c",
+  "nl": "Kalambur Backdoor Curl TOR SOCKS Proxy Execution. Detects the execution of the \"curl.exe\" command, referencing \"SOCKS\" and \".onion\" domains, which could be indicative of Kalambur backdoor activity.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\curl.exe\" and (TargetProcessCommandLine contains \"socks5h://\" or TargetProcessCommandLine contains \"socks5://\" or TargetProcessCommandLine contains \"socks4a://\") and TargetProcessCommandLine contains \".onion\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Arda Buyukkaya (EclecticIQ)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1d2de8a6-4803-4fde-b85b-f58f3aa7a705",
+  "nl": "Potentially Suspicious WDAC Policy File Creation. Detects suspicious Windows Defender Application Control (WDAC) policy file creation from abnormal processes that could be abused by attacker to block EDR/AV components while allowing their own malicious code to run on the system.",
+  "gt": "imFileEvent\n| where TargetFileName contains \"\\\\Windows\\\\System32\\\\CodeIntegrity\\\\\" and (not(((TargetFilePath endswith \"\\\\Microsoft.ConfigurationManagement.exe\" or TargetFilePath endswith \"\\\\WDAC Wizard.exe\" or TargetFilePath endswith \"C:\\\\Program Files\\\\PowerShell\\\\7-preview\\\\pwsh.exe\" or TargetFilePath endswith \"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\System32\\\\dllhost.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell_ise.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\SysWOW64\\\\dllhost.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell_ise.exe\" or TargetFilePath endswith \"C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\") or ((ActingProcessCommandLine contains \"ConvertFrom-CIPolicy -XmlFilePath\" and ActingProcessCommandLine contains \"-BinaryFilePath \") or ActingProcessCommandLine contains \"CiTool --update-policy\" or (ActingProcessCommandLine contains \"Copy-Item -Path\" and ActingProcessCommandLine contains \"-Destination\")) or TargetFilePath =~ \"System\" or TargetFilePath =~ \"C:\\\\Windows\\\\System32\\\\wuauclt.exe\" or (TargetFilePath in~ (\"C:\\\\Windows\\\\UUS\\\\arm64\\\\wuaucltcore.exe\", \"C:\\\\Windows\\\\UUS\\\\Packages\\\\Preview\\\\arm64\\\\wuaucltcore.exe\")))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "X__Junior",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "8202070f-edeb-4d31-a010-a26c72ac5600",
+  "nl": "Suspicious Process By Web Server Process. Detects potentially suspicious processes being spawned by a web server process which could be the result of a successfully placed web shell or exploitation",
+  "gt": "imProcessCreate\n| where (((ParentProcessName endswith \"\\\\caddy.exe\" or ParentProcessName endswith \"\\\\httpd.exe\" or ParentProcessName endswith \"\\\\nginx.exe\" or ParentProcessName endswith \"\\\\php-cgi.exe\" or ParentProcessName endswith \"\\\\php.exe\" or ParentProcessName endswith \"\\\\tomcat.exe\" or ParentProcessName endswith \"\\\\UMWorkerProcess.exe\" or ParentProcessName endswith \"\\\\w3wp.exe\" or ParentProcessName endswith \"\\\\ws_TomcatService.exe\") or (ActingProcessName endswith \"\\\\caddy.exe\" or ActingProcessName endswith \"\\\\httpd.exe\" or ActingProcessName endswith \"\\\\nginx.exe\" or ActingProcessName endswith \"\\\\php-cgi.exe\" or ActingProcessName endswith \"\\\\php.exe\" or ActingProcessName endswith \"\\\\tomcat.exe\" or ActingProcessName endswith \"\\\\UMWorkerProcess.exe\" or ActingProcessName endswith \"\\\\w3wp.exe\" or ActingProcessName endswith \"\\\\ws_TomcatService.exe\")) or (((ParentProcessName endswith \"\\\\java.exe\" or ParentProcessName endswith \"\\\\javaw.exe\") or (ActingProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\javaw.exe\")) and ((ParentProcessName contains \"-tomcat-\" or ParentProcessName contains \"\\\\tomcat\") or (ActingProcessName contains \"-tomcat-\" or ActingProcessName contains \"\\\\tomcat\"))) or (((ParentProcessName endswith \"\\\\java.exe\" or ParentProcessName endswith \"\\\\javaw.exe\") or (ActingProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\javaw.exe\")) and (ActingProcessCommandLine contains \"CATALINA_HOME\" or ActingProcessCommandLine contains \"catalina.home\" or ActingProcessCommandLine contains \"catalina.jar\"))) and (TargetProcessName endswith \"\\\\arp.exe\" or TargetProcessName endswith \"\\\\at.exe\" or TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\dsget.exe\" or TargetProcessName endswith \"\\\\hostname.exe\" or TargetProcessName endswith \"\\\\nbtstat.exe\" or TargetProcessName endswith \"\\\\net.exe\" or TargetProcessName endswith \"\\\\net1.exe\" or TargetProcessName endswith \"\\\\netdom.exe\" or TargetProcessName endswith \"\\\\netsh.exe\" or TargetProcessName endswith \"\\\\nltest.exe\" or TargetProcessName endswith \"\\\\ntdsutil.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\qprocess.exe\" or TargetProcessName endswith \"\\\\query.exe\" or TargetProcessName endswith \"\\\\qwinsta.exe\" or TargetProcessName endswith \"\\\\reg.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\sc.exe\" or TargetProcessName endswith \"\\\\sh.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\wusa.exe\") and (not((((ParentProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\java.exe\") and TargetProcessCommandLine endswith \"Windows\\\\system32\\\\cmd.exe /c C:\\\\ManageEngine\\\\ADManager \\\"Plus\\\\ES\\\\bin\\\\elasticsearch.bat -Enode.name=RMP-NODE1 -pelasticsearch-pid.txt\") or ((ParentProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\java.exe\") and (TargetProcessCommandLine contains \"sc query\" and TargetProcessCommandLine contains \"ADManager Plus\")))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Thomas Patzke, Florian Roth (Nextron Systems), Zach Stanford @svch0st, Tim Shelton, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "eee00933-a761-4cd0-be70-c42fe91731e7",
+  "nl": "Arbitrary File Download Via GfxDownloadWrapper.EXE. Detects execution of GfxDownloadWrapper.exe with a URL as an argument to download file.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\GfxDownloadWrapper.exe\" and (TargetProcessCommandLine contains \"http://\" or TargetProcessCommandLine contains \"https://\")) and (not(TargetProcessCommandLine contains \"https://gameplayapi.intel.com/\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Victor Sergeev, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a4e3d776-f12e-42c2-8510-9e6ed1f43ec3",
+  "nl": "Unusual Child Process of dns.exe. Detects an unexpected process spawning from dns.exe which may indicate activity related to remote code execution or other forms of exploitation as seen in CVE-2020-1350 (SigRed)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\dns.exe\" or ActingProcessName endswith \"\\\\dns.exe\") and (not(TargetProcessName endswith \"\\\\conhost.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Tim Rauch, Elastic (idea)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "58f4ea09-0fc2-4520-ba18-b85c540b0eaf",
+  "nl": "Suspicious Serv-U Process Pattern. Detects a suspicious process pattern which could be a sign of an exploited Serv-U service",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\Serv-U.exe\" or ActingProcessName endswith \"\\\\Serv-U.exe\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\sh.exe\" or TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\forfiles.exe\" or TargetProcessName endswith \"\\\\scriptrunner.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "3215aa19-f060-4332-86d5-5602511f3ca8",
+  "nl": "Suspicious LNK Double Extension File Created. Detects the creation of files with an \"LNK\" as a second extension. This is sometimes used by malware as a method to abuse the fact that Windows hides the \"LNK\" extension by default.",
+  "gt": "imFileEvent\n| where (TargetFileName endswith \".lnk\" and (TargetFileName contains \".doc.\" or TargetFileName contains \".docx.\" or TargetFileName contains \".jpg.\" or TargetFileName contains \".pdf.\" or TargetFileName contains \".ppt.\" or TargetFileName contains \".pptx.\" or TargetFileName contains \".xls.\" or TargetFileName contains \".xlsx.\")) and (not(TargetFileName contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Windows\\\\Recent\\\\\")) and (not((((TargetFilePath endswith \"\\\\excel.exe\" or TargetFilePath endswith \"\\\\powerpnt.exe\" or TargetFilePath endswith \"\\\\winword.exe\") and TargetFileName contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Office\\\\Recent\\\\\") or (TargetFilePath endswith \"\\\\excel.exe\" and TargetFileName contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Excel\") or (TargetFilePath endswith \"\\\\powerpnt.exe\" and TargetFileName contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\PowerPoint\") or (TargetFilePath endswith \"\\\\winword.exe\" and TargetFileName contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\"))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a4eaf250-7dc1-4842-862a-5e71cd59a167",
+  "nl": "Suspicious RazerInstaller Explorer Subprocess. Detects a explorer.exe sub process of the RazerInstaller software which can be invoked from the installer to select a different installation folder but can also be exploited to escalate privileges to LOCAL SYSTEM",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\RazerInstaller.exe\" or ActingProcessName endswith \"\\\\RazerInstaller.exe\") and (TargetProcessIntegrityLevel in~ (\"System\", \"S-1-16-16384\"))) and (not(TargetProcessName startswith \"C:\\\\Windows\\\\Installer\\\\Razer\\\\Installer\\\\\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Maxime Thiebaut",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4627c6ae-6899-46e2-aa0c-6ebcb1becd19",
+  "nl": "HackTool - Impacket Tools Execution. Detects the execution of different compiled Windows binaries of the impacket toolset (based on names or part of their names - could lead to false positives)",
+  "gt": "imProcessCreate\n| where (TargetProcessName contains \"\\\\goldenPac\" or TargetProcessName contains \"\\\\karmaSMB\" or TargetProcessName contains \"\\\\kintercept\" or TargetProcessName contains \"\\\\ntlmrelayx\" or TargetProcessName contains \"\\\\rpcdump\" or TargetProcessName contains \"\\\\samrdump\" or TargetProcessName contains \"\\\\secretsdump\" or TargetProcessName contains \"\\\\smbexec\" or TargetProcessName contains \"\\\\smbrelayx\" or TargetProcessName contains \"\\\\wmiexec\" or TargetProcessName contains \"\\\\wmipersist\") or (TargetProcessName endswith \"\\\\atexec_windows.exe\" or TargetProcessName endswith \"\\\\dcomexec_windows.exe\" or TargetProcessName endswith \"\\\\dpapi_windows.exe\" or TargetProcessName endswith \"\\\\findDelegation_windows.exe\" or TargetProcessName endswith \"\\\\GetADUsers_windows.exe\" or TargetProcessName endswith \"\\\\GetNPUsers_windows.exe\" or TargetProcessName endswith \"\\\\getPac_windows.exe\" or TargetProcessName endswith \"\\\\getST_windows.exe\" or TargetProcessName endswith \"\\\\getTGT_windows.exe\" or TargetProcessName endswith \"\\\\GetUserSPNs_windows.exe\" or TargetProcessName endswith \"\\\\ifmap_windows.exe\" or TargetProcessName endswith \"\\\\mimikatz_windows.exe\" or TargetProcessName endswith \"\\\\netview_windows.exe\" or TargetProcessName endswith \"\\\\nmapAnswerMachine_windows.exe\" or TargetProcessName endswith \"\\\\opdump_windows.exe\" or TargetProcessName endswith \"\\\\psexec_windows.exe\" or TargetProcessName endswith \"\\\\rdp_check_windows.exe\" or TargetProcessName endswith \"\\\\sambaPipe_windows.exe\" or TargetProcessName endswith \"\\\\smbclient_windows.exe\" or TargetProcessName endswith \"\\\\smbserver_windows.exe\" or TargetProcessName endswith \"\\\\sniff_windows.exe\" or TargetProcessName endswith \"\\\\sniffer_windows.exe\" or TargetProcessName endswith \"\\\\split_windows.exe\" or TargetProcessName endswith \"\\\\ticketer_windows.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "09576804-7a05-458e-a817-eb718ca91f54",
+  "nl": "Suspicious PowerShell IEX Execution Patterns. Detects suspicious ways to run Invoke-Execution using IEX alias",
+  "gt": "imProcessCreate\n| where (((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \" | iex;\" or TargetProcessCommandLine contains \" | iex \" or TargetProcessCommandLine contains \" | iex}\" or TargetProcessCommandLine contains \" | IEX ;\" or TargetProcessCommandLine contains \" | IEX -Error\" or TargetProcessCommandLine contains \" | IEX (new\" or TargetProcessCommandLine contains \");IEX \")) and (TargetProcessCommandLine contains \"::FromBase64String\" or TargetProcessCommandLine contains \".GetString([System.Convert]::\")) or (TargetProcessCommandLine contains \")|iex;$\" or TargetProcessCommandLine contains \");iex($\" or TargetProcessCommandLine contains \");iex $\" or TargetProcessCommandLine contains \" | IEX | \" or TargetProcessCommandLine contains \" | iex\\\\\\\"\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+  "nl": "Suspicious File Creation Activity From Fake Recycle.Bin Folder. Detects file write event from/to a fake recycle bin folder that is often used as a staging directory for malware",
+  "gt": "imFileEvent\n| where (TargetFilePath contains \"RECYCLERS.BIN\\\\\" or TargetFilePath contains \"RECYCLER.BIN\\\\\") or (TargetFileName contains \"RECYCLERS.BIN\\\\\" or TargetFileName contains \"RECYCLER.BIN\\\\\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "X__Junior (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "ab37a6ec-6068-432b-a64e-2c7bf95b1d22",
+  "nl": "Scripting/CommandLine Process Spawned Regsvr32. Detects various command line and scripting engines/processes such as \"PowerShell\", \"Wscript\", \"Cmd\", etc. spawning a \"regsvr32\" instance.",
+  "gt": "imProcessCreate\n| where (((ParentProcessName endswith \"\\\\cmd.exe\" or ParentProcessName endswith \"\\\\cscript.exe\" or ParentProcessName endswith \"\\\\mshta.exe\" or ParentProcessName endswith \"\\\\powershell_ise.exe\" or ParentProcessName endswith \"\\\\powershell.exe\" or ParentProcessName endswith \"\\\\pwsh.exe\" or ParentProcessName endswith \"\\\\wscript.exe\") or (ActingProcessName endswith \"\\\\cmd.exe\" or ActingProcessName endswith \"\\\\cscript.exe\" or ActingProcessName endswith \"\\\\mshta.exe\" or ActingProcessName endswith \"\\\\powershell_ise.exe\" or ActingProcessName endswith \"\\\\powershell.exe\" or ActingProcessName endswith \"\\\\pwsh.exe\" or ActingProcessName endswith \"\\\\wscript.exe\")) and TargetProcessName endswith \"\\\\regsvr32.exe\") and (not(((ParentProcessName =~ \"C:\\\\Windows\\\\System32\\\\cmd.exe\" or ActingProcessName =~ \"C:\\\\Windows\\\\System32\\\\cmd.exe\") and TargetProcessCommandLine endswith \" /s C:\\\\Windows\\\\System32\\\\RpcProxy\\\\RpcProxy.dll\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "117d3d3a-755c-4a61-b23e-9171146d094c",
+  "nl": "Suspicious Outlook Macro Created. Detects the creation of a macro file for Outlook.",
+  "gt": "imFileEvent\n| where TargetFileName endswith \"\\\\Microsoft\\\\Outlook\\\\VbaProject.OTM\" and (not(TargetFilePath endswith \"\\\\outlook.exe\"))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "74a2b202-73e0-4693-9a3a-9d36146d0775",
+  "nl": "Remote Access Tool - MeshAgent Command Execution via MeshCentral. Detects the use of MeshAgent to execute commands on the target host, particularly when threat actors might abuse it to execute commands directly.\nMeshAgent can execute commands on the target host by leveraging win-console to obscure their activities and win-dispatcher to run malicious code through IPC with child processes.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\meshagent.exe\" or ActingProcessName endswith \"\\\\meshagent.exe\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@Kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "8823e85d-31d8-473e-b7f4-92da070f0fc6",
+  "nl": "Suspicious ShellExec_RunDLL Call Via Ordinal. Detects suspicious call to the \"ShellExec_RunDLL\" exported function of SHELL32.DLL through the ordinal number to launch other commands.\nAdversary might only use the ordinal number in order to bypass existing detection that alert on usage of ShellExec_RunDLL on CommandLine.",
+  "gt": "imProcessCreate\n| where (ActingProcessCommandLine contains \"SHELL32.DLL\" and (ActingProcessCommandLine contains \"#568\" or ActingProcessCommandLine contains \"#570\" or ActingProcessCommandLine contains \"#572\" or ActingProcessCommandLine contains \"#576\")) and (((ActingProcessCommandLine contains \"comspec\" or ActingProcessCommandLine contains \"iex\" or ActingProcessCommandLine contains \"Invoke-\" or ActingProcessCommandLine contains \"msiexec\" or ActingProcessCommandLine contains \"odbcconf\" or ActingProcessCommandLine contains \"regsvr32\") or (ActingProcessCommandLine contains \"\\\\Desktop\\\\\" or ActingProcessCommandLine contains \"\\\\ProgramData\\\\\" or ActingProcessCommandLine contains \"\\\\Temp\\\\\" or ActingProcessCommandLine contains \"\\\\Users\\\\Public\\\\\")) or (TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\curl.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\msxsl.exe\" or TargetProcessName endswith \"\\\\odbcconf.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "34746e8c-5fb8-415a-b135-0abc167e912a",
+  "nl": "WinSxS Executable File Creation By Non-System Process. Detects the creation of binaries in the WinSxS folder by non-system processes",
+  "gt": "imFileEvent\n| where (TargetFileName startswith \"C:\\\\Windows\\\\WinSxS\\\\\" and TargetFileName endswith \".exe\") and (not((TargetFilePath startswith \"C:\\\\Windows\\\\Systems32\\\\\" or TargetFilePath startswith \"C:\\\\Windows\\\\SysWOW64\\\\\" or TargetFilePath startswith \"C:\\\\Windows\\\\WinSxS\\\\\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "28a452f3-786c-4fd8-b8f2-bddbe9d616d1",
+  "nl": "Creation of WerFault.exe/Wer.dll in Unusual Folder. Detects the creation of a file named \"WerFault.exe\" or \"wer.dll\" in an uncommon folder, which could be a sign of WerFault DLL hijacking.",
+  "gt": "imFileEvent\n| where (TargetFileName endswith \"\\\\WerFault.exe\" or TargetFileName endswith \"\\\\wer.dll\") and (not(((TargetFileName startswith \"C:\\\\Windows\\\\SoftwareDistribution\\\\\" or TargetFileName startswith \"C:\\\\Windows\\\\System32\\\\\" or TargetFileName startswith \"C:\\\\Windows\\\\SysWOW64\\\\\" or TargetFileName startswith \"C:\\\\Windows\\\\WinSxS\\\\\" or TargetFileName startswith \"C:\\\\Windows\\\\UUS\\\\\") or TargetFilePath endswith \"\\\\wuaucltcore.exe\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7638e5fe-600c-4289-a968-f49dd537ec7d",
+  "nl": "HackTool - NetExec Execution. Detects execution of the hacktool NetExec.\nNetExec (formerly CrackMapExec) is a widely used post-exploitation tool designed for Active Directory penetration testing and network enumeration\nIn enterprise environments, the use of NetExec is considered suspicious or potentially malicious because it enables attackers to enumerate hosts, exploit network services, and move laterally across systems.\nThreat actors and red teams commonly use NetExec to identify vulnerable systems, harvest credentials, and execute commands remotely.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\nxc.exe\" and (TargetProcessCommandLine contains \" ftp \" or TargetProcessCommandLine contains \" ldap \" or TargetProcessCommandLine contains \" mssql \" or TargetProcessCommandLine contains \" nfs \" or TargetProcessCommandLine contains \" rdp \" or TargetProcessCommandLine contains \" smb \" or TargetProcessCommandLine contains \" ssh \" or TargetProcessCommandLine contains \" vnc \" or TargetProcessCommandLine contains \" winrm \" or TargetProcessCommandLine contains \" wmi \")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Chirag Damani",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "c3d76afc-93df-461e-8e67-9b2bad3f2ac4",
+  "nl": "File Explorer Folder Opened Using Explorer Folder Shortcut Via Shell. Detects the initial execution of \"cmd.exe\" which spawns \"explorer.exe\" with the appropriate command line arguments for opening the \"My Computer\" folder.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\cmd.exe\" or ParentProcessName endswith \"\\\\powershell.exe\" or ParentProcessName endswith \"\\\\pwsh.exe\") or (ActingProcessName endswith \"\\\\cmd.exe\" or ActingProcessName endswith \"\\\\powershell.exe\" or ActingProcessName endswith \"\\\\pwsh.exe\")) and TargetProcessName endswith \"\\\\explorer.exe\" and TargetProcessCommandLine contains \"shell:mycomputerfolder\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@Kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "729ce0ea-5d8f-4769-9762-e35de441586d",
+  "nl": "MpiExec Lolbin. Detects a certain command line flag combination used by mpiexec.exe LOLBIN from HPC pack that can be used to execute any other binary",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\mpiexec.exe\" or TargetProcessIMPHASH startswith \"d8b52ef6aaa3a81501bdfff9dbb96217\") and (TargetProcessCommandLine contains \" /n 1 \" or TargetProcessCommandLine contains \" -n 1 \")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "074e0ded-6ced-4ebd-8b4d-53f55908119d",
+  "nl": "AWL Bypass with Winrm.vbs and Malicious WsmPty.xsl/WsmTxt.xsl. Detects execution of attacker-controlled WsmPty.xsl or WsmTxt.xsl via winrm.vbs and copied cscript.exe (can be renamed)",
+  "gt": "imProcessCreate\n| where TargetProcessCommandLine contains \"winrm\" and ((TargetProcessCommandLine contains \"format:pretty\" or TargetProcessCommandLine contains \"format:\\\"pretty\\\"\" or TargetProcessCommandLine contains \"format:\\\"text\\\"\" or TargetProcessCommandLine contains \"format:text\") and (not((TargetProcessName startswith \"C:\\\\Windows\\\\System32\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\SysWOW64\\\\\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Julia Fomina, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+  "nl": "Suspicious File Drop by Exchange. Detects suspicious file type dropped by an Exchange component in IIS",
+  "gt": "imFileEvent\n| where (TargetFilePath endswith \"\\\\w3wp.exe\" and ActingProcessCommandLine contains \"MSExchange\") and (TargetFileName endswith \".aspx\" or TargetFileName endswith \".asp\" or TargetFileName endswith \".ashx\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".bat\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".vbs\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4bc90587-e6ca-4b41-be0b-ed4d04e4ed0c",
+  "nl": "Suspicious Velociraptor Child Process. Detects the suspicious use of the Velociraptor DFIR tool to execute other tools or download additional payloads, as seen in a campaign where it was abused for remote access and to stage further attacks.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\Velociraptor.exe\" or ActingProcessName endswith \"\\\\Velociraptor.exe\") and ((TargetProcessCommandLine contains \"code.exe\" and TargetProcessCommandLine contains \"tunnel\" and TargetProcessCommandLine contains \"--accept-server-license-terms\") or (TargetProcessCommandLine contains \"msiexec\" and TargetProcessCommandLine contains \"/i\" and TargetProcessCommandLine contains \"http\") or ((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \"Invoke-WebRequest \" or TargetProcessCommandLine contains \"IWR \" or TargetProcessCommandLine contains \".DownloadFile\" or TargetProcessCommandLine contains \".DownloadString\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f0540f7e-2db3-4432-b9e0-3965486744bc",
+  "nl": "Legitimate Application Dropped Executable. Detects LOLBINs and applications that should not legitimately drop executable or executable-equivalent files to disk.\nThis may indicate malware staging, process injection, or abuse of a trusted binary for payload delivery.",
+  "gt": "imFileEvent\n| where (TargetFilePath endswith \"\\\\eqnedt32.exe\" or TargetFilePath endswith \"\\\\wordpad.exe\" or TargetFilePath endswith \"\\\\wordview.exe\" or TargetFilePath endswith \"\\\\certutil.exe\" or TargetFilePath endswith \"\\\\certoc.exe\" or TargetFilePath endswith \"\\\\CertReq.exe\" or TargetFilePath endswith \"\\\\Desktopimgdownldr.exe\" or TargetFilePath endswith \"\\\\esentutl.exe\" or TargetFilePath endswith \"\\\\mshta.exe\" or TargetFilePath endswith \"\\\\AcroRd32.exe\" or TargetFilePath endswith \"\\\\RdrCEF.exe\" or TargetFilePath endswith \"\\\\hh.exe\" or TargetFilePath endswith \"\\\\finger.exe\") and (TargetFileName endswith \".com\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".jar\" or TargetFileName endswith \".ocx\" or TargetFileName endswith \".pyc\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113, Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1327381e-6ab0-4f38-b583-4c1b8346a56b",
+  "nl": "Potential Command Line Path Traversal Evasion Attempt. Detects potential evasion or obfuscation attempts using bogus path traversal via the commandline",
+  "gt": "imProcessCreate\n| where ((TargetProcessName contains \"\\\\Windows\\\\\" and (TargetProcessCommandLine contains \"\\\\..\\\\Windows\\\\\" or TargetProcessCommandLine contains \"\\\\..\\\\System32\\\\\" or TargetProcessCommandLine contains \"\\\\..\\\\..\\\\\")) or TargetProcessCommandLine contains \".exe\\\\..\\\\\") and (not((TargetProcessCommandLine contains \"\\\\Google\\\\Drive\\\\googledrivesync.exe\\\\..\\\\\" or TargetProcessCommandLine contains \"\\\\Citrix\\\\Virtual Smart Card\\\\Citrix.Authentication.VirtualSmartcard.Launcher.exe\\\\..\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Christian Burkard (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "74a12f18-505c-4114-8d0b-8448dd5485c6",
+  "nl": "PUA - Nimgrab Execution. Detects the usage of nimgrab, a tool bundled with the Nim programming framework and used for downloading files.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\nimgrab.exe\" or (TargetProcessMD5 startswith \"2DD44C3C29D667F5C0EF5F9D7C7FFB8B\" or TargetProcessSHA256 startswith \"F266609E91985F0FE3E31C5E8FAEEEC4FFA5E0322D8B6F15FE69F4C5165B9559\" or TargetProcessIMPHASH startswith \"C07FDDD21D123EA9B3A08EEF44AAAC45\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4ede543c-e098-43d9-a28f-dd784a13132f",
+  "nl": "WinRAR Execution in Non-Standard Folder. Detects a suspicious WinRAR execution in a folder which is not the default installation folder",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\rar.exe\" or TargetProcessName endswith \"\\\\winrar.exe\") or (TargetProcessFileDescription in~ (\"Command line RAR\", \"WinRAR\"))) and (not((TargetProcessName endswith \"\\\\UnRAR.exe\" or (TargetProcessName contains \":\\\\Program Files (x86)\\\\WinRAR\\\\\" or TargetProcessName contains \":\\\\Program Files\\\\WinRAR\\\\\")))) and (not(TargetProcessName contains \":\\\\Windows\\\\Temp\\\\\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Tigzy",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "646bc99f-6682-4b47-a73a-17b1b64c9d34",
+  "nl": "Execute Files with Msdeploy.exe. Detects file execution using the msdeploy.exe lolbin",
+  "gt": "imProcessCreate\n| where (TargetProcessCommandLine contains \"verb:sync\" and TargetProcessCommandLine contains \"-source:RunCommand\" and TargetProcessCommandLine contains \"-dest:runCommand\") and TargetProcessName endswith \"\\\\msdeploy.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Beyu Denis, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "214641c2-c579-4ecb-8427-0cf19df6842e",
+  "nl": "Remote File Download Via Desktopimgdownldr Utility. Detects the desktopimgdownldr utility being used to download a remote file. An adversary may use desktopimgdownldr to download arbitrary files as an alternative to certutil.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\desktopimgdownldr.exe\" and (ParentProcessName endswith \"\\\\desktopimgdownldr.exe\" or ActingProcessName endswith \"\\\\desktopimgdownldr.exe\") and TargetProcessCommandLine contains \"/lockscreenurl:http\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Tim Rauch, Elastic (idea)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "58bf96d9-ff5f-44bd-8dcc-1c4f79bf3a27",
+  "nl": "Trickbot Malware Activity. Detects Trickbot malware process tree pattern in which \"rundll32.exe\" is a parent of \"wermgr.exe\"",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\wermgr.exe\" and (ParentProcessName endswith \"\\\\rundll32.exe\" or ActingProcessName endswith \"\\\\rundll32.exe\") and ActingProcessCommandLine contains \"DllRegisterServer\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "ba1f7802-adc7-48b4-9ecb-81e227fddfd5",
+  "nl": "Potential Network Sniffing Activity Using Network Tools. Detects potential network sniffing via use of network tools such as \"tshark\", \"windump\".\nNetwork sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection.\nAn adversary may place a network interface into promiscuous mode to passively access data in transit over the network, or use span ports to capture a larger amount of data.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\tshark.exe\" and TargetProcessCommandLine contains \"-i\") or TargetProcessName endswith \"\\\\windump.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Timur Zinniatullin, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "065b00ca-5d5c-4557-ac95-64a6d0b64d86",
+  "nl": "Remote Access Tool - Anydesk Execution From Suspicious Folder. An adversary may use legitimate desktop support and remote access software, such as Team Viewer, Go2Assist, LogMein, AmmyyAdmin, etc, to establish an interactive command and control channel to target systems within networks.\nThese services are commonly used as legitimate technical support software, and may be allowed by application control within a target environment.\nRemote access tools like VNC, Ammyy, and Teamviewer are used frequently when compared with other legitimate software commonly used by adversaries. (Citation: Symantec Living off the Land)",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\AnyDesk.exe\" or TargetProcessName endswith \"\\\\AnyDeskMSI.exe\") or TargetProcessFileDescription =~ \"AnyDesk\" or TargetProcessFileProduct =~ \"AnyDesk\" or TargetProcessFileCompany =~ \"AnyDesk Software GmbH\") and (not((TargetProcessName contains \"\\\\AppData\\\\\" or TargetProcessName contains \"Program Files (x86)\\\\AnyDesk\" or TargetProcessName contains \"Program Files\\\\AnyDesk\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9b4f3d2e-6e8c-5fab-c7d9-2a3b4e5f6a7b",
+  "nl": "TanStack Supply-Chain Attack Execution Indicators - Windows. Detects process execution indicators associated with the Mini Shai-Hulud supply-chain campaign targeting TanStack npm packages and others such as mistralai, uipath reported on early May 2026.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\bun.exe\" and (TargetProcessCommandLine contains \"run\" and TargetProcessCommandLine contains \"tanstack_runner.js\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Leonardo Gasparini",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7002aa10-b8d4-47ae-b5ba-51ab07e228b9",
+  "nl": "Potential Mpclient.DLL Sideloading Via Defender Binaries. Detects potential sideloading of \"mpclient.dll\" by Windows Defender processes (\"MpCmdRun\" and \"NisSrv\") from their non-default directory.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\MpCmdRun.exe\" or TargetProcessName endswith \"\\\\NisSrv.exe\") and (not((TargetProcessName startswith \"C:\\\\Program Files (x86)\\\\Windows Defender\\\\\" or TargetProcessName startswith \"C:\\\\Program Files\\\\Microsoft Security Client\\\\\" or TargetProcessName startswith \"C:\\\\Program Files\\\\Windows Defender\\\\\" or TargetProcessName startswith \"C:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\Platform\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\WinSxS\\\\\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Bhabesh Raj",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "81325ce1-be01-4250-944f-b4789644556f",
+  "nl": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE. Detects Schtask creations that point to a suspicious folder or an environment variable often used by malware",
+  "gt": "imProcessCreate\n| where (((TargetProcessName endswith \"\\\\schtasks.exe\" and (TargetProcessCommandLine contains \" -create \" or TargetProcessCommandLine contains \" /create \" or TargetProcessCommandLine contains \" –create \" or TargetProcessCommandLine contains \" —create \" or TargetProcessCommandLine contains \" ―create \")) and (TargetProcessCommandLine contains \":\\\\Perflogs\" or TargetProcessCommandLine contains \":\\\\Users\\\\All Users\\\\\" or TargetProcessCommandLine contains \":\\\\Users\\\\Default\\\\\" or TargetProcessCommandLine contains \":\\\\Users\\\\Public\" or TargetProcessCommandLine contains \":\\\\Windows\\\\Temp\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\\" or TargetProcessCommandLine contains \"%AppData%\" or TargetProcessCommandLine contains \"%Public%\")) or (ActingProcessCommandLine endswith \"\\\\svchost.exe -k netsvcs -p -s Schedule\" and (TargetProcessCommandLine contains \":\\\\Perflogs\" or TargetProcessCommandLine contains \":\\\\Windows\\\\Temp\" or TargetProcessCommandLine contains \"\\\\Users\\\\Public\" or TargetProcessCommandLine contains \"%Public%\"))) and (not(((ActingProcessCommandLine contains \"unattended.ini\" or TargetProcessCommandLine contains \"update_task.xml\") or TargetProcessCommandLine contains \"/Create /TN TVInstallRestore /TR\" or (TargetProcessCommandLine contains \"/Create /Xml \" and TargetProcessCommandLine contains \"\\\\Temp\\\\.CR.\" and TargetProcessCommandLine contains \"\\\\Avira_Security_Installation.xml\") or ((TargetProcessCommandLine contains \"/Create /F /TN\" and TargetProcessCommandLine contains \"/Xml \" and TargetProcessCommandLine contains \"\\\\Temp\\\\\" and TargetProcessCommandLine contains \"Avira_\") and (TargetProcessCommandLine contains \".tmp\\\\UpdateFallbackTask.xml\" or TargetProcessCommandLine contains \".tmp\\\\WatchdogServiceControlManagerTimeout.xml\" or TargetProcessCommandLine contains \".tmp\\\\SystrayAutostart.xml\" or TargetProcessCommandLine contains \".tmp\\\\MaintenanceTask.xml\")) or (TargetProcessCommandLine contains \"\\\\Temp\\\\\" and TargetProcessCommandLine contains \"/Create /TN \\\"klcp_update\\\" /XML \" and TargetProcessCommandLine contains \"\\\\klcp_update_task.xml\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "2afafd61-6aae-4df4-baed-139fa1f4c345",
+  "nl": "Invocation of Active Directory Diagnostic Tool (ntdsutil.exe). Detects execution of ntdsutil.exe, which can be used for various attacks against the NTDS database (NTDS.DIT)",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\ntdsutil.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Thomas Patzke",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a743ceba-c771-4d75-97eb-8a90f7f4844c",
+  "nl": "UAC Bypass Using PkgMgr and DISM. Detects the pattern of UAC Bypass using pkgmgr.exe and dism.exe (UACMe 23)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\pkgmgr.exe\" or ActingProcessName endswith \"\\\\pkgmgr.exe\") and TargetProcessName endswith \"\\\\dism.exe\" and (TargetProcessIntegrityLevel in~ (\"High\", \"System\", \"S-1-16-16384\", \"S-1-16-12288\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Christian Burkard (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f208d6d8-d83a-4c2c-960d-877c37da84e5",
+  "nl": "Process Launched Without Image Name. Detect the use of processes with no name (\".exe\"), which can be used to evade Image-based detections.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Matt Anderson (Huntress)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e0b0c2ab-3d52-46d9-8cb7-049dc775fbd1",
+  "nl": "Enumeration for Credentials in Registry. Adversaries may search the Registry on compromised systems for insecurely stored credentials.\nThe Windows Registry stores configuration information that can be used by the system or other programs.\nAdversaries may query the Registry looking for credentials and passwords that have been stored for use by other programs or services",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\reg.exe\" and (TargetProcessCommandLine contains \" query \" and TargetProcessCommandLine contains \"/t \" and TargetProcessCommandLine contains \"REG_SZ\" and TargetProcessCommandLine contains \"/s\")) and ((TargetProcessCommandLine contains \"/f \" and TargetProcessCommandLine contains \"HKLM\") or (TargetProcessCommandLine contains \"/f \" and TargetProcessCommandLine contains \"HKCU\") or TargetProcessCommandLine contains \"HKCU\\\\Software\\\\SimonTatham\\\\PuTTY\\\\Sessions\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+  "nl": "CVE-2021-26858 Exchange Exploitation. Detects possible successful exploitation for vulnerability described in CVE-2021-26858 by looking for\ncreation of non-standard files on disk by Exchange Server’s Unified Messaging service\nwhich could indicate dropping web shells or other malicious content",
+  "gt": "imFileEvent\n| where TargetFilePath endswith \"UMWorkerProcess.exe\" and (not((TargetFileName endswith \"CacheCleanup.bin\" or TargetFileName endswith \".txt\" or TargetFileName endswith \".LOG\" or TargetFileName endswith \".cfg\" or TargetFileName endswith \"cleanup.bin\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Bhabesh Raj",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a10a2c40-2c4d-49f8-b557-1a946bc55d9d",
+  "nl": "Uncommon File Created In Office Startup Folder. Detects the creation of a file with an uncommon extension in an Office application startup folder",
+  "gt": "imFileEvent\n| where (((TargetFileName contains \"\\\\Microsoft\\\\Word\\\\STARTUP\" or (TargetFileName contains \"\\\\Office\" and TargetFileName contains \"\\\\Program Files\" and TargetFileName contains \"\\\\STARTUP\")) and (not((TargetFileName endswith \".docb\" or TargetFileName endswith \".docm\" or TargetFileName endswith \".docx\" or TargetFileName endswith \".dotm\" or TargetFileName endswith \".mdb\" or TargetFileName endswith \".mdw\" or TargetFileName endswith \".pdf\" or TargetFileName endswith \".wll\" or TargetFileName endswith \".wwl\")))) or ((TargetFileName contains \"\\\\Microsoft\\\\Excel\\\\XLSTART\" or (TargetFileName contains \"\\\\Office\" and TargetFileName contains \"\\\\Program Files\" and TargetFileName contains \"\\\\XLSTART\")) and (not((TargetFileName endswith \".xll\" or TargetFileName endswith \".xls\" or TargetFileName endswith \".xlsm\" or TargetFileName endswith \".xlsx\" or TargetFileName endswith \".xlt\" or TargetFileName endswith \".xltm\" or TargetFileName endswith \".xlw\"))))) and (not(((TargetFilePath contains \":\\\\Program Files\\\\Common Files\\\\Microsoft Shared\\\\ClickToRun\\\\\" and TargetFilePath endswith \"\\\\OfficeClickToRun.exe\") or ((TargetFilePath contains \":\\\\Program Files\\\\Microsoft Office\\\\\" or TargetFilePath contains \":\\\\Program Files (x86)\\\\Microsoft Office\\\\\") and (TargetFilePath endswith \"\\\\winword.exe\" or TargetFilePath endswith \"\\\\excel.exe\")))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7c3a5b1d-9e2f-4a8c-b5d7-1e0f3c6a9b2d",
+  "nl": "Potential CVE-2026-33829 Exploitation - Windows Snipping Tool Remote File Path URI. Detects potential exploitation of CVE-2026-33829, a vulnerability in the Windows Snipping Tool URI handler (ms-screensketch:).\nAn attacker can abuse the 'filePath' parameter to supply a UNC path or HTTP URL, causing SnippingTool.exe to initiate a connection to a remote resource.\nWhen a UNC path is used (e.g. \\\\attacker.com\\share), this triggers an outbound NTLM authentication attempt, allowing the attacker to capture or relay the victim's Net-NTLMv2 hash.\nHTTP-based paths may result in remote file loading or server-side request forgery (SSRF)-style access.\nThe URI can be delivered via a malicious hyperlink, phishing email, or web page.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\SnippingTool.exe\" and ((TargetProcessCommandLine contains \"ms-screensketch:edit\" and TargetProcessCommandLine contains \"&filePath=\\\\\") or (TargetProcessCommandLine contains \"ms-screensketch:edit\" and TargetProcessCommandLine contains \"&filePath=%%5C\") or (TargetProcessCommandLine contains \"ms-screensketch:edit\" and TargetProcessCommandLine contains \"&filePath=%5C\") or (TargetProcessCommandLine contains \"ms-screensketch:edit\" and TargetProcessCommandLine contains \"&filePath=http\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Samir Bousseaden, Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "c5c00f49-b3f9-45a6-997e-cfdecc6e1967",
+  "nl": "Suspicious Schtasks Execution AppData Folder. Detects the creation of a schtask that executes a file from C:\\Users\\<USER>\\AppData\\Local",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\schtasks.exe\" and (TargetProcessCommandLine contains \"/Create\" and TargetProcessCommandLine contains \"/RU\" and TargetProcessCommandLine contains \"/TR\" and TargetProcessCommandLine contains \"C:\\\\Users\\\\\" and TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\\") and (TargetProcessCommandLine contains \"NT AUT\" or TargetProcessCommandLine contains \" SYSTEM \")) and (not((((ParentProcessName contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" and ParentProcessName contains \"TeamViewer_.exe\") or (ActingProcessName contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" and ActingProcessName contains \"TeamViewer_.exe\")) and TargetProcessName endswith \"\\\\schtasks.exe\" and TargetProcessCommandLine contains \"/TN TVInstallRestore\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "pH-T (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "02e0b2ea-a597-428e-b04a-af6a1a403e5c",
+  "nl": "Exploiting CVE-2019-1388. Detects an exploitation attempt in which the UAC consent dialogue is used to invoke an Internet Explorer process running as LOCAL_SYSTEM",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\consent.exe\" or ActingProcessName endswith \"\\\\consent.exe\") and TargetProcessName endswith \"\\\\iexplore.exe\" and TargetProcessCommandLine contains \" http\") and ((TargetProcessIntegrityLevel in~ (\"System\", \"S-1-16-16384\")) or (TargetUsername contains \"AUTHORI\" or TargetUsername contains \"AUTORI\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9847f263-4a81-424f-970c-875dab15b79b",
+  "nl": "Suspicious TSCON Start as SYSTEM. Detects a tscon.exe start as LOCAL SYSTEM",
+  "gt": "imProcessCreate\n| where (TargetUsername contains \"AUTHORI\" or TargetUsername contains \"AUTORI\") and TargetProcessName endswith \"\\\\tscon.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7124aebe-4cd7-4ccb-8df0-6d6b93c96795",
+  "nl": "Suspicious Kernel Dump Using Dtrace. Detects suspicious way to dump the kernel on Windows systems using dtrace.exe, which is available on Windows systems since Windows 10 19H1",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\dtrace.exe\" and TargetProcessCommandLine contains \"lkd(0)\") or (TargetProcessCommandLine contains \"syscall:::return\" and TargetProcessCommandLine contains \"lkd(\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+  "nl": "Webshell Hacking Activity Patterns. Detects certain parent child patterns found in cases in which a web shell is used to perform certain credential dumping or exfiltration activities on a compromised system",
+  "gt": "imProcessCreate\n| where (((ParentProcessName endswith \"\\\\caddy.exe\" or ParentProcessName endswith \"\\\\httpd.exe\" or ParentProcessName endswith \"\\\\nginx.exe\" or ParentProcessName endswith \"\\\\php-cgi.exe\" or ParentProcessName endswith \"\\\\w3wp.exe\" or ParentProcessName endswith \"\\\\ws_tomcatservice.exe\") or (ActingProcessName endswith \"\\\\caddy.exe\" or ActingProcessName endswith \"\\\\httpd.exe\" or ActingProcessName endswith \"\\\\nginx.exe\" or ActingProcessName endswith \"\\\\php-cgi.exe\" or ActingProcessName endswith \"\\\\w3wp.exe\" or ActingProcessName endswith \"\\\\ws_tomcatservice.exe\")) or (((ParentProcessName endswith \"\\\\java.exe\" or ParentProcessName endswith \"\\\\javaw.exe\") or (ActingProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\javaw.exe\")) and ((ParentProcessName contains \"-tomcat-\" or ParentProcessName contains \"\\\\tomcat\") or (ActingProcessName contains \"-tomcat-\" or ActingProcessName contains \"\\\\tomcat\"))) or (((ParentProcessName endswith \"\\\\java.exe\" or ParentProcessName endswith \"\\\\javaw.exe\") or (ActingProcessName endswith \"\\\\java.exe\" or ActingProcessName endswith \"\\\\javaw.exe\")) and (TargetProcessCommandLine contains \"catalina.jar\" or TargetProcessCommandLine contains \"CATALINA_HOME\"))) and ((TargetProcessCommandLine contains \"rundll32\" and TargetProcessCommandLine contains \"comsvcs\") or (TargetProcessCommandLine contains \" -hp\" and TargetProcessCommandLine contains \" a \" and TargetProcessCommandLine contains \" -m\") or (TargetProcessCommandLine contains \"net\" and TargetProcessCommandLine contains \" user \" and TargetProcessCommandLine contains \" /add\") or (TargetProcessCommandLine contains \"net\" and TargetProcessCommandLine contains \" localgroup \" and TargetProcessCommandLine contains \" administrators \" and TargetProcessCommandLine contains \"/add\") or (TargetProcessName endswith \"\\\\ntdsutil.exe\" or TargetProcessName endswith \"\\\\ldifde.exe\" or TargetProcessName endswith \"\\\\adfind.exe\" or TargetProcessName endswith \"\\\\procdump.exe\" or TargetProcessName endswith \"\\\\Nanodump.exe\" or TargetProcessName endswith \"\\\\vssadmin.exe\" or TargetProcessName endswith \"\\\\fsutil.exe\") or (TargetProcessCommandLine contains \" -decode \" or TargetProcessCommandLine contains \" -NoP \" or TargetProcessCommandLine contains \" -W Hidden \" or TargetProcessCommandLine contains \" /decode \" or TargetProcessCommandLine contains \" /ticket:\" or TargetProcessCommandLine contains \" sekurlsa\" or TargetProcessCommandLine contains \".dmp full\" or TargetProcessCommandLine contains \".downloadfile(\" or TargetProcessCommandLine contains \".downloadstring(\" or TargetProcessCommandLine contains \"FromBase64String\" or TargetProcessCommandLine contains \"process call create\" or TargetProcessCommandLine contains \"reg save \" or TargetProcessCommandLine contains \"whoami /priv\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4cbef972-f347-4170-b62a-8253f6168e6d",
+  "nl": "UAC Bypass Using IDiagnostic Profile. Detects the \"IDiagnosticProfileUAC\" UAC bypass technique",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\DllHost.exe\" or ActingProcessName endswith \"\\\\DllHost.exe\") and ActingProcessCommandLine contains \" /Processid:{12C21EA7-2EB8-4B55-9249-AC243DA8C666}\" and (TargetProcessIntegrityLevel in~ (\"High\", \"System\", \"S-1-16-16384\", \"S-1-16-12288\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "df1f26d3-bea7-4700-9ea2-ad3e990cf90e",
+  "nl": "Node Process Executions. Detects the execution of other scripts using the Node executable packaged with Adobe Creative Cloud",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\Adobe Creative Cloud Experience\\\\libs\\\\node.exe\" and (not(TargetProcessCommandLine contains \"Adobe Creative Cloud Experience\\\\js\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Max Altgelt (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "5de632bc-7fbd-4c8a-944a-fce55c59eae5",
+  "nl": "REvil Kaseya Incident Malware Patterns. Detects process command line patterns and locations used by REvil group in Kaseya incident (can also match on other malware)",
+  "gt": "imProcessCreate\n| where (TargetProcessCommandLine contains \"C:\\\\Windows\\\\cert.exe\" or TargetProcessCommandLine contains \"del /q /f c:\\\\kworking\\\\agent.crt\" or TargetProcessCommandLine contains \"Kaseya VSA Agent Hot-fix\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\\\\MsMpEng.exe\" or TargetProcessCommandLine contains \"rmdir /s /q %SystemDrive%\\\\inetpub\\\\logs\" or (TargetProcessCommandLine contains \"del /s /q /f %SystemDrive%\\\\\" and TargetProcessCommandLine contains \".log\") or TargetProcessCommandLine contains \"c:\\\\kworking1\\\\agent.exe\" or TargetProcessCommandLine contains \"c:\\\\kworking1\\\\agent.crt\") or (TargetProcessName in~ (\"C:\\\\Windows\\\\MsMpEng.exe\", \"C:\\\\Windows\\\\cert.exe\", \"C:\\\\kworking\\\\agent.exe\", \"C:\\\\kworking1\\\\agent.exe\")) or (TargetProcessCommandLine contains \"del /s /q /f\" and TargetProcessCommandLine contains \"WebPages\\\\Errors\\\\webErrorLog.txt\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "0fdc7c7f-c690-4217-9ae3-31f5156eed72",
+  "nl": "Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309). Detects suspicious child processes created by CrushFTP. It could be an indication of exploitation of a RCE vulnerability such as CVE-2025-54309.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\crushftp.exe\" or ActingProcessName endswith \"\\\\crushftp.exe\") and (((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \"IEX\" and TargetProcessCommandLine contains \"enc\" and TargetProcessCommandLine contains \"Hidden\" and TargetProcessCommandLine contains \"bypass\")) or (TargetProcessName endswith \"\\\\cmd.exe\" and (TargetProcessCommandLine contains \"/c powershell\" or TargetProcessCommandLine contains \"whoami\" or TargetProcessCommandLine contains \"net.exe\" or TargetProcessCommandLine contains \"net1.exe\")) or (TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\wscript.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nisarg Suthar",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "07db928c-8632-488e-ac7d-3db847489175",
+  "nl": "Forest Blizzard APT - Process Creation Activity. Detects the execution of specific processes and command line combination.\nThese were seen being created by Forest Blizzard as described by MSFT.",
+  "gt": "imProcessCreate\n| where (TargetProcessSHA256 startswith \"6b311c0a977d21e772ac4e99762234da852bbf84293386fbe78622a96c0b052f\" or TargetProcessSHA256 startswith \"c60ead92cd376b689d1b4450f2578b36ea0bf64f3963cfa5546279fa4424c2a5\") or (TargetProcessName endswith \"\\\\schtasks.exe\" and (TargetProcessCommandLine contains \"Create\" and TargetProcessCommandLine contains \"/RU\" and TargetProcessCommandLine contains \"SYSTEM\" and TargetProcessCommandLine contains \"\\\\Microsoft\\\\Windows\\\\WinSrv\") and (TargetProcessCommandLine contains \"servtask.bat\" or TargetProcessCommandLine contains \"execute.bat\" or TargetProcessCommandLine contains \"doit.bat\")) or (TargetProcessName endswith \"\\\\schtasks.exe\" and (TargetProcessCommandLine contains \"Delete\" and TargetProcessCommandLine contains \"/F \" and TargetProcessCommandLine contains \"\\\\Microsoft\\\\Windows\\\\WinSrv\")) or (TargetProcessCommandLine contains \"Get-ChildItem\" and TargetProcessCommandLine contains \".save\" and TargetProcessCommandLine contains \"Compress-Archive -DestinationPath C:\\\\ProgramData\\\\\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "33f41cdd-35ac-4ba8-814b-c6a4244a1ad4",
+  "nl": "WMI Persistence - Script Event Consumer File Write. Detects file writes of WMI script event consumer",
+  "gt": "imFileEvent\n| where TargetFilePath =~ \"C:\\\\WINDOWS\\\\system32\\\\wbem\\\\scrcons.exe\"",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Thomas Patzke",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d55b793d-f847-4eea-b59a-5ab09908ac90",
+  "nl": "Suspicious Child Process Of Veeam Dabatase. Detects suspicious child processes of the Veeam service process. This could indicate potential RCE or SQL Injection.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\sqlservr.exe\" or ActingProcessName endswith \"\\\\sqlservr.exe\") and ActingProcessCommandLine contains \"VEEAMSQL\") and (((TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\wsl.exe\" or TargetProcessName endswith \"\\\\wt.exe\") and (TargetProcessCommandLine contains \"-ex \" or TargetProcessCommandLine contains \"bypass\" or TargetProcessCommandLine contains \"cscript\" or TargetProcessCommandLine contains \"DownloadString\" or TargetProcessCommandLine contains \"http://\" or TargetProcessCommandLine contains \"https://\" or TargetProcessCommandLine contains \"mshta\" or TargetProcessCommandLine contains \"regsvr32\" or TargetProcessCommandLine contains \"rundll32\" or TargetProcessCommandLine contains \"wscript\" or TargetProcessCommandLine contains \"copy \")) or (TargetProcessName endswith \"\\\\net.exe\" or TargetProcessName endswith \"\\\\net1.exe\" or TargetProcessName endswith \"\\\\netstat.exe\" or TargetProcessName endswith \"\\\\nltest.exe\" or TargetProcessName endswith \"\\\\ping.exe\" or TargetProcessName endswith \"\\\\tasklist.exe\" or TargetProcessName endswith \"\\\\whoami.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e3845023-ca9a-4024-b2b2-5422156d5527",
+  "nl": "PowerShell Module File Created By Non-PowerShell Process. Detects the creation of a new PowerShell module \".psm1\", \".psd1\", \".dll\", \".ps1\", etc. by a non-PowerShell process",
+  "gt": "imFileEvent\n| where (TargetFileName contains \"\\\\WindowsPowerShell\\\\Modules\\\\\" or TargetFileName contains \"\\\\PowerShell\\\\7\\\\Modules\\\\\") and (not(((TargetFilePath endswith \":\\\\Program Files\\\\PowerShell\\\\7-preview\\\\pwsh.exe\" or TargetFilePath endswith \":\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" or TargetFilePath endswith \":\\\\Windows\\\\System32\\\\poqexec.exe\" or TargetFilePath endswith \":\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell_ise.exe\" or TargetFilePath endswith \":\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" or TargetFilePath endswith \":\\\\Windows\\\\SysWOW64\\\\poqexec.exe\" or TargetFilePath endswith \":\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell_ise.exe\" or TargetFilePath endswith \":\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\") or (TargetFilePath in~ (\"C:\\\\Windows\\\\System32\\\\msiexec.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\msiexec.exe\")))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e890acee-d488-420e-8f20-d9b19b3c3d43",
+  "nl": "Suspicious File Created by ArcSOC.exe. Detects instances where the ArcGIS Server process ArcSOC.exe, which hosts REST services running on an ArcGIS\nserver, creates a file with suspicious file type, indicating that it may be an executable, script file,\nor otherwise unusual.",
+  "gt": "imFileEvent\n| where TargetFilePath endswith \"\\\\ArcSOC.exe\" and (TargetFileName endswith \".ahk\" or TargetFileName endswith \".aspx\" or TargetFileName endswith \".au3\" or TargetFileName endswith \".bat\" or TargetFileName endswith \".cmd\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".hta\" or TargetFileName endswith \".js\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".py\" or TargetFileName endswith \".vbe\" or TargetFileName endswith \".vbs\" or TargetFileName endswith \".wsf\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Micah Babinski",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f4a623c2-4ef5-4c33-b811-0642f702c9f1",
+  "nl": "Visual Studio Code Tunnel Shell Execution. Detects the execution of a shell (powershell, bash, wsl...) via Visual Studio Code tunnel. Attackers can abuse this functionality to establish a C2 channel and execute arbitrary commands on the system.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName contains \"\\\\servers\\\\Stable-\" or ActingProcessName contains \"\\\\servers\\\\Stable-\") and (ParentProcessName endswith \"\\\\server\\\\node.exe\" or ActingProcessName endswith \"\\\\server\\\\node.exe\") and ActingProcessCommandLine contains \".vscode-server\") and (((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and TargetProcessCommandLine contains \"\\\\terminal\\\\browser\\\\media\\\\shellIntegration.ps1\") or (TargetProcessName endswith \"\\\\wsl.exe\" or TargetProcessName endswith \"\\\\bash.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "efdd8dd5-cee8-4e59-9390-7d4d5e4dd6f6",
+  "nl": "Suspicious Program Names. Detects suspicious patterns in program names or folders that are often found in malicious samples or hacktools",
+  "gt": "imProcessCreate\n| where ((TargetProcessName contains \"\\\\CVE-202\" or TargetProcessName contains \"\\\\CVE202\") or (TargetProcessName endswith \"\\\\poc.exe\" or TargetProcessName endswith \"\\\\artifact.exe\" or TargetProcessName endswith \"\\\\artifact64.exe\" or TargetProcessName endswith \"\\\\artifact_protected.exe\" or TargetProcessName endswith \"\\\\artifact32.exe\" or TargetProcessName endswith \"\\\\artifact32big.exe\" or TargetProcessName endswith \"obfuscated.exe\" or TargetProcessName endswith \"obfusc.exe\" or TargetProcessName endswith \"\\\\meterpreter\")) or (TargetProcessCommandLine contains \"inject.ps1\" or TargetProcessCommandLine contains \"Invoke-CVE\" or TargetProcessCommandLine contains \"pupy.ps1\" or TargetProcessCommandLine contains \"payload.ps1\" or TargetProcessCommandLine contains \"beacon.ps1\" or TargetProcessCommandLine contains \"PowerView.ps1\" or TargetProcessCommandLine contains \"bypass.ps1\" or TargetProcessCommandLine contains \"obfuscated.ps1\" or TargetProcessCommandLine contains \"obfusc.ps1\" or TargetProcessCommandLine contains \"obfus.ps1\" or TargetProcessCommandLine contains \"obfs.ps1\" or TargetProcessCommandLine contains \"evil.ps1\" or TargetProcessCommandLine contains \"MiniDogz.ps1\" or TargetProcessCommandLine contains \"_enc.ps1\" or TargetProcessCommandLine contains \"\\\\shell.ps1\" or TargetProcessCommandLine contains \"\\\\rshell.ps1\" or TargetProcessCommandLine contains \"revshell.ps1\" or TargetProcessCommandLine contains \"\\\\av.ps1\" or TargetProcessCommandLine contains \"\\\\av_test.ps1\" or TargetProcessCommandLine contains \"adrecon.ps1\" or TargetProcessCommandLine contains \"mimikatz.ps1\" or TargetProcessCommandLine contains \"\\\\PowerUp_\" or TargetProcessCommandLine contains \"powerup.ps1\" or TargetProcessCommandLine contains \"\\\\Temp\\\\a.ps1\" or TargetProcessCommandLine contains \"\\\\Temp\\\\p.ps1\" or TargetProcessCommandLine contains \"\\\\Temp\\\\1.ps1\" or TargetProcessCommandLine contains \"Hound.ps1\" or TargetProcessCommandLine contains \"encode.ps1\" or TargetProcessCommandLine contains \"powercat.ps1\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9b0b7ac3-6223-47aa-a3fd-e8f211e637db",
+  "nl": "Changing Existing Service ImagePath Value Via Reg.EXE. Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services.\nAdversaries may use flaws in the permissions for registry to redirect from the originally specified executable to one that they control, in order to launch their own code at Service start.\nWindows stores local service configuration information in the Registry under HKLM\\SYSTEM\\CurrentControlSet\\Services",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\reg.exe\" and (TargetProcessCommandLine contains \"add \" and TargetProcessCommandLine contains \"SYSTEM\\\\CurrentControlSet\\\\Services\\\\\" and TargetProcessCommandLine contains \" ImagePath \")) and (TargetProcessCommandLine contains \" -d \" or TargetProcessCommandLine contains \" /d \" or TargetProcessCommandLine contains \" –d \" or TargetProcessCommandLine contains \" —d \" or TargetProcessCommandLine contains \" ―d \")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "0934ac71-a331-4e98-a034-d49c491fbbcb",
+  "nl": "PaperCut MF/NG Potential Exploitation. Detects suspicious child processes of \"pc-app.exe\". Which could indicate potential exploitation of PaperCut",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\pc-app.exe\" or ActingProcessName endswith \"\\\\pc-app.exe\") and (TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\calc.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\csc.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\dllhost.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\scriptrunner.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\wsl.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), Huntress DE&TH Team (idea)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "6e968eb1-5f05-4dac-94e9-fd0c5cb49fd6",
+  "nl": "Uncommon Link.EXE Parent Process. Detects an uncommon parent process of \"LINK.EXE\".\nLink.EXE in Microsoft incremental linker. Its a utility usually bundled with Visual Studio installation.\nMultiple utilities often found in the same folder (editbin.exe, dumpbin.exe, lib.exe, etc) have a hardcode call to the \"LINK.EXE\" binary without checking its validity.\nThis would allow an attacker to sideload any binary with the name \"link.exe\" if one of the aforementioned tools get executed from a different location.\nBy filtering the known locations of such utilities we can spot uncommon parent process of LINK.EXE that might be suspicious or malicious.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\link.exe\" and TargetProcessCommandLine contains \"LINK /\") and (not((((ParentProcessName startswith \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\\" or ParentProcessName startswith \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\\") or (ActingProcessName startswith \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\\" or ActingProcessName startswith \"C:\\\\Program Files (x86)\\\\Microsoft Visual Studio\\\\\")) and ((ParentProcessName contains \"\\\\VC\\\\bin\\\\\" or ParentProcessName contains \"\\\\VC\\\\Tools\\\\\") or (ActingProcessName contains \"\\\\VC\\\\bin\\\\\" or ActingProcessName contains \"\\\\VC\\\\Tools\\\\\")))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "43259cc4-1b80-4931-bd98-baea01afc196",
+  "nl": "Exploitation Activity of CVE-2025-59287 - WSUS Suspicious Child Process. Detects the creation of command-line interpreters (cmd.exe, powershell.exe) as child processes of Windows Server Update Services (WSUS) related process wsusservice.exe.\nThis behavior is a key indicator of exploitation for the critical remote code execution vulnerability such as CVE-2025-59287, where attackers spawn shells to conduct reconnaissance and further post-exploitation activities.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\wsusservice.exe\" or ActingProcessName endswith \"\\\\wsusservice.exe\") or ((ParentProcessName endswith \"\\\\w3wp.exe\" or ActingProcessName endswith \"\\\\w3wp.exe\") and ActingProcessCommandLine contains \"WsusPool\")) and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Huntress Labs, Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "36210e0d-5b19-485d-a087-c096088885f0",
+  "nl": "Suspicious PowerShell Parameter Substring. Detects suspicious PowerShell invocation with a parameter substring",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \" -windowstyle h \" or TargetProcessCommandLine contains \" -windowstyl h\" or TargetProcessCommandLine contains \" -windowsty h\" or TargetProcessCommandLine contains \" -windowst h\" or TargetProcessCommandLine contains \" -windows h\" or TargetProcessCommandLine contains \" -windo h\" or TargetProcessCommandLine contains \" -wind h\" or TargetProcessCommandLine contains \" -win h\" or TargetProcessCommandLine contains \" -wi h\" or TargetProcessCommandLine contains \" -win h \" or TargetProcessCommandLine contains \" -win hi \" or TargetProcessCommandLine contains \" -win hid \" or TargetProcessCommandLine contains \" -win hidd \" or TargetProcessCommandLine contains \" -win hidde \" or TargetProcessCommandLine contains \" -NoPr \" or TargetProcessCommandLine contains \" -NoPro \" or TargetProcessCommandLine contains \" -NoProf \" or TargetProcessCommandLine contains \" -NoProfi \" or TargetProcessCommandLine contains \" -NoProfil \" or TargetProcessCommandLine contains \" -nonin \" or TargetProcessCommandLine contains \" -nonint \" or TargetProcessCommandLine contains \" -noninte \" or TargetProcessCommandLine contains \" -noninter \" or TargetProcessCommandLine contains \" -nonintera \" or TargetProcessCommandLine contains \" -noninterac \" or TargetProcessCommandLine contains \" -noninteract \" or TargetProcessCommandLine contains \" -noninteracti \" or TargetProcessCommandLine contains \" -noninteractiv \" or TargetProcessCommandLine contains \" -ec \" or TargetProcessCommandLine contains \" -encodedComman \" or TargetProcessCommandLine contains \" -encodedComma \" or TargetProcessCommandLine contains \" -encodedComm \" or TargetProcessCommandLine contains \" -encodedCom \" or TargetProcessCommandLine contains \" -encodedCo \" or TargetProcessCommandLine contains \" -encodedC \" or TargetProcessCommandLine contains \" -encoded \" or TargetProcessCommandLine contains \" -encode \" or TargetProcessCommandLine contains \" -encod \" or TargetProcessCommandLine contains \" -enco \" or TargetProcessCommandLine contains \" -en \" or TargetProcessCommandLine contains \" -executionpolic \" or TargetProcessCommandLine contains \" -executionpoli \" or TargetProcessCommandLine contains \" -executionpol \" or TargetProcessCommandLine contains \" -executionpo \" or TargetProcessCommandLine contains \" -executionp \" or TargetProcessCommandLine contains \" -execution bypass\" or TargetProcessCommandLine contains \" -executio bypass\" or TargetProcessCommandLine contains \" -executi bypass\" or TargetProcessCommandLine contains \" -execut bypass\" or TargetProcessCommandLine contains \" -execu bypass\" or TargetProcessCommandLine contains \" -exec bypass\" or TargetProcessCommandLine contains \" -exe bypass\" or TargetProcessCommandLine contains \" -ex bypass\" or TargetProcessCommandLine contains \" -ep bypass\" or TargetProcessCommandLine contains \" /windowstyle h \" or TargetProcessCommandLine contains \" /windowstyl h\" or TargetProcessCommandLine contains \" /windowsty h\" or TargetProcessCommandLine contains \" /windowst h\" or TargetProcessCommandLine contains \" /windows h\" or TargetProcessCommandLine contains \" /windo h\" or TargetProcessCommandLine contains \" /wind h\" or TargetProcessCommandLine contains \" /win h\" or TargetProcessCommandLine contains \" /wi h\" or TargetProcessCommandLine contains \" /win h \" or TargetProcessCommandLine contains \" /win hi \" or TargetProcessCommandLine contains \" /win hid \" or TargetProcessCommandLine contains \" /win hidd \" or TargetProcessCommandLine contains \" /win hidde \" or TargetProcessCommandLine contains \" /NoPr \" or TargetProcessCommandLine contains \" /NoPro \" or TargetProcessCommandLine contains \" /NoProf \" or TargetProcessCommandLine contains \" /NoProfi \" or TargetProcessCommandLine contains \" /NoProfil \" or TargetProcessCommandLine contains \" /nonin \" or TargetProcessCommandLine contains \" /nonint \" or TargetProcessCommandLine contains \" /noninte \" or TargetProcessCommandLine contains \" /noninter \" or TargetProcessCommandLine contains \" /nonintera \" or TargetProcessCommandLine contains \" /noninterac \" or TargetProcessCommandLine contains \" /noninteract \" or TargetProcessCommandLine contains \" /noninteracti \" or TargetProcessCommandLine contains \" /noninteractiv \" or TargetProcessCommandLine contains \" /ec \" or TargetProcessCommandLine contains \" /encodedComman \" or TargetProcessCommandLine contains \" /encodedComma \" or TargetProcessCommandLine contains \" /encodedComm \" or TargetProcessCommandLine contains \" /encodedCom \" or TargetProcessCommandLine contains \" /encodedCo \" or TargetProcessCommandLine contains \" /encodedC \" or TargetProcessCommandLine contains \" /encoded \" or TargetProcessCommandLine contains \" /encode \" or TargetProcessCommandLine contains \" /encod \" or TargetProcessCommandLine contains \" /enco \" or TargetProcessCommandLine contains \" /en \" or TargetProcessCommandLine contains \" /executionpolic \" or TargetProcessCommandLine contains \" /executionpoli \" or TargetProcessCommandLine contains \" /executionpol \" or TargetProcessCommandLine contains \" /executionpo \" or TargetProcessCommandLine contains \" /executionp \" or TargetProcessCommandLine contains \" /execution bypass\" or TargetProcessCommandLine contains \" /executio bypass\" or TargetProcessCommandLine contains \" /executi bypass\" or TargetProcessCommandLine contains \" /execut bypass\" or TargetProcessCommandLine contains \" /execu bypass\" or TargetProcessCommandLine contains \" /exec bypass\" or TargetProcessCommandLine contains \" /exe bypass\" or TargetProcessCommandLine contains \" /ex bypass\" or TargetProcessCommandLine contains \" /ep bypass\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Daniel Bohannon (idea), Roberto Rodriguez (Fix)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e15b518d-b4ce-4410-a9cd-501f23ce4a18",
+  "nl": "Suspicious Creation with Colorcpl. Once executed, colorcpl.exe will copy the arbitrary file to c:\\windows\\system32\\spool\\drivers\\color\\",
+  "gt": "imFileEvent\n| where TargetFilePath endswith \"\\\\colorcpl.exe\" and (not((TargetFileName endswith \".icm\" or TargetFileName endswith \".gmmp\" or TargetFileName endswith \".cdmp\" or TargetFileName endswith \".camp\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "59e938ff-0d6d-4dc3-b13f-36cc28734d4e",
+  "nl": "Execute Code with Pester.bat. Detects code execution via Pester.bat (Pester - Powershell Modulte for testing)",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \"Pester\" and TargetProcessCommandLine contains \"Get-Help\")) or ((TargetProcessName endswith \"\\\\cmd.exe\" and (TargetProcessCommandLine contains \"pester\" and TargetProcessCommandLine contains \";\")) and (TargetProcessCommandLine contains \"help\" or TargetProcessCommandLine contains \"?\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Julia Fomina, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "340a090b-c4e9-412e-bb36-b4b16fe96f9b",
+  "nl": "Renamed ZOHO Dctask64 Execution. Detects a renamed \"dctask64.exe\" execution, a signed binary by ZOHO Corporation part of ManageEngine Endpoint Central.\nThis binary can be abused for DLL injection, arbitrary command and process execution.",
+  "gt": "imProcessCreate\n| where (TargetProcessIMPHASH startswith \"6834B1B94E49701D77CCB3C0895E1AFD\" or TargetProcessIMPHASH startswith \"1BB6F93B129F398C7C4A76BB97450BBA\" or TargetProcessIMPHASH startswith \"FAA2AC19875FADE461C8D89DCF2710A3\" or TargetProcessIMPHASH startswith \"F1039CED4B91572AB7847D26032E6BBF\") and (not(TargetProcessName endswith \"\\\\dctask64.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "554601fb-9b71-4bcc-abf4-21a611be4fde",
+  "nl": "Suspicious Recursive Takeown. Adversaries can interact with the DACLs using built-in Windows commands takeown which can grant adversaries higher permissions on specific files and folders",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\takeown.exe\" and (TargetProcessCommandLine contains \"/f \" and TargetProcessCommandLine contains \"/r\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+  "nl": "CMSTP UAC Bypass via COM Object Access. Detects UAC Bypass Attempt Using Microsoft Connection Manager Profile Installer Autoelevate-capable COM Objects (e.g. UACMe ID of 41, 43, 58 or 65)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\DllHost.exe\" or ActingProcessName endswith \"\\\\DllHost.exe\") and (ActingProcessCommandLine contains \" /Processid:{3E5FC7F9-9A51-4367-9063-A120244FBEC7}\" or ActingProcessCommandLine contains \" /Processid:{3E000D72-A845-4CD9-BD83-80C07C3B881F}\" or ActingProcessCommandLine contains \" /Processid:{BD54C901-076B-434E-B6C7-17C531F4AB41}\" or ActingProcessCommandLine contains \" /Processid:{D2E7041B-2927-42FB-8E9F-7CE93B6DC937}\" or ActingProcessCommandLine contains \" /Processid:{E9495B87-D950-4AB5-87A5-FF6D70BF3E90}\") and (TargetProcessIntegrityLevel in~ (\"High\", \"System\", \"S-1-16-16384\", \"S-1-16-12288\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nik Seetharaman, Christian Burkard (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "3711eee4-a808-4849-8a14-faf733da3612",
+  "nl": "Greenbug Espionage Group Indicators. Detects tools and process executions used by Greenbug in their May 2020 campaign as reported by Symantec",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \":\\\\ProgramData\\\\adobe\\\\Adobe.exe\" or TargetProcessName endswith \":\\\\ProgramData\\\\oracle\\\\local.exe\" or TargetProcessName endswith \"\\\\revshell.exe\" or TargetProcessName endswith \"\\\\infopagesbackup\\\\ncat.exe\" or TargetProcessName endswith \":\\\\ProgramData\\\\comms\\\\comms.exe\") or (TargetProcessCommandLine contains \"-ExecutionPolicy Bypass -File\" and TargetProcessCommandLine contains \"\\\\msf.ps1\") or (TargetProcessCommandLine contains \"infopagesbackup\" and TargetProcessCommandLine contains \"\\\\ncat\" and TargetProcessCommandLine contains \"-e cmd.exe\") or (TargetProcessCommandLine contains \"system.Data.SqlClient.SqlDataAdapter($cmd); [void]$da.fill\" or TargetProcessCommandLine contains \"-nop -w hidden -c $k=new-object\" or TargetProcessCommandLine contains \"[Net.CredentialCache]::DefaultCredentials;IEX \" or TargetProcessCommandLine contains \" -nop -w hidden -c $m=new-object net.webclient;$m\" or TargetProcessCommandLine contains \"-noninteractive -executionpolicy bypass whoami\" or TargetProcessCommandLine contains \"-noninteractive -executionpolicy bypass netstat -a\") or TargetProcessCommandLine contains \"L3NlcnZlcj1\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "ba3f5c1b-6272-4119-9dbd-0bc8d21c2702",
+  "nl": "Potential WinAPI Calls Via CommandLine. Detects the use of WinAPI Functions via the commandline. As seen used by threat actors via the tool winapiexec",
+  "gt": "imProcessCreate\n| where (TargetProcessCommandLine contains \"AddSecurityPackage\" or TargetProcessCommandLine contains \"AdjustTokenPrivileges\" or TargetProcessCommandLine contains \"Advapi32\" or TargetProcessCommandLine contains \"CloseHandle\" or TargetProcessCommandLine contains \"CreateProcessWithToken\" or TargetProcessCommandLine contains \"CreatePseudoConsole\" or TargetProcessCommandLine contains \"CreateRemoteThread\" or TargetProcessCommandLine contains \"CreateThread\" or TargetProcessCommandLine contains \"CreateUserThread\" or TargetProcessCommandLine contains \"DangerousGetHandle\" or TargetProcessCommandLine contains \"DuplicateTokenEx\" or TargetProcessCommandLine contains \"EnumerateSecurityPackages\" or TargetProcessCommandLine contains \"FreeHGlobal\" or TargetProcessCommandLine contains \"FreeLibrary\" or TargetProcessCommandLine contains \"GetDelegateForFunctionPointer\" or TargetProcessCommandLine contains \"GetLogonSessionData\" or TargetProcessCommandLine contains \"GetModuleHandle\" or TargetProcessCommandLine contains \"GetProcAddress\" or TargetProcessCommandLine contains \"GetProcessHandle\" or TargetProcessCommandLine contains \"GetTokenInformation\" or TargetProcessCommandLine contains \"ImpersonateLoggedOnUser\" or TargetProcessCommandLine contains \"kernel32\" or TargetProcessCommandLine contains \"LoadLibrary\" or TargetProcessCommandLine contains \"memcpy\" or TargetProcessCommandLine contains \"MiniDumpWriteDump\" or TargetProcessCommandLine contains \"ntdll\" or TargetProcessCommandLine contains \"OpenDesktop\" or TargetProcessCommandLine contains \"OpenProcess\" or TargetProcessCommandLine contains \"OpenProcessToken\" or TargetProcessCommandLine contains \"OpenThreadToken\" or TargetProcessCommandLine contains \"OpenWindowStation\" or TargetProcessCommandLine contains \"PtrToString\" or TargetProcessCommandLine contains \"QueueUserApc\" or TargetProcessCommandLine contains \"ReadProcessMemory\" or TargetProcessCommandLine contains \"RevertToSelf\" or TargetProcessCommandLine contains \"RtlCreateUserThread\" or TargetProcessCommandLine contains \"secur32\" or TargetProcessCommandLine contains \"SetThreadToken\" or TargetProcessCommandLine contains \"VirtualAlloc\" or TargetProcessCommandLine contains \"VirtualFree\" or TargetProcessCommandLine contains \"VirtualProtect\" or TargetProcessCommandLine contains \"WaitForSingleObject\" or TargetProcessCommandLine contains \"WriteInt32\" or TargetProcessCommandLine contains \"WriteProcessMemory\" or TargetProcessCommandLine contains \"ZeroFreeGlobalAllocUnicode\") and (not(((TargetProcessName endswith \"\\\\MpCmdRun.exe\" and TargetProcessCommandLine contains \"GetLoadLibraryWAddress32\") or ((ParentProcessName endswith \"\\\\CompatTelRunner.exe\" or ActingProcessName endswith \"\\\\CompatTelRunner.exe\") and (TargetProcessCommandLine contains \"FreeHGlobal\" or TargetProcessCommandLine contains \"PtrToString\" or TargetProcessCommandLine contains \"kernel32\" or TargetProcessCommandLine contains \"CloseHandle\")))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "de46c52b-0bf8-4936-a327-aace94f94ac6",
+  "nl": "Process Explorer Driver Creation By Non-Sysinternals Binary. Detects creation of the Process Explorer drivers by processes other than Process Explorer (procexp) itself.\nHack tools or malware may use the Process Explorer driver to elevate privileges, drops it to disk for a few moments, runs a service using that driver and removes it afterwards.",
+  "gt": "imFileEvent\n| where (TargetFileName contains \"\\\\PROCEXP\" and TargetFileName endswith \".sys\") and (not((TargetFilePath endswith \"\\\\procexp.exe\" or TargetFilePath endswith \"\\\\procexp64.exe\" or TargetFilePath endswith \"\\\\procexp64a.exe\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "2f974656-6d83-4059-bbdf-68ac5403422f",
+  "nl": "Hermetic Wiper TG Process Patterns. Detects process execution patterns found in intrusions related to the Hermetic Wiper malware attacks against Ukraine in February 2022",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\policydefinitions\\\\postgresql.exe\" or ((TargetProcessCommandLine contains \"CSIDL_SYSTEM_DRIVE\\\\temp\\\\sys.tmp\" or TargetProcessCommandLine contains \" 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\__16\") or (TargetProcessCommandLine contains \"powershell -c \" and TargetProcessCommandLine contains \"\\\\comsvcs.dll MiniDump \" and TargetProcessCommandLine contains \"\\\\winupd.log full\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7fd164ba-126a-4d9c-9392-0d4f7c243df0",
+  "nl": "OneNote Attachment File Dropped In Suspicious Location. Detects creation of files with the \".one\"/\".onepkg\" extension in suspicious or uncommon locations. This could be a sign of attackers abusing OneNote attachments",
+  "gt": "imFileEvent\n| where ((TargetFileName contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" or TargetFileName contains \"\\\\Users\\\\Public\\\\\" or TargetFileName contains \"\\\\Windows\\\\Temp\\\\\" or TargetFileName contains \":\\\\Temp\\\\\") and (TargetFileName endswith \".one\" or TargetFileName endswith \".onepkg\")) and (not((TargetFilePath contains \":\\\\Program Files\\\\Microsoft Office\\\\\" and TargetFilePath endswith \"\\\\ONENOTE.EXE\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "b8fd0e93-ff58-4cbd-8f48-1c114e342e62",
+  "nl": "Windows Binaries Write Suspicious Extensions. Detects Windows executables that write files with suspicious extensions",
+  "gt": "imFileEvent\n| where (((TargetFilePath endswith \"\\\\csrss.exe\" or TargetFilePath endswith \"\\\\lsass.exe\" or TargetFilePath endswith \"\\\\RuntimeBroker.exe\" or TargetFilePath endswith \"\\\\sihost.exe\" or TargetFilePath endswith \"\\\\smss.exe\" or TargetFilePath endswith \"\\\\wininit.exe\" or TargetFilePath endswith \"\\\\winlogon.exe\") and (TargetFileName endswith \".bat\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".hta\" or TargetFileName endswith \".iso\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".txt\" or TargetFileName endswith \".vbe\" or TargetFileName endswith \".vbs\")) or ((TargetFilePath endswith \"\\\\dllhost.exe\" or TargetFilePath endswith \"\\\\rundll32.exe\" or TargetFilePath endswith \"\\\\svchost.exe\") and (TargetFileName endswith \".bat\" or TargetFileName endswith \".hta\" or TargetFileName endswith \".iso\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".vbe\" or TargetFileName endswith \".vbs\"))) and (not(((TargetFilePath =~ \"C:\\\\Windows\\\\System32\\\\dllhost.exe\" and (TargetFileName contains \":\\\\Users\\\\\" and TargetFileName contains \"\\\\AppData\\\\Local\\\\Temp\\\\__PSScriptPolicyTest_\") and TargetFileName endswith \".ps1\") or (TargetFilePath =~ \"C:\\\\Windows\\\\system32\\\\svchost.exe\" and (TargetFileName contains \"C:\\\\Windows\\\\System32\\\\GroupPolicy\\\\DataStore\\\\\" and TargetFileName contains \"\\\\sysvol\\\\\" and TargetFileName contains \"\\\\Policies\\\\\" and TargetFileName contains \"\\\\Machine\\\\Scripts\\\\Startup\\\\\") and (TargetFileName endswith \".ps1\" or TargetFileName endswith \".bat\")) or (TargetFilePath =~ \"C:\\\\Windows\\\\system32\\\\svchost.exe\" and (TargetFileName contains \"C:\\\\Program Files\\\\WindowsApps\\\\Clipchamp\" and TargetFileName contains \".ps1\")) or ((TargetFilePath in~ (\"C:\\\\Windows\\\\system32\\\\svchost.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\svchost.exe\")) and (TargetFileName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShellPreview\" or TargetFileName startswith \"C:\\\\Program Files (x86)\\\\WindowsApps\\\\Microsoft.PowerShellPreview\") and TargetFileName endswith \".ps1\"))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f63b56ee-3f79-4b8a-97fb-5c48007e8573",
+  "nl": "New DNS ServerLevelPluginDll Installed Via Dnscmd.EXE. Detects the installation of a DNS plugin DLL via ServerLevelPluginDll parameter in registry, which can be used to execute code in context of the DNS server (restart required)",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\dnscmd.exe\" and (TargetProcessCommandLine contains \"/config\" and TargetProcessCommandLine contains \"/serverlevelplugindll\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1ac14d38-3dfc-4635-92c7-e3fd1c5f5bfc",
+  "nl": "Winrar Compressing Dump Files. Detects execution of WinRAR in order to compress a file with a \".dmp\"/\".dump\" extension, which could be a step in a process of dump file exfiltration.",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\rar.exe\" or TargetProcessName endswith \"\\\\winrar.exe\") or TargetProcessFileDescription =~ \"Command line RAR\") and (TargetProcessCommandLine contains \".dmp\" or TargetProcessCommandLine contains \".dump\" or TargetProcessCommandLine contains \".hdmp\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e01b6eb5-1eb4-4465-a165-85d40d874add",
+  "nl": "COLDSTEEL RAT Anonymous User Process Execution. Detects the creation of a process executing as user called \"ANONYMOUS\" seen used by the \"MileStone2016\" variant of COLDSTEEL",
+  "gt": "imProcessCreate\n| where ((ParentProcessName contains \"\\\\Windows\\\\System32\\\\\" or ParentProcessName contains \"\\\\AppData\\\\\") or (ActingProcessName contains \"\\\\Windows\\\\System32\\\\\" or ActingProcessName contains \"\\\\AppData\\\\\")) and TargetUsername contains \"ANONYMOUS\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+  "nl": "PUA - CsExec Execution. Detects the use of the lesser known remote execution tool named CsExec a PsExec alternative",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\csexec.exe\" or TargetProcessFileDescription =~ \"csexec\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "52cad028-0ff0-4854-8f67-d25dfcbc78b4",
+  "nl": "HTML Help HH.EXE Suspicious Child Process. Detects a suspicious child process of a Microsoft HTML Help (HH.exe)",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\hh.exe\" or ActingProcessName endswith \"\\\\hh.exe\") and (TargetProcessName endswith \"\\\\CertReq.exe\" or TargetProcessName endswith \"\\\\CertUtil.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\installutil.exe\" or TargetProcessName endswith \"\\\\MSbuild.exe\" or TargetProcessName endswith \"\\\\MSHTA.EXE\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Maxim Pavlunin, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "df49c691-8026-48dd-94d3-4ba6a79102a8",
+  "nl": "DarkGate - Drop DarkGate Loader In C:\\Temp Directory. Detects attackers attempting to save, decrypt and execute the DarkGate Loader in C:\\temp folder.",
+  "gt": "imFileEvent\n| where (TargetFileName contains \":\\\\temp\\\\\" and (TargetFileName endswith \".au3\" or TargetFileName endswith \"\\\\autoit3.exe\")) or (TargetFilePath contains \":\\\\temp\\\\\" and (TargetFilePath endswith \".au3\" or TargetFilePath endswith \"\\\\autoit3.exe\"))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Tomasz Dyduch, Josh Nickels",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9f38c1db-e2ae-40bf-81d0-5b68f73fb512",
+  "nl": "Suspicious BitLocker Access Agent Update Utility Execution. Detects the execution of the BitLocker Access Agent Update Utility (baaupdate.exe) which is not a common parent process for other processes.\nSuspicious child processes spawned by baaupdate.exe could indicate an attempt at lateral movement via BitLocker DCOM & COM Hijacking.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\baaupdate.exe\" or ActingProcessName endswith \"\\\\baaupdate.exe\") and (TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "andrewdanis, Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f91ed517-a6ba-471d-9910-b3b4a398c0f3",
+  "nl": "Potentially Suspicious Windows App Activity. Detects potentially suspicious child process of applications launched from inside the WindowsApps directory. This could be a sign of a rogue \".appx\" package installation/execution",
+  "gt": "imProcessCreate\n| where (ParentProcessName contains \"C:\\\\Program Files\\\\WindowsApps\\\\\" or ActingProcessName contains \"C:\\\\Program Files\\\\WindowsApps\\\\\") and ((TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\wscript.exe\") or (TargetProcessCommandLine contains \"cmd /c\" or TargetProcessCommandLine contains \"Invoke-\" or TargetProcessCommandLine contains \"Base64\")) and (not((((ParentProcessName contains \":\\\\Program Files\\\\WindowsApps\\\\Microsoft.WindowsTerminal\" or ActingProcessName contains \":\\\\Program Files\\\\WindowsApps\\\\Microsoft.WindowsTerminal\") and (ParentProcessName endswith \"\\\\WindowsTerminal.exe\" or ActingProcessName endswith \"\\\\WindowsTerminal.exe\") and (TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\")) or ((ParentProcessName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.SysinternalsSuite\" or ActingProcessName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.SysinternalsSuite\") and TargetProcessName endswith \"\\\\cmd.exe\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "0f60b28c-64dd-4e2c-9a63-5334d3e3a6e6",
+  "nl": "Script Interpreter Spawning Credential Scanner - Windows. Detects a script interpreter process (like node.js or bun) spawning a known credential scanning tool (e.g., trufflehog, gitleaks).\nThis behavior is indicative of an attempt to find and steal secrets, as seen in the \"Shai-Hulud: The Second Coming\" campaign.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\node.exe\" or ParentProcessName endswith \"\\\\bun.exe\") or (ActingProcessName endswith \"\\\\node.exe\" or ActingProcessName endswith \"\\\\bun.exe\")) and ((TargetProcessName endswith \"trufflehog.exe\" or TargetProcessName endswith \"gitleaks.exe\") or (TargetProcessCommandLine contains \"trufflehog\" or TargetProcessCommandLine contains \"gitleaks\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "97805087-93ab-4203-b5cb-287cda6aecaa",
+  "nl": "FakeUpdates/SocGholish Activity. Detects initial execution of FakeUpdates/SocGholish malware via wscript that later executes commands via cmd or powershell.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\wscript.exe\" or ActingProcessName endswith \"\\\\wscript.exe\") and (ActingProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\" and ActingProcessCommandLine contains \".zip\" and ActingProcessCommandLine contains \"update\" and ActingProcessCommandLine contains \".js\") and (ActingProcessCommandLine contains \"Chrome\" or ActingProcessCommandLine contains \"Edge\" or ActingProcessCommandLine contains \"Firefox\" or ActingProcessCommandLine contains \"Opera\" or ActingProcessCommandLine contains \"Brave\" or ActingProcessCommandLine contains \"Vivaldi\") and (TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "54127bd4-f541-4ac3-afdb-ea073f63f692",
+  "nl": "Potential Persistence Via Notepad++ Plugins. Detects creation of new \".dll\" files inside the plugins directory of a notepad++ installation by a process other than \"gup.exe\". Which could indicates possible persistence",
+  "gt": "imFileEvent\n| where (TargetFileName contains \"\\\\Notepad++\\\\plugins\\\\\" and TargetFileName endswith \".dll\") and (not((TargetFilePath endswith \"\\\\Notepad++\\\\updater\\\\gup.exe\" or (TargetFilePath startswith \"C:\\\\Users\\\\\" and TargetFilePath contains \"\\\\AppData\\\\Local\\\\Temp\\\\\" and (TargetFilePath endswith \"\\\\target.exe\" or TargetFilePath endswith \"Installer.x64.exe\")) or (TargetFilePath contains \"\\\\npp.\" and TargetFilePath endswith \".exe\" and (TargetFileName in~ (\"C:\\\\Program Files\\\\Notepad++\\\\plugins\\\\NppExport\\\\NppExport.dll\", \"C:\\\\Program Files\\\\Notepad++\\\\plugins\\\\mimeTools\\\\mimeTools.dll\", \"C:\\\\Program Files\\\\Notepad++\\\\plugins\\\\NppConverter\\\\NppConverter.dll\", \"C:\\\\Program Files\\\\Notepad++\\\\plugins\\\\Config\\\\nppPluginList.dll\"))))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d937b75f-a665-4480-88a5-2f20e9f9b22a",
+  "nl": "Possible Privilege Escalation via Weak Service Permissions. Detection of sc.exe utility spawning by user with Medium integrity level to change service ImagePath or FailureCommand",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\sc.exe\" and (TargetProcessIntegrityLevel in~ (\"Medium\", \"S-1-16-8192\"))) and ((TargetProcessCommandLine contains \"config\" and TargetProcessCommandLine contains \"binPath\") or (TargetProcessCommandLine contains \"failure\" and TargetProcessCommandLine contains \"command\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Teymur Kheirkhabarov",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "2c6bea3a-ef58-4f2e-a775-4928f6b7c58a",
+  "nl": "Raspberry Robin Initial Execution From External Drive. Detects the initial execution of the Raspberry Robin malware from an external drive using \"Cmd.EXE\".",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\cmd.exe\" or ActingProcessName endswith \"\\\\cmd.exe\") and ActingProcessCommandLine contains \"/r\" and (ActingProcessCommandLine endswith \".bin\" or ActingProcessCommandLine endswith \".ico\" or ActingProcessCommandLine endswith \".lnk\" or ActingProcessCommandLine endswith \".lo\" or ActingProcessCommandLine endswith \".sv\" or ActingProcessCommandLine endswith \".usb\")) and (TargetProcessName endswith \"\\\\msiexec.exe\" and (TargetProcessCommandLine contains \"-q\" or TargetProcessCommandLine contains \"/q\" or TargetProcessCommandLine contains \"–q\" or TargetProcessCommandLine contains \"—q\" or TargetProcessCommandLine contains \"―q\")) and (TargetProcessCommandLine contains \"http:\" or TargetProcessCommandLine contains \"https:\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "3121461b-5aa0-4a41-b910-66d25524edbb",
+  "nl": "Winnti Malware HK University Campaign. Detects specific process characteristics of Winnti malware noticed in Dec/Jan 2020 in a campaign against Honk Kong universities",
+  "gt": "imProcessCreate\n| where (((ParentProcessName contains \"C:\\\\Windows\\\\Temp\" or ParentProcessName contains \"\\\\hpqhvind.exe\") or (ActingProcessName contains \"C:\\\\Windows\\\\Temp\" or ActingProcessName contains \"\\\\hpqhvind.exe\")) and TargetProcessName startswith \"C:\\\\ProgramData\\\\DRM\") or ((ParentProcessName startswith \"C:\\\\ProgramData\\\\DRM\" or ActingProcessName startswith \"C:\\\\ProgramData\\\\DRM\") and TargetProcessName endswith \"\\\\wmplayer.exe\") or ((ParentProcessName endswith \"\\\\Test.exe\" or ActingProcessName endswith \"\\\\Test.exe\") and TargetProcessName endswith \"\\\\wmplayer.exe\") or TargetProcessName =~ \"C:\\\\ProgramData\\\\DRM\\\\CLR\\\\CLR.exe\" or ((ParentProcessName startswith \"C:\\\\ProgramData\\\\DRM\\\\Windows\" or ActingProcessName startswith \"C:\\\\ProgramData\\\\DRM\\\\Windows\") and TargetProcessName endswith \"\\\\SearchFilterHost.exe\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Markus Neis",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "15b75071-74cc-47e0-b4c6-b43744a62a2b",
+  "nl": "Suspicious Process Start Locations. Detects suspicious process run from unusual locations",
+  "gt": "imProcessCreate\n| where (TargetProcessName contains \":\\\\RECYCLER\\\\\" or TargetProcessName contains \":\\\\SystemVolumeInformation\\\\\") or (TargetProcessName startswith \"C:\\\\Windows\\\\Tasks\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\debug\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\fonts\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\help\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\drivers\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\addins\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\cursors\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\system32\\\\tasks\\\\\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "juju4, Jonhnathan Ribeiro, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+  "nl": "Potential Lateral Movement via Windows Remote Shell. Detects a child process spawned by 'winrshost.exe', which suggests remote command execution through Windows Remote Shell (WinRs) and may indicate potential lateral movement activity.",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\winrshost.exe\" or ActingProcessName endswith \"\\\\winrshost.exe\") and (not(TargetProcessName =~ \"C:\\\\Windows\\\\System32\\\\conhost.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Liran Ravich",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a018fdc3-46a3-44e5-9afb-2cd4af1d4b39",
+  "nl": "Suspicious Execution From Outlook Temporary Folder. Detects a suspicious program execution in Outlook temp folder",
+  "gt": "imProcessCreate\n| where TargetProcessName contains \"\\\\Temporary Internet Files\\\\Content.Outlook\\\\\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d65aee4d-2292-4cea-b832-83accd6cfa43",
+  "nl": "Arbitrary Binary Execution Using GUP Utility. Detects execution of the Notepad++ updater (gup) to launch other commands or executables",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\gup.exe\" or ActingProcessName endswith \"\\\\gup.exe\") and TargetProcessName endswith \"\\\\explorer.exe\") and (not(((TargetProcessName endswith \"\\\\explorer.exe\" and TargetProcessCommandLine contains \"\\\\Notepad++\\\\notepad++.exe\") or (ParentProcessName contains \"\\\\Notepad++\\\\updater\\\\\" or ActingProcessName contains \"\\\\Notepad++\\\\updater\\\\\") or isnull(TargetProcessCommandLine))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a05baa88-e922-4001-bc4d-8738135f27de",
+  "nl": "Process Monitor Driver Creation By Non-Sysinternals Binary. Detects creation of the Process Monitor driver by processes other than Process Monitor (procmon) itself.",
+  "gt": "imFileEvent\n| where (TargetFileName contains \"\\\\procmon\" and TargetFileName endswith \".sys\") and (not((TargetFilePath endswith \"\\\\procmon.exe\" or TargetFilePath endswith \"\\\\procmon64.exe\" or TargetFilePath endswith \"\\\\procmon64a.exe\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "7c97c625-0350-4f0a-8943-f6cadc88125e",
+  "nl": "Mint Sandstorm - Log4J Wstomcat Process Execution. Detects Log4J Wstomcat process execution as seen in Mint Sandstorm activity",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\ws_tomcatservice.exe\" or ActingProcessName endswith \"\\\\ws_tomcatservice.exe\") and (not(TargetProcessName endswith \"\\\\repadmin.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), MSTIC (idea)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d102b8f5-61dc-4e68-bd83-9a3187c67377",
+  "nl": "Renamed VsCode Code Tunnel Execution - File Indicator. Detects the creation of a file with the name \"code_tunnel.json\" which indicate execution and usage of VsCode tunneling utility by an \"Image\" or \"Process\" other than VsCode.",
+  "gt": "imFileEvent\n| where TargetFileName endswith \"\\\\code_tunnel.json\" and (not((TargetFilePath endswith \"\\\\code-tunnel.exe\" or TargetFilePath endswith \"\\\\code.exe\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d487ed4a-fd24-436d-a0b2-f4e95f7b2635",
+  "nl": "Suspicious ClickFix/FileFix Execution Pattern. Detects suspicious execution patterns where users are tricked into running malicious commands via clipboard manipulation, either through the Windows Run dialog (ClickFix) or File Explorer address bar (FileFix).\nAttackers leverage social engineering campaigns—such as fake CAPTCHA challenges or urgent alerts—encouraging victims to paste clipboard contents, often executing mshta.exe, powershell.exe, or similar commands to infect systems.",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\explorer.exe\" or ActingProcessName endswith \"\\\\explorer.exe\") and TargetProcessCommandLine contains \"#\") and (TargetProcessCommandLine contains \"account\" or TargetProcessCommandLine contains \"anti-bot\" or TargetProcessCommandLine contains \"botcheck\" or TargetProcessCommandLine contains \"captcha\" or TargetProcessCommandLine contains \"challenge\" or TargetProcessCommandLine contains \"confirmation\" or TargetProcessCommandLine contains \"fraud\" or TargetProcessCommandLine contains \"human\" or TargetProcessCommandLine contains \"identification\" or TargetProcessCommandLine contains \"identificator\" or TargetProcessCommandLine contains \"identity\" or TargetProcessCommandLine contains \"robot\" or TargetProcessCommandLine contains \"validation\" or TargetProcessCommandLine contains \"verification\" or TargetProcessCommandLine contains \"verify\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "montysecurity, Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "c61daa90-3c1e-4f18-af62-8f288b5c9aaf",
+  "nl": "Uncommon File Creation By Mysql Daemon Process. Detects the creation of files with scripting or executable extensions by Mysql daemon.\nWhich could be an indicator of \"User Defined Functions\" abuse to download malware.",
+  "gt": "imFileEvent\n| where (TargetFilePath endswith \"\\\\mysqld.exe\" or TargetFilePath endswith \"\\\\mysqld-nt.exe\") and (TargetFileName endswith \".bat\" or TargetFileName endswith \".dat\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".psm1\" or TargetFileName endswith \".vbe\" or TargetFileName endswith \".vbs\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Joseph Kamau",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "fdd84c68-a1f6-47c9-9477-920584f94905",
+  "nl": "Exploit for CVE-2017-8759. Detects Winword starting uncommon sub process csc.exe as used in exploits for CVE-2017-8759",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\WINWORD.EXE\" or ActingProcessName endswith \"\\\\WINWORD.EXE\") and TargetProcessName endswith \"\\\\csc.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "02773bed-83bf-469f-b7ff-e676e7d78bab",
+  "nl": "BloodHound Collection Files. Detects default file names outputted by the BloodHound collection tool SharpHound",
+  "gt": "imFileEvent\n| where (TargetFileName endswith \"BloodHound.zip\" or TargetFileName endswith \"_computers.json\" or TargetFileName endswith \"_containers.json\" or TargetFileName endswith \"_gpos.json\" or TargetFileName endswith \"_groups.json\" or TargetFileName endswith \"_ous.json\" or TargetFileName endswith \"_users.json\") and (not((TargetFilePath endswith \"\\\\svchost.exe\" and TargetFileName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.\" and TargetFileName endswith \"\\\\pocket_containers.json\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "C.J. May",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "34ebb878-1b15-4895-b352-ca2eeb99b274",
+  "nl": "Suspicious Execution of Shutdown. Use of the commandline to shutdown or reboot windows",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\shutdown.exe\" and (TargetProcessCommandLine contains \"/r \" or TargetProcessCommandLine contains \"/s \")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a7c3d773-caef-227e-a7e7-c2f13c622329",
+  "nl": "Bad Opsec Defaults Sacrificial Processes With Improper Arguments. Detects attackers using tooling with bad opsec defaults.\nE.g. spawning a sacrificial process to inject a capability into the process without taking into account how the process is normally run.\nOne trivial example of this is using rundll32.exe without arguments as a sacrificial process (default in CS, now highlighted by c2lint), running WerFault without arguments (Kraken - credit am0nsec), and other examples.",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\WerFault.exe\" and TargetProcessCommandLine endswith \"WerFault.exe\") or (TargetProcessName endswith \"\\\\rundll32.exe\" and TargetProcessCommandLine endswith \"rundll32.exe\") or (TargetProcessName endswith \"\\\\regsvcs.exe\" and TargetProcessCommandLine endswith \"regsvcs.exe\") or (TargetProcessName endswith \"\\\\regasm.exe\" and TargetProcessCommandLine endswith \"regasm.exe\") or (TargetProcessName endswith \"\\\\regsvr32.exe\" and TargetProcessCommandLine endswith \"regsvr32.exe\")) and (not((((ParentProcessName contains \"\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{\" or ActingProcessName contains \"\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{\") and TargetProcessName endswith \"\\\\rundll32.exe\" and TargetProcessCommandLine endswith \"rundll32.exe\") or (((ParentProcessName contains \"\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\\" or ParentProcessName contains \"\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\\") or (ActingProcessName contains \"\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\\" or ActingProcessName contains \"\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\\")) and (ParentProcessName endswith \"\\\\Installer\\\\setup.exe\" or ActingProcessName endswith \"\\\\Installer\\\\setup.exe\") and ActingProcessCommandLine contains \"--uninstall \" and TargetProcessName endswith \"\\\\rundll32.exe\" and TargetProcessCommandLine endswith \"rundll32.exe\"))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Oleg Kolesnikov @securonix invrep_de, oscd.community, Florian Roth (Nextron Systems), Christian Burkard (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "958d81aa-8566-4cea-a565-59ccd4df27b0",
+  "nl": "Defrag Deactivation. Detects the deactivation and disabling of the Scheduled defragmentation task as seen by Slingshot APT group",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\schtasks.exe\" and (TargetProcessCommandLine contains \"/delete\" or TargetProcessCommandLine contains \"/change\") and (TargetProcessCommandLine contains \"/TN\" and TargetProcessCommandLine contains \"\\\\Microsoft\\\\Windows\\\\Defrag\\\\ScheduledDefrag\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Bartlomiej Czyz (@bczyz1)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "327f48c1-a6db-4eb8-875a-f6981f1b0183",
+  "nl": "Port Forwarding Activity Via SSH.EXE. Detects port forwarding activity via SSH.exe",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\ssh.exe\" and (TargetProcessCommandLine contains \" -R \" or TargetProcessCommandLine contains \" /R \" or TargetProcessCommandLine contains \" –R \" or TargetProcessCommandLine contains \" —R \" or TargetProcessCommandLine contains \" ―R \")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "a6a39bdb-935c-4f0a-ab77-35f4bbf44d33",
+  "nl": "Potentially Suspicious Powershell Script Execution From Temp Folder. Detects a potentially suspicious powershell script executions from temporary folder",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\") and (TargetProcessCommandLine contains \"\\\\Windows\\\\Temp\" or TargetProcessCommandLine contains \"\\\\Temporary Internet\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\" or TargetProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\Temp\" or TargetProcessCommandLine contains \"%TEMP%\" or TargetProcessCommandLine contains \"%TMP%\" or TargetProcessCommandLine contains \"%LocalAppData%\\\\Temp\")) and (not((TargetProcessCommandLine contains \"-WindowStyle hidden -Verb runAs\" or TargetProcessCommandLine contains \"\\\\Windows\\\\system32\\\\config\\\\systemprofile\\\\AppData\\\\Local\\\\Temp\\\\Amazon\\\\EC2-Windows\\\\\" or (TargetProcessCommandLine contains \" >\" or TargetProcessCommandLine contains \"Out-File\" or TargetProcessCommandLine contains \"ConvertTo-Json\") or (((ParentProcessName in~ (\"C:\\\\Windows\\\\System32\\\\Msiexec.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\Msiexec.exe\")) or (ActingProcessName in~ (\"C:\\\\Windows\\\\System32\\\\Msiexec.exe\", \"C:\\\\Windows\\\\SysWOW64\\\\Msiexec.exe\"))) and TargetProcessName endswith \"\\\\powershell.exe\" and (TargetProcessCommandLine contains \"-NoProfile -ExecutionPolicy Bypass -Command\" and TargetProcessCommandLine contains \"AppData\\\\Local\\\\Temp\\\\\" and TargetProcessCommandLine contains \"Install-Chocolatey.ps1\")))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Max Altgelt (Nextron Systems), Tim Shelton",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+  "nl": "PUA - DefenderCheck Execution. Detects the use of DefenderCheck, a tool to evaluate the signatures used in Microsoft Defender. It can be used to figure out the strings / byte chains used in Microsoft Defender to detect a tool and thus used for AV evasion.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\DefenderCheck.exe\" or TargetProcessFileDescription =~ \"DefenderCheck\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "dd6b39d9-d9be-4a3b-8fe0-fe3c6a5c1795",
+  "nl": "Use NTFS Short Name in Command Line. Detect use of the Windows 8.3 short name. Which could be used as a method to avoid command-line detection",
+  "gt": "imProcessCreate\n| where (TargetProcessCommandLine contains \"~1.exe\" or TargetProcessCommandLine contains \"~1.bat\" or TargetProcessCommandLine contains \"~1.msi\" or TargetProcessCommandLine contains \"~1.vbe\" or TargetProcessCommandLine contains \"~1.vbs\" or TargetProcessCommandLine contains \"~1.dll\" or TargetProcessCommandLine contains \"~1.ps1\" or TargetProcessCommandLine contains \"~1.js\" or TargetProcessCommandLine contains \"~1.hta\" or TargetProcessCommandLine contains \"~2.exe\" or TargetProcessCommandLine contains \"~2.bat\" or TargetProcessCommandLine contains \"~2.msi\" or TargetProcessCommandLine contains \"~2.vbe\" or TargetProcessCommandLine contains \"~2.vbs\" or TargetProcessCommandLine contains \"~2.dll\" or TargetProcessCommandLine contains \"~2.ps1\" or TargetProcessCommandLine contains \"~2.js\" or TargetProcessCommandLine contains \"~2.hta\") and (not((((ParentProcessName endswith \"\\\\WebEx\\\\WebexHost.exe\" or ParentProcessName endswith \"\\\\thor\\\\thor64.exe\") or (ActingProcessName endswith \"\\\\WebEx\\\\WebexHost.exe\" or ActingProcessName endswith \"\\\\thor\\\\thor64.exe\")) or TargetProcessCommandLine contains \"C:\\\\xampp\\\\vcredist\\\\VCREDI~1.EXE\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "0e20c89d-2264-44ae-8238-aeeaba609ece",
+  "nl": "Potential Persistence Via Microsoft Office Startup Folder. Detects creation of Microsoft Office files inside of one of the default startup folders in order to achieve persistence.",
+  "gt": "imFileEvent\n| where (((TargetFileName contains \"\\\\Microsoft\\\\Word\\\\STARTUP\" or (TargetFileName contains \"\\\\Office\" and TargetFileName contains \"\\\\Program Files\" and TargetFileName contains \"\\\\STARTUP\")) and (TargetFileName endswith \".doc\" or TargetFileName endswith \".docm\" or TargetFileName endswith \".docx\" or TargetFileName endswith \".dot\" or TargetFileName endswith \".dotm\" or TargetFileName endswith \".rtf\")) or ((TargetFileName contains \"\\\\Microsoft\\\\Excel\\\\XLSTART\" or (TargetFileName contains \"\\\\Office\" and TargetFileName contains \"\\\\Program Files\" and TargetFileName contains \"\\\\XLSTART\")) and (TargetFileName endswith \".xls\" or TargetFileName endswith \".xlsm\" or TargetFileName endswith \".xlsx\" or TargetFileName endswith \".xlt\" or TargetFileName endswith \".xltm\"))) and (not((TargetFilePath endswith \"\\\\WINWORD.exe\" or TargetFilePath endswith \"\\\\EXCEL.exe\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Max Altgelt (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "023394c4-29d5-46ab-92b8-6a534c6f447b",
+  "nl": "Suspicious HWP Sub Processes. Detects suspicious Hangul Word Processor (Hanword) sub processes that could indicate an exploitation",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\Hwp.exe\" or ActingProcessName endswith \"\\\\Hwp.exe\") and TargetProcessName endswith \"\\\\gbb.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1e75c1cc-c5d4-42aa-ac3d-91b0b68b3b4c",
+  "nl": "Arbitrary File Download Via Squirrel.EXE. Detects the usage of the \"Squirrel.exe\" to download arbitrary files. This binary is part of multiple Electron based software installations (Slack, Teams, Discord, etc.)",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\squirrel.exe\" or TargetProcessName endswith \"\\\\update.exe\") and (TargetProcessCommandLine contains \" --download \" or TargetProcessCommandLine contains \" --update \" or TargetProcessCommandLine contains \" --updateRollback=\") and TargetProcessCommandLine contains \"http\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems), Karneades / Markus Neis, Jonhnathan Ribeiro, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e4a6b256-3e47-40fc-89d2-7a477edd6915",
+  "nl": "System File Execution Location Anomaly. Detects the execution of a Windows system binary that is usually located in the system folder from an uncommon location.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\atbroker.exe\" or TargetProcessName endswith \"\\\\audiodg.exe\" or TargetProcessName endswith \"\\\\bcdedit.exe\" or TargetProcessName endswith \"\\\\bitsadmin.exe\" or TargetProcessName endswith \"\\\\certreq.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\cmstp.exe\" or TargetProcessName endswith \"\\\\conhost.exe\" or TargetProcessName endswith \"\\\\consent.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\csrss.exe\" or TargetProcessName endswith \"\\\\dashost.exe\" or TargetProcessName endswith \"\\\\defrag.exe\" or TargetProcessName endswith \"\\\\dfrgui.exe\" or TargetProcessName endswith \"\\\\dism.exe\" or TargetProcessName endswith \"\\\\dllhost.exe\" or TargetProcessName endswith \"\\\\dllhst3g.exe\" or TargetProcessName endswith \"\\\\dwm.exe\" or TargetProcessName endswith \"\\\\eventvwr.exe\" or TargetProcessName endswith \"\\\\fsquirt.exe\" or TargetProcessName endswith \"\\\\finger.exe\" or TargetProcessName endswith \"\\\\logonui.exe\" or TargetProcessName endswith \"\\\\LsaIso.exe\" or TargetProcessName endswith \"\\\\lsass.exe\" or TargetProcessName endswith \"\\\\lsm.exe\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\ntoskrnl.exe\" or TargetProcessName endswith \"\\\\powershell_ise.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\runonce.exe\" or TargetProcessName endswith \"\\\\RuntimeBroker.exe\" or TargetProcessName endswith \"\\\\schtasks.exe\" or TargetProcessName endswith \"\\\\services.exe\" or TargetProcessName endswith \"\\\\sihost.exe\" or TargetProcessName endswith \"\\\\smartscreen.exe\" or TargetProcessName endswith \"\\\\smss.exe\" or TargetProcessName endswith \"\\\\spoolsv.exe\" or TargetProcessName endswith \"\\\\svchost.exe\" or TargetProcessName endswith \"\\\\taskhost.exe\" or TargetProcessName endswith \"\\\\taskhostw.exe\" or TargetProcessName endswith \"\\\\Taskmgr.exe\" or TargetProcessName endswith \"\\\\userinit.exe\" or TargetProcessName endswith \"\\\\werfault.exe\" or TargetProcessName endswith \"\\\\werfaultsecure.exe\" or TargetProcessName endswith \"\\\\wininit.exe\" or TargetProcessName endswith \"\\\\winlogon.exe\" or TargetProcessName endswith \"\\\\winver.exe\" or TargetProcessName endswith \"\\\\wlanext.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\wsl.exe\" or TargetProcessName endswith \"\\\\wsmprovhost.exe\") and (not(((TargetProcessName startswith \"C:\\\\$WINDOWS.~BT\\\\\" or TargetProcessName startswith \"C:\\\\$WinREAgent\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\SoftwareDistribution\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\System32\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\SystemTemp\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\SysWOW64\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\uus\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\WinSxS\\\\\") or ((TargetProcessName contains \"C:\\\\Program Files\\\\PowerShell\\\\7\\\\\" or TargetProcessName contains \"C:\\\\Program Files\\\\PowerShell\\\\7-preview\\\\\" or TargetProcessName contains \"C:\\\\Program Files\\\\WindowsApps\\\\Microsoft.PowerShellPreview\" or TargetProcessName contains \"\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\Microsoft.PowerShellPreview\") and TargetProcessName endswith \"\\\\pwsh.exe\") or ((TargetProcessName startswith \"C:\\\\Program Files\\\\WindowsApps\\\\MicrosoftCorporationII.WindowsSubsystemForLinux\" or TargetProcessName startswith \"C:\\\\Program Files\\\\WSL\\\\\") and TargetProcessName endswith \"\\\\wsl.exe\") or (TargetProcessName startswith \"C:\\\\Users\\\\'\" and TargetProcessName contains \"\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\\" and TargetProcessName endswith \"\\\\wsl.exe\")))) and (not(TargetProcessName contains \"\\\\SystemRoot\\\\System32\\\\\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), Patrick Bareiss, Anton Kutepov, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "83865853-59aa-449e-9600-74b9d89a6d6e",
+  "nl": "Audio Capture via SoundRecorder. Detect attacker collecting audio via SoundRecorder application.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\SoundRecorder.exe\" and TargetProcessCommandLine contains \"/FILE\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "E.M. Anhaus (originally from Atomic Blue Detections, Endgame), oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "b2ddd389-f676-4ac4-845a-e00781a48e5f",
+  "nl": "Using SettingSyncHost.exe as LOLBin. Detects using SettingSyncHost.exe to run hijacked binary",
+  "gt": "imProcessCreate\n| where (not((TargetProcessName startswith \"C:\\\\Windows\\\\System32\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\SysWOW64\\\\\"))) and (ActingProcessCommandLine contains \"cmd.exe /c\" and ActingProcessCommandLine contains \"RoamDiag.cmd\" and ActingProcessCommandLine contains \"-outputpath\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Anton Kutepov, oscd.community",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "811f459f-9231-45d4-959a-0266c6311987",
+  "nl": "Suspicious Child Process Of BgInfo.EXE. Detects suspicious child processes of \"BgInfo.exe\" which could be a sign of potential abuse of the binary to proxy execution via external VBScript",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\bginfo.exe\" or ParentProcessName endswith \"\\\\bginfo64.exe\") or (ActingProcessName endswith \"\\\\bginfo.exe\" or ActingProcessName endswith \"\\\\bginfo64.exe\")) and ((TargetProcessName endswith \"\\\\calc.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\notepad.exe\" or TargetProcessName endswith \"\\\\powershell.exe\" or TargetProcessName endswith \"\\\\pwsh.exe\" or TargetProcessName endswith \"\\\\wscript.exe\") or (TargetProcessName contains \"\\\\AppData\\\\Local\\\\\" or TargetProcessName contains \"\\\\AppData\\\\Roaming\\\\\" or TargetProcessName contains \":\\\\Users\\\\Public\\\\\" or TargetProcessName contains \":\\\\Temp\\\\\" or TargetProcessName contains \":\\\\Windows\\\\Temp\\\\\" or TargetProcessName contains \":\\\\PerfLogs\\\\\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "ef64fc9c-a45e-43cc-8fd8-7d75d73b4c99",
+  "nl": "Wusa.EXE Executed By Parent Process Located In Suspicious Location. Detects execution of the \"wusa.exe\" (Windows Update Standalone Installer) utility by a parent process that is located in a suspicious location.\nAttackers could instantiate an instance of \"wusa.exe\" in order to bypass User Account Control (UAC). They can duplicate the access token from \"wusa.exe\" to gain elevated privileges.",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\wusa.exe\" and (((ParentProcessName contains \":\\\\Perflogs\\\\\" or ParentProcessName contains \":\\\\Users\\\\Public\\\\\" or ParentProcessName contains \":\\\\Windows\\\\Temp\\\\\" or ParentProcessName contains \"\\\\Appdata\\\\Local\\\\Temp\\\\\" or ParentProcessName contains \"\\\\Temporary Internet\") or (ActingProcessName contains \":\\\\Perflogs\\\\\" or ActingProcessName contains \":\\\\Users\\\\Public\\\\\" or ActingProcessName contains \":\\\\Windows\\\\Temp\\\\\" or ActingProcessName contains \"\\\\Appdata\\\\Local\\\\Temp\\\\\" or ActingProcessName contains \"\\\\Temporary Internet\")) or (((ParentProcessName contains \":\\\\Users\\\\\" and ParentProcessName contains \"\\\\Favorites\\\\\") or (ActingProcessName contains \":\\\\Users\\\\\" and ActingProcessName contains \"\\\\Favorites\\\\\")) or ((ParentProcessName contains \":\\\\Users\\\\\" and ParentProcessName contains \"\\\\Favourites\\\\\") or (ActingProcessName contains \":\\\\Users\\\\\" and ActingProcessName contains \"\\\\Favourites\\\\\")) or ((ParentProcessName contains \":\\\\Users\\\\\" and ParentProcessName contains \"\\\\Contacts\\\\\") or (ActingProcessName contains \":\\\\Users\\\\\" and ActingProcessName contains \"\\\\Contacts\\\\\")) or ((ParentProcessName contains \":\\\\Users\\\\\" and ParentProcessName contains \"\\\\Pictures\\\\\") or (ActingProcessName contains \":\\\\Users\\\\\" and ActingProcessName contains \"\\\\Pictures\\\\\")))) and (not(TargetProcessCommandLine contains \".msu\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "X__Junior (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+  "nl": "Potential Dridex Activity. Detects potential Dridex acitvity via specific process patterns",
+  "gt": "imProcessCreate\n| where ((TargetProcessName endswith \"\\\\svchost.exe\" and (TargetProcessCommandLine contains \"C:\\\\Users\\\\\" and TargetProcessCommandLine contains \"\\\\Desktop\\\\\")) and (not((ParentProcessName startswith \"C:\\\\Windows\\\\System32\\\\\" or ActingProcessName startswith \"C:\\\\Windows\\\\System32\\\\\")))) or (((ParentProcessName endswith \"\\\\excel.exe\" or ActingProcessName endswith \"\\\\excel.exe\") and TargetProcessName endswith \"\\\\regsvr32.exe\" and (TargetProcessCommandLine contains \" -s \" or TargetProcessCommandLine contains \"\\\\AppData\\\\Local\\\\Temp\\\\\")) and (not(TargetProcessCommandLine contains \".dll\"))) or ((ParentProcessName endswith \"\\\\svchost.exe\" or ActingProcessName endswith \"\\\\svchost.exe\") and ((TargetProcessName endswith \"\\\\whoami.exe\" and TargetProcessCommandLine contains \" /all\") or ((TargetProcessName endswith \"\\\\net.exe\" or TargetProcessName endswith \"\\\\net1.exe\") and TargetProcessCommandLine contains \" view\")))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems), oscd.community, Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9fff585c-c33e-4a86-b3cd-39312079a65f",
+  "nl": "Taskmgr as LOCAL_SYSTEM. Detects the creation of taskmgr.exe process in context of LOCAL_SYSTEM",
+  "gt": "imProcessCreate\n| where (TargetUsername contains \"AUTHORI\" or TargetUsername contains \"AUTORI\") and TargetProcessName endswith \"\\\\taskmgr.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "d2eb17db-1d39-41dc-b57f-301f6512fa75",
+  "nl": "Potentially Suspicious Command Targeting Teams Sensitive Files. Detects a commandline containing references to the Microsoft Teams database or cookies files from a process other than Teams.\nThe database might contain authentication tokens and other sensitive information about the logged in accounts.",
+  "gt": "imProcessCreate\n| where (TargetProcessCommandLine contains \"\\\\Microsoft\\\\Teams\\\\Cookies\" or TargetProcessCommandLine contains \"\\\\Microsoft\\\\Teams\\\\Local Storage\\\\leveldb\") and (not(TargetProcessName endswith \"\\\\Microsoft\\\\Teams\\\\current\\\\Teams.exe\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@SerkinValery",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "da2738f2-fadb-4394-afa7-0a0674885afa",
+  "nl": "Sdclt Child Processes. A General detection for sdclt spawning new processes. This could be an indicator of sdclt being used for bypass UAC techniques.",
+  "gt": "imProcessCreate\n| where ParentProcessName endswith \"\\\\sdclt.exe\" or ActingProcessName endswith \"\\\\sdclt.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4e7050dd-e548-483f-b7d6-527ab4fa784d",
+  "nl": "NTDS.DIT Creation By Uncommon Parent Process. Detects creation of a file named \"ntds.dit\" (Active Directory Database) by an uncommon parent process or directory",
+  "gt": "imFileEvent\n| where TargetFileName endswith \"\\\\ntds.dit\" and ((ActingProcessName endswith \"\\\\cscript.exe\" or ActingProcessName endswith \"\\\\httpd.exe\" or ActingProcessName endswith \"\\\\nginx.exe\" or ActingProcessName endswith \"\\\\php-cgi.exe\" or ActingProcessName endswith \"\\\\powershell.exe\" or ActingProcessName endswith \"\\\\pwsh.exe\" or ActingProcessName endswith \"\\\\w3wp.exe\" or ActingProcessName endswith \"\\\\wscript.exe\") or (ActingProcessName contains \"\\\\apache\" or ActingProcessName contains \"\\\\tomcat\" or ActingProcessName contains \"\\\\AppData\\\\\" or ActingProcessName contains \"\\\\Temp\\\\\" or ActingProcessName contains \"\\\\Public\\\\\" or ActingProcessName contains \"\\\\PerfLogs\\\\\"))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "4f647cfa-b598-4e12-ad69-c68dd16caef8",
+  "nl": "DumpStack.log Defender Evasion. Detects the use of the filename DumpStack.log to evade Microsoft Defender",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\DumpStack.log\" or TargetProcessCommandLine contains \" -o DumpStack.log\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "12b8e9f5-96b2-41e1-9a42-8c6779a5c184",
+  "nl": "Potentially Suspicious Execution Of PDQDeployRunner. Detects suspicious execution of \"PDQDeployRunner\" which is part of the PDQDeploy service stack that is responsible for executing commands and packages on a remote machines",
+  "gt": "imProcessCreate\n| where (ParentProcessName contains \"\\\\PDQDeployRunner-\" or ActingProcessName contains \"\\\\PDQDeployRunner-\") and ((TargetProcessName endswith \"\\\\bash.exe\" or TargetProcessName endswith \"\\\\certutil.exe\" or TargetProcessName endswith \"\\\\cmd.exe\" or TargetProcessName endswith \"\\\\csc.exe\" or TargetProcessName endswith \"\\\\cscript.exe\" or TargetProcessName endswith \"\\\\dllhost.exe\" or TargetProcessName endswith \"\\\\mshta.exe\" or TargetProcessName endswith \"\\\\msiexec.exe\" or TargetProcessName endswith \"\\\\regsvr32.exe\" or TargetProcessName endswith \"\\\\rundll32.exe\" or TargetProcessName endswith \"\\\\scriptrunner.exe\" or TargetProcessName endswith \"\\\\wmic.exe\" or TargetProcessName endswith \"\\\\wscript.exe\" or TargetProcessName endswith \"\\\\wsl.exe\") or (TargetProcessName contains \":\\\\ProgramData\\\\\" or TargetProcessName contains \":\\\\Users\\\\Public\\\\\" or TargetProcessName contains \":\\\\Windows\\\\TEMP\\\\\" or TargetProcessName contains \"\\\\AppData\\\\Local\\\\Temp\") or (TargetProcessCommandLine contains \" -decode \" or TargetProcessCommandLine contains \" -enc \" or TargetProcessCommandLine contains \" -encodedcommand \" or TargetProcessCommandLine contains \" -w hidden\" or TargetProcessCommandLine contains \"DownloadString\" or TargetProcessCommandLine contains \"FromBase64String\" or TargetProcessCommandLine contains \"http\" or TargetProcessCommandLine contains \"iex \" or TargetProcessCommandLine contains \"Invoke-\"))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+  "nl": "Suspicious DotNET CLR Usage Log Artifact. Detects the creation of Usage Log files by the CLR (clr.dll). These files are named after the executing process once the assembly is finished executing for the first time in the (user) session context.",
+  "gt": "imFileEvent\n| where (TargetFileName endswith \"\\\\UsageLogs\\\\cmstp.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\cscript.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\mshta.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\msxsl.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\regsvr32.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\rundll32.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\svchost.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\wscript.exe.log\" or TargetFileName endswith \"\\\\UsageLogs\\\\wmic.exe.log\") and (not((ActingProcessName endswith \"\\\\MsiExec.exe\" and ActingProcessCommandLine contains \" -Embedding\" and TargetFilePath endswith \"\\\\rundll32.exe\" and (ActingProcessCommandLine contains \"Temp\" and ActingProcessCommandLine contains \"zzzzInvokeManagedCustomActionOutOfProc\"))))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "frack113, omkar72, oscd.community, Wojciech Lesicki",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "84b1ecf9-6eff-4004-bafb-bae5c0e251b2",
+  "nl": "Potentially Suspicious GoogleUpdate Child Process. Detects potentially suspicious child processes of \"GoogleUpdate.exe\"",
+  "gt": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\GoogleUpdate.exe\" or ActingProcessName endswith \"\\\\GoogleUpdate.exe\") and (not(((TargetProcessName contains \"\\\\Google\" or (TargetProcessName endswith \"\\\\setup.exe\" or TargetProcessName endswith \"chrome_updater.exe\" or TargetProcessName endswith \"chrome_installer.exe\")) or isnull(TargetProcessName))))",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "29fd07fc-9cfd-4331-b7fd-cc18dfa21052",
+  "nl": "Potential Maze Ransomware Activity. Detects specific process characteristics of Maze ransomware word document droppers",
+  "gt": "imProcessCreate\n| where ((ParentProcessName endswith \"\\\\WINWORD.exe\" or ActingProcessName endswith \"\\\\WINWORD.exe\") and TargetProcessName endswith \".tmp\") or (TargetProcessName endswith \"\\\\wmic.exe\" and (ParentProcessName contains \"\\\\Temp\\\\\" or ActingProcessName contains \"\\\\Temp\\\\\") and TargetProcessCommandLine endswith \"shadowcopy delete\") or (TargetProcessCommandLine endswith \"shadowcopy delete\" and TargetProcessCommandLine contains \"\\\\..\\\\..\\\\system32\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "efc21479-9e83-41da-8cf1-122e06ba8db3",
+  "nl": "HackTool - NetExec File Indicators. Detects file creation events indicating NetExec (nxc.exe) execution on the local machine.\nNetExec is a PyInstaller-bundled binary that extracts its embedded data files to a \"_MEI<random>\" directory\nunder the Temp folder upon execution. Files dropped under the \"\\nxc\\\" sub-directory of that\nextraction path are unique to NetExec and serve as reliable on-disk indicators of execution.\nNetExec (formerly CrackMapExec) is a widely used post-exploitation and lateral movement tool used for\nActive Directory enumeration, credential harvesting, and remote code execution.",
+  "gt": "imFileEvent\n| where TargetFilePath contains \"\\\\nxc-windows-latest\\\\\" or (TargetFileName contains \"\\\\Temp\\\\_MEI\" and TargetFileName contains \"\\\\nxc\\\\data\\\\\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "1f1a8509-2cbb-44f5-8751-8e1571518ce2",
+  "nl": "Suspicious Splwow64 Without Params. Detects suspicious Splwow64.exe process without any command line parameters",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\splwow64.exe\" and TargetProcessCommandLine endswith \"splwow64.exe\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Florian Roth (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "6004abd0-afa4-4557-ba90-49d172e0a299",
+  "nl": "Execute Pcwrun.EXE To Leverage Follina. Detects indirect command execution via Program Compatibility Assistant \"pcwrun.exe\" leveraging the follina (CVE-2022-30190) vulnerability",
+  "gt": "imProcessCreate\n| where TargetProcessName endswith \"\\\\pcwrun.exe\" and TargetProcessCommandLine contains \"../\"",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "9e4b7d3a-6f2c-4e9a-8d1b-3c5e7a9f2b4d",
+  "nl": "Potentially Suspicious File Creation by OpenEDR's ITSMService. Detects the creation of potentially suspicious files by OpenEDR's ITSMService process.\nThe ITSMService is responsible for remote management operations and can create files on the system through the Process Explorer or file management features.\nWhile legitimate for IT operations, creation of executable or script files could indicate unauthorized file uploads, data staging, or malicious file deployment.",
+  "gt": "imFileEvent\n| where TargetFilePath endswith \"\\\\COMODO\\\\Endpoint Manager\\\\ITSMService.exe\" and (TargetFileName endswith \".7z\" or TargetFileName endswith \".bat\" or TargetFileName endswith \".cmd\" or TargetFileName endswith \".com\" or TargetFileName endswith \".dll\" or TargetFileName endswith \".exe\" or TargetFileName endswith \".hta\" or TargetFileName endswith \".js\" or TargetFileName endswith \".pif\" or TargetFileName endswith \".ps1\" or TargetFileName endswith \".rar\" or TargetFileName endswith \".scr\" or TargetFileName endswith \".vbe\" or TargetFileName endswith \".vbs\" or TargetFileName endswith \".zip\")",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "@kostastsale",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "2aa0a6b4-a865-495b-ab51-c28249537b75",
+  "nl": "Startup Folder File Write. A General detection for files being created in the Windows startup directory. This could be an indicator of persistence.",
+  "gt": "imFileEvent\n| where TargetFileName contains \"\\\\Microsoft\\\\Windows\\\\Start Menu\\\\Programs\\\\StartUp\" and (not(((TargetFilePath in~ (\"C:\\\\Windows\\\\System32\\\\wuauclt.exe\", \"C:\\\\Windows\\\\uus\\\\ARM64\\\\wuaucltcore.exe\")) or (TargetFileName startswith \"C:\\\\$WINDOWS.~BT\\\\NewOS\\\\\" or TargetFileName startswith \"C:\\\\$WinREAgent\\\\Scratch\\\\Mount\\\\\")))) and (not((TargetFilePath endswith \"\\\\ONENOTE.EXE\" and TargetFileName endswith \"\\\\Send to OneNote.lnk\")))",
+  "table": "ASimFileEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ },
+ {
+  "rule_id": "696bfb54-227e-4602-ac5b-30d9d2053312",
+  "nl": "Veeam Backup Database Suspicious Query. Detects potentially suspicious SQL queries using SQLCmd targeting the Veeam backup databases in order to steal information.",
+  "gt": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\sqlcmd.exe\" and (TargetProcessCommandLine contains \"VeeamBackup\" and TargetProcessCommandLine contains \"From \")) and (TargetProcessCommandLine contains \"BackupRepositories\" or TargetProcessCommandLine contains \"Backups\" or TargetProcessCommandLine contains \"Credentials\" or TargetProcessCommandLine contains \"HostCreds\" or TargetProcessCommandLine contains \"SmbFileShares\" or TargetProcessCommandLine contains \"Ssh_creds\" or TargetProcessCommandLine contains \"VSphereInfo\")",
+  "table": "ASimProcessEvent",
+  "v1_use": "none",
+  "focus": true,
+  "author": "Nasreddine Bencherchali (Nextron Systems)",
+  "source": "SigmaHQ r2026-07-01, Detection Rule License 1.1"
+ }
+]

@@ -60,3 +60,5 @@ blogs/
 node_modules/
 docs/nl_kql_breakdown/
 .local/
+tools/kqlrun/bin/
+tools/kqlrun/obj/

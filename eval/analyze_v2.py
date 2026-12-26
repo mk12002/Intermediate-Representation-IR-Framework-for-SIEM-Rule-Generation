@@ -13,7 +13,7 @@ from pathlib import Path
 from scipy.stats import binomtest
 from statsmodels.stats.proportion import proportion_confint
 
-CONDS = ("direct", "direct+docs", "parser", "parser+live")
+CONDS = ("direct", "direct+docs", "parser", "docs+parser", "parser+review", "parser+live")
 good = lambda v: v["valid"] and not v["dead"]
 core = lambda x: re.split(r"[\\/]", str(x).lower())[-1].removesuffix(".exe")
 
@@ -36,10 +36,10 @@ def report(R, title):
     for c in CONDS:
         V = [r[c] for r in R]
         val = sum(v["valid"] for v in V)
-        print(f"{c:12} valid {ci(val, n):28} dead|valid {ci(sum(v['valid'] and v['dead'] for v in V), val):28}"
+        print(f"{c:14} valid {ci(val, n):28} dead|valid {ci(sum(v['valid'] and v['dead'] for v in V), val):28}"
               f" valid&live {ci(sum(map(good, V)), n):28} calls {sum(v.get('calls', 1) for v in V)/n:.2f}")
     G = {c: [good(r[c]) for r in R] for c in CONDS}
-    for a in ("direct+docs", "parser"):
+    for a in CONDS[1:-1]:
         l, w, p = mcnemar(G[a], G["parser+live"])
         print(f"  valid&live, parser+live vs {a}: gained {w}, lost {l}, exact McNemar p={p:.3g}")
     D = [r for r in R if r["direct"]["dead"]]
@@ -53,13 +53,14 @@ def report(R, title):
 
 
 def main():
-    files = [Path(p) for p in sys.argv[1:]] or sorted(p for p in Path("eval/results/v2").glob("*.jsonl") if not p.name.startswith(("smoke", "pilot")))
-    focus = {d["rule_id"]: d["focus"] for d in json.loads(Path("eval/v2_set.json").read_text(encoding="utf-8"))}
+    files = [Path(p) for p in sys.argv[1:]] or sorted(p for p in Path("eval/results").glob("*/*.jsonl") if not p.name.startswith(("smoke", "pilot")))
+    focus = {d["rule_id"]: d["focus"] for f in ("eval/v2_set.json", "eval/sigma_set.json")
+             for d in json.loads(Path(f).read_text(encoding="utf-8"))}
     for p in files:
         R = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
         if not R:
             continue
-        name = R[0]["model"]
+        name = f"{R[0]['model']} [{p.parent.name}]"
         report([r for r in R if focus[r["rule_id"]]], f"{name}: tables with path/name/hash columns")
         for lab, f in (("ASIM", lambda t: t.startswith("ASim")), ("native Defender", lambda t: not t.startswith("ASim"))):
             S = [r for r in R if focus[r["rule_id"]] and f(r["table"])]

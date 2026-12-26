@@ -63,3 +63,36 @@ def test_shape_catalogue_is_doc_derived():
     s = json.loads(SHAPES.read_text(encoding="utf-8"))["ASimProcessEvent"]
     assert s["Process"]["shape"] == s["ActingProcessName"]["shape"] == "win_path"
     assert s["TargetProcessFilename"]["shape"] == "basename" and s["CommandLine"]["shape"] == "unknown"
+
+
+def test_kernel_process_without_a_folder_is_not_dead():
+    """Real Sysmon logs record the kernel as plain `System`, with no path."""
+    from src.liveness.liveness import DEAD, LIVE, check
+    path = {"shape": "win_path"}
+    assert check(path, "==", ["System"])[0] == LIVE
+    assert check(path, "!=", ["System"])[0] == LIVE
+    assert check(path, "==", ["systeminfo.exe"])[0] == DEAD
+
+
+def _cands(kql):
+    from src.liveness.witness import candidates
+    return candidates(analyze([{"id": 0, "kql": kql}])[0])
+
+
+def test_witness_events_follow_the_documented_form():
+    ev = _cands('_Im_ProcessCreate | where Process endswith "\\\\net.exe" and CommandLine has_all ("user", "/add")')[0]["events"][0]
+    assert ev["Process"] == ev["TargetProcessName"] == "C:\\Windows\\net.exe"
+    assert ev["TargetProcessFilename"] == "net.exe"
+    assert "user" in ev["CommandLine"] and "/add" in ev["CommandLine"]
+
+
+def test_no_witness_is_invented_for_a_dead_rule():
+    assert _cands('_Im_ProcessCreate | where Process == "net.exe"') == []
+
+
+def test_near_miss_puts_the_excluded_program_in_real_form():
+    from src.liveness.witness import near_misses
+    c = _cands('_Im_ProcessCreate | where Process endswith "\\\\net.exe" and ActingProcessName != "cmd.exe"')[0]
+    near = dict(near_misses(c))
+    assert near["exclude:ActingProcessName =="][0]["ActingProcessName"] == "C:\\Windows\\System32\\cmd.exe"
+    assert not near["drop:Process endswith"][0]["Process"].endswith("net.exe")

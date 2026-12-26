@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,7 +28,15 @@ def _shard(args):
     rows, d, i = args
     a, b = Path(d) / f"in{i}.jsonl", Path(d) / f"out{i}.jsonl"
     a.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
-    subprocess.run(["node", str(ROOT / "tools/kqlcheck/check.js"), str(SCHEMA), str(a), str(b)], check=True, timeout=300)
+    cmd = ["node", str(ROOT / "tools/kqlcheck/check.js"), str(SCHEMA), str(a), str(b)]
+    for wait in (5, 20, None):  # node itself can die when the machine is short of memory
+        try:
+            subprocess.run(cmd, check=True, timeout=300, capture_output=wait is not None)
+            break
+        except subprocess.CalledProcessError:
+            if wait is None:
+                raise
+            time.sleep(wait)
     return [json.loads(l) for l in b.read_text(encoding="utf-8").splitlines() if l]
 
 
