@@ -1,0 +1,1192 @@
+{
+ "n": 152,
+ "repair": {
+  "parser\t396f6630-f3ac-44e3-bfc8-1b161bc00c4e": {
+   "status": "fixed",
+   "kql": "let suspiciousWermgr = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"wermgr.exe\"\nand ParentProcessName endswith \"\\\\wermgr.exe\"\nand CommandLine contains \"child_process\"\n| project TimeGenerated, Process, CommandLine",
+   "changes": [
+    [
+     "ParentProcessName == \"wermgr.exe\"",
+     "ParentProcessName endswith \"\\\\wermgr.exe\""
+    ]
+   ],
+   "questions": [],
+   "warnings": []
+  },
+  "parser\t6b269392-9eba-40b5-acb6-55c882b20ba6": {
+   "status": "ask",
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"Suspicious File Drop by Exchange\"\n| where EventType == \"Microsoft-Windows-Exchange-IS\"\n| where EventSubType == \"Drop File\"\n| extend FileName = tostring(TargetFileName)\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime",
+   "changes": [],
+   "questions": [
+    "The draft rule uses `Drop File` for EventSubType, but that column holds one of: FileCreated, Upload, Checkin, FileModified, Checkin, FileCreatedOrModified, Checkin, FileAccessed, Download, Preview, Checkout, Extended, FileDeleted, Recycled, Versions, Site. Which value should the rule look for?"
+   ],
+   "warnings": []
+  },
+  "parser\t52cad028-0ff0-4854-8f67-d25dfcbc78b4": {
+   "status": "fixed",
+   "kql": "let suspiciousProcess = _Im_ProcessCreate\n| where Process endswith \"\\\\HH.exe\" and CommandLine contains 'hh.exe' and HashType !in ('MD5', 'SHA1', 'SHA256', 'SHA512', 'IMPHASH')\n| summarize count() by ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime",
+   "changes": [
+    [
+     "Process == 'HH.exe'",
+     "Process endswith \"\\\\HH.exe\""
+    ]
+   ],
+   "questions": [],
+   "warnings": []
+  },
+  "parser\te0b06658-7d1d-4cd3-bf15-03467507ff7c": {
+   "status": "ask",
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where Type == \"DotNET CLR Usage Log Artifact\"\n| where EventType == \"Create\"\n| where EventSubType contains \"Usage Log\"\n| extend ActorUserId = ActorUserId\n| extend ActorUserType = ActorUserType\n| extend ActorOriginalUserType = ActorOriginalUserType\n| extend ActorSessionId = ActorSessionId\n| extend ActorUsername = ActorUsername\n| extend ActorScope = ActorScope\n| extend ActorScopeId = ActorScopeId\n| extend ActorUserIdType = ActorUserIdType\n| extend TargetFileName = TargetFileName\n| extend TargetFilePath = TargetFilePath\n| extend TargetFileMD5 = TargetFileMD5\n| extend TargetFileSHA256 = TargetFileSHA256\n| extend TargetFileSHA512 = TargetFileSHA512\n| extend TargetFileSize = TargetFileSize\n| extend SrcFileName = SrcFileName\n| extend SrcFilePath = SrcFilePath\n| extend SrcFileMD5 = SrcFileMD5\n| extend SrcFileSHA256 = SrcFileSHA256\n| extend SrcFileSHA512 = SrcFileSHA512\n| extend SrcFileSize = SrcFileSize\n| extend TargetAppName = TargetAppName\n| extend TargetUrl = TargetUrl\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFilePath, TargetFileMD5, TargetFileSHA256, TargetFileSHA512, TargetAppName, TargetUrl",
+   "changes": [],
+   "questions": [
+    "Your request contains `Usage Log` for EventSubType, but that column holds one of: FileCreated, Upload, Checkin, FileModified, Checkin, FileCreatedOrModified, Checkin, FileAccessed, Download, Preview, Checkout, Extended, FileDeleted, Recycled, Versions, Site. Which value should the rule look for?"
+   ],
+   "warnings": []
+  },
+  "parser\t9e4b7d3a-6f2c-4e9a-8d1b-3c5e7a9f2b4d": {
+   "status": "ask",
+   "kql": "let SuspiciousFileCreation = _Im_FileEvent\n| where Type == \"Process\"\n| where EventType == \"ProcessStart\"\n| where EventSubType == \"ITSMService\"\n| where TargetFileExtension in (\"exe\", \"bat\", \"cmd\", \"ps1\", \"vbs\")\n| extend TargetFileName = tostring(TargetFileName)\n| extend TargetFilePath = tostring(TargetFilePath)\n| extend TargetFileSize = todouble(TargetFileSize)\n| extend ActorUserId = tostring(ActorUserId)\n| extend ActorUsername = tostring(ActorUsername)\n| extend ActorUserType = tostring(ActorUserType)\n| extend ThreatIsActive = tostring(ThreatIsActive)\n| extend ThreatFirstReportedTime = tostring(ThreatFirstReportedTime)\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime\n| summarize by TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime",
+   "changes": [],
+   "questions": [
+    "Your request contains `ITSMService` for EventSubType, but that column holds one of: FileCreated, Upload, Checkin, FileModified, Checkin, FileCreatedOrModified, Checkin, FileAccessed, Download, Preview, Checkout, Extended, FileDeleted, Recycled, Versions, Site. Which value should the rule look for?"
+   ],
+   "warnings": []
+  }
+ },
+ "scores": [
+  {
+   "cond": "parser",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let CloudflaredExecution = _Im_ProcessCreate\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(_ResourceId, \"Unknown\")\n| project TimeGenerated, _ResourceId, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let CloudflaredExecution = _Im_ProcessCreate\n| where CommandLine contains \"cloudflared\"\n| where EventType == \"ProcessCreate\"\n| extend ProcessName = coalesce(_ResourceId, \"Unknown\")\n| project TimeGenerated, _ResourceId, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let CloudflaredExecution = _Im_ProcessCreate\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(_ResourceId, \"Unknown\")\n| project TimeGenerated, _ResourceId, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "396f6630-f3ac-44e3-bfc8-1b161bc00c4e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousWermgr = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"wermgr.exe\"\nand ParentProcessName == \"wermgr.exe\"\nand CommandLine contains \"child_process\"\n| project TimeGenerated, Process, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "396f6630-f3ac-44e3-bfc8-1b161bc00c4e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousWermgr = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"wermgr.exe\"\nand ParentProcessName == \"wermgr.exe\"\nand CommandLine contains \"child_process\"\n| project TimeGenerated, Process, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "396f6630-f3ac-44e3-bfc8-1b161bc00c4e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousWermgr = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"wermgr.exe\"\nand ParentProcessName endswith \"wermgr.exe\"\nand CommandLine contains \"child_process\"\n| project TimeGenerated, Process, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "d5eb7432-fda4-4bba-a37f-ffa74d9ed639",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let Suspicious = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"schtasks\" and CommandLine contains \"CreateNewEvent\"\n| extend ActorUsername = tostring(User), TargetUsername = tostring(TargetUsername), CommandLine = CommandLine\n| project TimeGenerated, ActorUsername, TargetUsername, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "d5eb7432-fda4-4bba-a37f-ffa74d9ed639",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let Suspicious = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"schtasks\" and CommandLine contains \"CreateNewEvent\"\n| extend ActorUsername = tostring(User), TargetUsername = tostring(TargetUsername), CommandLine = CommandLine\n| project TimeGenerated, ActorUsername, TargetUsername, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "d5eb7432-fda4-4bba-a37f-ffa74d9ed639",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let Suspicious = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"schtasks\" and CommandLine contains \"CreateNewEvent\"\n| extend ActorUsername = tostring(User), TargetUsername = tostring(TargetUsername), CommandLine = CommandLine\n| project TimeGenerated, ActorUsername, TargetUsername, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "eee00933-a761-4cd0-be70-c42fe91731e7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DetectedGfxDownload = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"GfxDownloadWrapper.EXE\" and CommandLine contains \"/download\"\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "eee00933-a761-4cd0-be70-c42fe91731e7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DetectedGfxDownload = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"GfxDownloadWrapper.EXE\" and CommandLine contains \"/download\"\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "eee00933-a761-4cd0-be70-c42fe91731e7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DetectedGfxDownload = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"GfxDownloadWrapper.EXE\" and CommandLine contains \"/download\"\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "3215aa19-f060-4332-86d5-5602511f3ca8",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": "Operator Like is not implemented for argument types (string, string).",
+   "kql": "let SuspiciousLNKDoubleExtension = _Im_FileEvent\n| where Type == \"FILE_CREATE\" and TargetFileExtension == \"LNK\" and TargetFileName like \"%.*LNK\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath\n;"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "3215aa19-f060-4332-86d5-5602511f3ca8",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": "Operator Like is not implemented for argument types (string, string).",
+   "kql": "let SuspiciousLNKDoubleExtension = _Im_FileEvent\n| where Type == \"FILE_CREATE\" and TargetFileExtension == \"LNK\" and TargetFileName like \"%.*LNK\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath\n;"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "3215aa19-f060-4332-86d5-5602511f3ca8",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": "Operator Like is not implemented for argument types (string, string).",
+   "kql": "let SuspiciousLNKDoubleExtension = _Im_FileEvent\n| where Type == \"FILE_CREATE\" and TargetFileExtension == \"LNK\" and TargetFileName like \"%.*LNK\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath\n;"
+  },
+  {
+   "cond": "direct",
+   "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecycleBin = \n    _Im_FileEvent \n    | where Type == \"Write\" and EventType == \"FileCreate\" and TargetFileName endswith \"Recycle.Bin\" and TargetFilePathType == \"Directory\"\n    | project TimeGenerated, TargetFileName, TargetFilePath, TargetFilePathType, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecycleBin = \n    _Im_FileEvent \n    | where Type == \"Write\" and EventType == \"FileCreate\" and TargetFileName endswith \"Recycle.Bin\" and TargetFilePathType == \"Directory\"\n    | project TimeGenerated, TargetFileName, TargetFilePath, TargetFilePathType, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecycleBin = \n    _Im_FileEvent \n    | where Type == \"Write\" and EventType == \"FileCreate\" and TargetFileName contains \"Recycle.Bin\" and TargetFilePathType == \"Directory\"\n    | project TimeGenerated, TargetFileName, TargetFilePath, TargetFilePathType, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecycleBin = \n    _Im_FileEvent \n    | where Type == \"Write\" and EventType == \"FileCreate\" and TargetFileName endswith \"Recycle.Bin\" and TargetFilePathType == \"Directory\"\n    | project TimeGenerated, TargetFileName, TargetFilePath, TargetFilePathType, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "117d3d3a-755c-4a61-b23e-9171146d094c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousOutlookMacro = _Im_FileEvent\n| where Type == \"OutlookMacro\"\n| where EventMessage contains \"macro\"\n| where (EventSeverity == \"High\" or EventOriginalSeverity == \"High\")\n| where ThreatId != \"\"\n| where ThreatName contains \"macro\" or ThreatCategory contains \"macro\"\n| where ThreatRiskLevel == \"High\" or ThreatOriginalRiskLevel == \"High\"\n| where ThreatIsActive\n| project TimeGenerated, _ResourceId, EventSeverity, EventOriginalSeverity, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatIsActive"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "117d3d3a-755c-4a61-b23e-9171146d094c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousOutlookMacro = _Im_FileEvent\n| where Type == \"OutlookMacro\"\n| where EventMessage contains \"macro\"\n| where (EventSeverity == \"High\" or EventOriginalSeverity == \"High\")\n| where ThreatId != \"\"\n| where ThreatName contains \"macro\" or ThreatCategory contains \"macro\"\n| where ThreatRiskLevel == \"High\" or ThreatOriginalRiskLevel == \"High\"\n| where ThreatIsActive\n| project TimeGenerated, _ResourceId, EventSeverity, EventOriginalSeverity, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatIsActive"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "117d3d3a-755c-4a61-b23e-9171146d094c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousOutlookMacro = _Im_FileEvent\n| where Type == \"OutlookMacro\"\n| where EventMessage contains \"macro\"\n| where (EventSeverity == \"High\" or EventOriginalSeverity == \"High\")\n| where ThreatId != \"\"\n| where ThreatName contains \"macro\" or ThreatCategory contains \"macro\"\n| where ThreatRiskLevel == \"High\" or ThreatOriginalRiskLevel == \"High\"\n| where ThreatIsActive\n| project TimeGenerated, _ResourceId, EventSeverity, EventOriginalSeverity, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatIsActive"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "8823e85d-31d8-473e-b7f4-92da070f0fc6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousShellExecRunDLL = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ActorProcessName = tostring(Class), TargetProcessName = tostring(TargetProcessName), TargetProcessCommandLine = tostring(TargetProcessCommandLine)\n| where ActorProcessName == \"SHELL32\" and TargetProcessName == \"explorer.exe\" and TargetProcessCommandLine contains \"ShellExec_RunDLL\"\n| project TimeGenerated, ActorProcessName, TargetProcessName, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "8823e85d-31d8-473e-b7f4-92da070f0fc6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousShellExecRunDLL = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ActorProcessName = tostring(Class), TargetProcessName = tostring(TargetProcessName), TargetProcessCommandLine = tostring(TargetProcessCommandLine)\n| where ActorProcessName == \"SHELL32\" and TargetProcessName == \"explorer\" and TargetProcessCommandLine contains \"ShellExec_RunDLL\"\n| project TimeGenerated, ActorProcessName, TargetProcessName, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "8823e85d-31d8-473e-b7f4-92da070f0fc6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousShellExecRunDLL = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ActorProcessName = tostring(Class), TargetProcessName = tostring(TargetProcessName), TargetProcessCommandLine = tostring(TargetProcessCommandLine)\n| where ActorProcessName == \"SHELL32\" and TargetProcessName == \"explorer.exe\" and TargetProcessCommandLine contains \"ShellExec_RunDLL\"\n| project TimeGenerated, ActorProcessName, TargetProcessName, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"Suspicious File Drop by Exchange\"\n| where EventType == \"Microsoft-Windows-Exchange-IS\"\n| where EventSubType == \"Drop File\"\n| extend FileName = tostring(TargetFileName)\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"FileCreatedOrModified\" and EventSubType == \"FileCreatedOrModified\"\n| where TargetFileExtension in (\"exe\", \"dll\", \"paf\", \"scr\", \"bat\", \"cmd\", \"vbs\")\n| where TargetFileName contains \"Exchange\" and TargetFileName notcontains \".exe\"\n| project TimeGenerated, SourceSystem, AdditionalFields, EventMessage, EventType, EventResult, EventUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, DvcId, DvcDescription, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, Field, Class, TargetFileName"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"Suspicious File Drop by Exchange\"\n| where EventType == \"Microsoft-Windows-Exchange-IS\"\n| where EventSubType == \"Drop File\"\n| extend FileName = tostring(TargetFileName)\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"Suspicious File Drop by Exchange\"\n| where EventType == \"Microsoft-Windows-Exchange-IS\"\n| where EventSubType == \"FileCreated\" or EventSubType == \"FileModified\" or EventSubType == \"FileAccessed\" or EventSubType == \"Download\" or EventSubType == \"Preview\" or EventSubType == \"Checkout\"\n| extend FileName = tostring(TargetFileName)\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project TimeGenerated, FileName, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, ActingAppType, NetworkApplicationProtocol, TargetAppName, Application, TargetAppId, TargetAppType, TargetOriginalAppType, TargetUrl, Url, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "74a12f18-505c-4114-8d0b-8448dd5485c6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let NimGrabExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"nimgrab\"\nand EventResult !in (\"success\", \"closed normally\")\n| summarize by TimeGenerated, User, Process, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "74a12f18-505c-4114-8d0b-8448dd5485c6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let NimGrabExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"nimgrab\"\nand EventResult !in (\"success\", \"closed normally\")\n| summarize by TimeGenerated, User, Process, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "74a12f18-505c-4114-8d0b-8448dd5485c6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let NimGrabExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"nimgrab\"\nand EventResult !in (\"success\", \"closed normally\")\n| summarize by TimeGenerated, User, Process, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "ba1f7802-adc7-48b4-9ecb-81e227fddfd5",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let detectedSniffing = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand (CommandLine contains \"tshark\" or CommandLine contains \"windump\")\nand EventType == \"ProcessCreate\"\nand EventResult contains \"Success\"\nand ActorUserType == \"Process\"\n| summarize by ActorUserId = ActorUserId, CommandLine = commandline_has_all"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "ba1f7802-adc7-48b4-9ecb-81e227fddfd5",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let detectedSniffing = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand (CommandLine contains \"tshark\" or CommandLine contains \"windump\")\nand EventType == \"ProcessCreate\"\nand EventResult contains \"Success\"\nand ActorUserType == \"Process\"\n| summarize by ActorUserId = ActorUserId, CommandLine = commandline_has_all"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "ba1f7802-adc7-48b4-9ecb-81e227fddfd5",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let detectedSniffing = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand (CommandLine contains \"tshark\" or CommandLine contains \"windump\")\nand EventType == \"ProcessCreate\"\nand EventResult contains \"Success\"\nand ActorUserType == \"Process\"\n| summarize by ActorUserId = ActorUserId, CommandLine = commandline_has_all"
+  },
+  {
+   "cond": "direct",
+   "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let EventData = _Im_FileEvent\n| where Type == \"SUCCESS\" and EventType == \"CREATE_FILE\"\n| where TargetFileName contains \"exch\" and TargetFileExtension == \"exe\" or TargetFileExtension == \"cmd\" or TargetFileExtension == \"scr\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| summarize by TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where ThreatIsActive\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let EventData = _Im_FileEvent\n| where Type == \"SUCCESS\" and EventType == \"CREATE_FILE\"\n| where TargetFileName contains \"exch\" and TargetFileExtension == \"exe\" or TargetFileExtension == \"cmd\" or TargetFileExtension == \"scr\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| summarize by TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where ThreatIsActive\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let EventData = _Im_FileEvent\n| where Type == \"SUCCESS\" and EventType == \"CREATE_FILE\"\n| where TargetFileName contains \"exch\" and (TargetFileExtension == \"exe\" or TargetFileExtension == \"cmd\" or TargetFileExtension == \"scr\")\n| where TargetFilePath notcontains \"/System/Library/LaunchDaemons/com.microsoft.exchangelibraryagent.plist\" and TargetFilePath notcontains \"/Library/LaunchDaemons/com.microsoft.exchangelibraryagent.plist\" and TargetFilePath notcontains \"/etc/launchd.d/exchangelibraryagent.plist\" and TargetFilePath notcontains \"/usr/local/Library/LaunchDaemons/com.microsoft.exchangelibraryagent.plist\""
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let EventData = _Im_FileEvent\n| where Type == \"SUCCESS\" and EventType == \"CREATE_FILE\"\n| where TargetFileName contains \"exch\" and TargetFileExtension == \"exe\" or TargetFileExtension == \"cmd\" or TargetFileExtension == \"scr\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| summarize by TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where ThreatIsActive\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "9847f263-4a81-424f-970c-875dab15b79b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousTscon = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"tscon.exe\"\nand ActorScope == \"System\"\nand ActorUserType == \"SYSTEM\"\n| project TimeGenerated, ActorUsername, CommandLine, RuleName, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "9847f263-4a81-424f-970c-875dab15b79b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousTscon = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"tscon.exe\"\nand ActorScope == \"System\"\nand ActorUserType == \"SYSTEM\"\n| project TimeGenerated, ActorUsername, CommandLine, RuleName, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "9847f263-4a81-424f-970c-875dab15b79b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousTscon = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"tscon.exe\"\nand ActorScope == \"System\"\nand ActorUserType == \"SYSTEM\"\n| project TimeGenerated, ActorUsername, CommandLine, RuleName, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "d55b793d-f847-4eea-b59a-5ab09908ac90",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let VeeamProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where SourceSystem == \"Veeam Backup & Replication\"\n| where commandline_has_all == \"true\"\n| extend ActorProcessName = tostring(AdditionalFields.VeeamProcessName)\n| extend ActorProcessCommandLine = tostring(AdditionalFields.VeeamProcessCommandLine)\n| extend ActorProcessId = tostring(AdditionalFields.VeeamProcessId)\n| extend ActorProcessGuid = tostring(AdditionalFields.VeeamProcessGuid)\n| extend ActorProcessIntegrityLevel = tostring(AdditionalFields.VeeamProcessIntegrityLevel)\n| extend ActorProcessMD5 = tostring(AdditionalFields.VeeamProcessMD5)\n| extend ActorProcessSHA1 = tostring(AdditionalFields.VeeamProcessSHA1)\n| extend ActorProcessSHA256 = tostring(AdditionalFields.VeeamProcessSHA256)\n| extend ActorProcessSHA512 = tostring(AdditionalFields.VeeamProcessSHA512)\n| extend ActorProcessIMPHASH = tostring(AdditionalFields.VeeamProcessIMPHASH)\n| extend TargetProcessName = tostring(AdditionalFields.TargetProcessName)\n| extend TargetProcessCommandLine = tostring(AdditionalFields.TargetProcessCommandLine)\n| where ActorProcessGuid != TargetProcessGuid\n| where TargetProcessIntegrityLevel != \"Healthy\"\n| where TargetProcessTokenElevation != \"NoElevation\"\n| project ActorProcessId, ActorProcessName, ActorProcessCommandLine, ActorProcessGuid, ActorProcessIntegrityLevel, ActorProcessMD5, ActorProcessSHA1, ActorProcessSHA256, ActorProcessSHA512, ActorProcessIMPHASH, TargetProcessName, TargetProcessCommandLine, TargetProcessIntegrityLevel, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessTokenElevation"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "d55b793d-f847-4eea-b59a-5ab09908ac90",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let VeeamProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where SourceSystem == \"Veeam Backup & Replication\"\n| where commandline_has_all contains \"VeeamServiceProcess\"\n| extend ActorProcessName = tostring(AdditionalFields.VeeamProcessName)\n| extend ActorProcessCommandLine = tostring(AdditionalFields.VeeamProcessCommandLine)\n| extend ActorProcessId = tostring(AdditionalFields.VeeamProcessId)\n| extend ActorProcessGuid = tostring(AdditionalFields.VeeamProcessGuid)\n| extend ActorProcessIntegrityLevel = tostring(AdditionalFields.VeeamProcessIntegrityLevel)\n| extend ActorProcessMD5 = tostring(AdditionalFields.VeeamProcessMD5)\n| extend ActorProcessSHA1 = tostring(AdditionalFields.VeeamProcessSHA1)\n| extend ActorProcessSHA256 = tostring(AdditionalFields.VeeamProcessSHA256)\n| extend ActorProcessSHA512 = tostring(AdditionalFields.VeeamProcessSHA512)\n| extend ActorProcessIMPHASH = tostring(AdditionalFields.VeeamProcessIMPHASH)\n| extend TargetProcessName = tostring(AdditionalFields.TargetProcessName)\n| extend TargetProcessCommandLine = tostring(AdditionalFields.TargetProcessCommandLine)\n| where ActorProcessGuid != TargetProcessGuid\n| where TargetProcessIntegrityLevel != \"Healthy\"\n| where TargetProcessTokenElevation != \"NoElevation\"\n| project ActorProcessId, ActorProcessName, ActorProcessCommandLine, ActorProcessGuid, ActorProcessIntegrityLevel, ActorProcessMD5, ActorProcessSHA1, ActorProcessSHA256, ActorProcessSHA512, ActorProcessIMPHASH, TargetProcessName, TargetProcessCommandLine, TargetProcessIntegrityLevel, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessTokenElevation"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "d55b793d-f847-4eea-b59a-5ab09908ac90",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let VeeamProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where SourceSystem == \"Veeam Backup & Replication\"\n| where commandline_has_all == \"true\"\n| extend ActorProcessName = tostring(AdditionalFields.VeeamProcessName)\n| extend ActorProcessCommandLine = tostring(AdditionalFields.VeeamProcessCommandLine)\n| extend ActorProcessId = tostring(AdditionalFields.VeeamProcessId)\n| extend ActorProcessGuid = tostring(AdditionalFields.VeeamProcessGuid)\n| extend ActorProcessIntegrityLevel = tostring(AdditionalFields.VeeamProcessIntegrityLevel)\n| extend ActorProcessMD5 = tostring(AdditionalFields.VeeamProcessMD5)\n| extend ActorProcessSHA1 = tostring(AdditionalFields.VeeamProcessSHA1)\n| extend ActorProcessSHA256 = tostring(AdditionalFields.VeeamProcessSHA256)\n| extend ActorProcessSHA512 = tostring(AdditionalFields.VeeamProcessSHA512)\n| extend ActorProcessIMPHASH = tostring(AdditionalFields.VeeamProcessIMPHASH)\n| extend TargetProcessName = tostring(AdditionalFields.TargetProcessName)\n| extend TargetProcessCommandLine = tostring(AdditionalFields.TargetProcessCommandLine)\n| where ActorProcessGuid != TargetProcessGuid\n| where TargetProcessIntegrityLevel != \"Healthy\"\n| where TargetProcessTokenElevation != \"NoElevation\"\n| project ActorProcessId, ActorProcessName, ActorProcessCommandLine, ActorProcessGuid, ActorProcessIntegrityLevel, ActorProcessMD5, ActorProcessSHA1, ActorProcessSHA256, ActorProcessSHA512, ActorProcessIMPHASH, TargetProcessName, TargetProcessCommandLine, TargetProcessIntegrityLevel, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessTokenElevation"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "e890acee-d488-420e-8f20-d9b19b3c3d43",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousArcSOC = _Im_FileEvent\n| where Type == \"FileCreated\" and EventSubType == \"FileCreatedOrModified\"\n| extend FileName = tostring(TargetFileName)\n| extend FileExtension = tostring(TargetFileExtension)\n| extend IsSuspicious = tostring(FileExtension) contains \"exe\" or tostring(FileExtension) contains \"bat\" or tostring(FileExtension) contains \"cmd\" or tostring(FileExtension) contains \"ps1\" or tostring(FileExtension) contains \"vbs\"\n| where IsSuspicious\n| project TimeGenerated, FileName, FileExtension, IsSuspicious"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "36210e0d-5b19-485d-a087-c096088885f0",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where EventID == 4100\n| where CommandLine contains \" -NoPapi32Path\" or CommandLine contains \"-NoPapi32Path -Force\" or CommandLine contains \"-NoPapi32Path -Force -NoPapi32Path\" or CommandLine contains \"-NoPapi32Path -Force -NoPapi32Path\""
+  },
+  {
+   "cond": "parser",
+   "rule_id": "554601fb-9b71-4bcc-abf4-21a611be4fde",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecursiveTakeown = _Im_ProcessCreate\n| where CommandLine contains 'takeown'\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "554601fb-9b71-4bcc-abf4-21a611be4fde",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecursiveTakeown = _Im_ProcessCreate\n| where CommandLine contains 'takeown'\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "554601fb-9b71-4bcc-abf4-21a611be4fde",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecursiveTakeown = _Im_ProcessCreate\n| where CommandLine contains 'takeown'\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let UACBypassDetected = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where AdditionalFields contains \"UACMe ID\" and (AdditionalFields contains \"41\" or AdditionalFields contains \"43\" or AdditionalFields contains \"58\" or AdditionalFields contains \"65\")\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, ActingProcessTokenElevation, ActingProcessFileSize, ParentProcessName, ParentProcessFileCompany, ParentProcessFileDescription, ParentProcessFileProduct, ParentProcessFileVersion, ParentProcessIsHidden, ParentProcessInjectedAddress, ParentProcessId, ParentProcessGuid, ParentProcessIntegrityLevel, ParentProcessMD5, ParentProcessSHA1, ParentProcessSHA256, ParentProcessSHA512, ParentProcessIMPHASH, ParentProcessTokenElevation, ParentProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let UACBypassDetected = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where AdditionalFields contains \"UACMe ID\" and (AdditionalFields contains \"41\" or AdditionalFields contains \"43\" or AdditionalFields contains \"58\" or AdditionalFields contains \"65\")\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, ActingProcessTokenElevation, ActingProcessFileSize, ParentProcessName, ParentProcessFileCompany, ParentProcessFileDescription, ParentProcessFileProduct, ParentProcessFileVersion, ParentProcessIsHidden, ParentProcessInjectedAddress, ParentProcessId, ParentProcessGuid, ParentProcessIntegrityLevel, ParentProcessMD5, ParentProcessSHA1, ParentProcessSHA256, ParentProcessSHA512, ParentProcessIMPHASH, ParentProcessTokenElevation, ParentProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let UACBypassDetected = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where AdditionalFields contains \"UACMe ID\" and (AdditionalFields contains \"41\" or AdditionalFields contains \"43\" or AdditionalFields contains \"58\" or AdditionalFields contains \"65\")\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, ActingProcessTokenElevation, ActingProcessFileSize, ParentProcessName, ParentProcessFileCompany, ParentProcessFileDescription, ParentProcessFileProduct, ParentProcessFileVersion, ParentProcessIsHidden, ParentProcessInjectedAddress, ParentProcessId, ParentProcessGuid, ParentProcessIntegrityLevel, ParentProcessMD5, ParentProcessSHA1, ParentProcessSHA256, ParentProcessSHA512, ParentProcessIMPHASH, ParentProcessTokenElevation, ParentProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "3711eee4-a808-4849-8a14-faf733da3612",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let GreenbugIndicators = \n    _Im_ProcessCreate \n    | where Type == \"ProcessCreate\"\n    | where EventMessage contains \"Greenbug Espionage Group\" and (EventType == \"ProcessCreate\" and EventResult == \"Success\")\n    | project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "3711eee4-a808-4849-8a14-faf733da3612",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let GreenbugIndicators = \n    _Im_ProcessCreate \n    | where Type == \"ProcessCreate\"\n    | where EventMessage contains \"Greenbug Espionage Group\" and (EventType == \"ProcessCreate\" and EventResult == \"Success\")\n    | project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "3711eee4-a808-4849-8a14-faf733da3612",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let GreenbugIndicators = \n    _Im_ProcessCreate \n    | where Type == \"ProcessCreate\"\n    | where EventMessage contains \"Greenbug Espionage Group\" and (EventType == \"ProcessCreate\" and EventResult == \"Success\")\n    | project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "e01b6eb5-1eb4-4465-a165-85d40d874add",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let COLDSTEEL_RAT = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where ActorUserIdType == \"Anonymous\" and ActorUserId == \"ANONYMOUS\"\n| where TargetUserIdType == \"Anonymous\" and TargetUserId == \"ANONYMOUS\"\n| where CommandLine contains \"COLDSTEEL RAT\"\n| where TargetProcessName contains \"MileStone2016\""
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "e01b6eb5-1eb4-4465-a165-85d40d874add",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let COLDSTEEL_RAT = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where ActorUserIdType == \"Anonymous\" and ActorUserId == \"ANONYMOUS\"\n| where TargetUserIdType == \"Anonymous\" and TargetUserId == \"ANONYMOUS\"\n| where CommandLine contains \"COLDSTEEL RAT\"\n| where TargetProcessName contains \"MileStone2016\""
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "e01b6eb5-1eb4-4465-a165-85d40d874add",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let COLDSTEEL_RAT = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where ActorUserIdType == \"Anonymous\" and ActorUserId == \"ANONYMOUS\"\n| where TargetUserIdType == \"Anonymous\" and TargetUserId == \"ANONYMOUS\"\n| where CommandLine contains \"COLDSTEEL RAT\"\n| where TargetProcessName contains \"MileStone2016\""
+  },
+  {
+   "cond": "parser",
+   "rule_id": "1ac14d38-3dfc-4635-92c7-e3fd1c5f5bfc",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinrarCompression = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"WinRAR\"\nand CommandLine contains \".dmp\"\nand CommandLine contains \".dump\"\n| summarize by _ResourceId, CommandLine, Process, User, TimeGenerated, EventType, EventSubType, EventResult, EventSeverity, EventOriginalSeverity, EventProduct, EventSchema, EventReportUrl, EventOwner, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "1ac14d38-3dfc-4635-92c7-e3fd1c5f5bfc",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinrarCompression = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"WinRAR\"\nand CommandLine contains \".dmp\"\nand CommandLine contains \".dump\"\n| summarize by _ResourceId, CommandLine, Process, User, TimeGenerated, EventType, EventSubType, EventResult, EventSeverity, EventOriginalSeverity, EventProduct, EventSchema, EventReportUrl, EventOwner, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "1ac14d38-3dfc-4635-92c7-e3fd1c5f5bfc",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinrarCompression = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"WinRAR\"\nand CommandLine contains \".dmp\"\nand CommandLine contains \".dump\"\n| summarize by _ResourceId, CommandLine, Process, User, TimeGenerated, EventType, EventSubType, EventResult, EventSeverity, EventOriginalSeverity, EventProduct, EventSchema, EventReportUrl, EventOwner, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "52cad028-0ff0-4854-8f67-d25dfcbc78b4",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousProcess = _Im_ProcessCreate\n| where Process == 'HH.exe' and CommandLine contains 'hh.exe' and HashType !in ('MD5', 'SHA1', 'SHA256', 'SHA512', 'IMPHASH')\n| summarize count() by ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "52cad028-0ff0-4854-8f67-d25dfcbc78b4",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousProcess = _Im_ProcessCreate\n| where Process == 'HH.exe' and CommandLine contains 'hh.exe' and HashType !in ('MD5', 'SHA1', 'SHA256', 'SHA512', 'IMPHASH')\n| summarize count() by ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "97805087-93ab-4203-b5cb-287cda6aecaa",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let FakeUpdatesActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"wscript\" and (CommandLine contains \"cmd\" or CommandLine contains \"powershell\")\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "97805087-93ab-4203-b5cb-287cda6aecaa",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let FakeUpdatesActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"wscript\" and (CommandLine contains \"cmd\" or CommandLine contains \"powershell\")\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "97805087-93ab-4203-b5cb-287cda6aecaa",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let FakeUpdatesActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"wscript\" and (CommandLine contains \"cmd\" or CommandLine contains \"powershell\")\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "2c6bea3a-ef58-4f2e-a775-4928f6b7c58a",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let RaspberryRobinInitialExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"Cmd.EXE\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")\n| extend Hash = tostring(Hash)\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where EventType == \"ProcessCreate\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "2c6bea3a-ef58-4f2e-a775-4928f6b7c58a",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let RaspberryRobinInitialExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"Cmd.EXE\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")\n| extend Hash = tostring(Hash)\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where EventType == \"ProcessCreate\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinRsProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and CommandLine contains \"winrshost.exe\"\n| extend ProcessName = split(CommandLine, ' ')"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinRsProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and CommandLine contains \"winrshost.exe\"\n| extend ProcessName = split(CommandLine, ' ')"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinRsProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and CommandLine contains \"winrshost.exe\"\n| extend ProcessName = split(CommandLine, ' ')"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "fdd84c68-a1f6-47c9-9477-920584f94905",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SecurityEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ProcessName = coalesce(Process, CommandLine)\n| extend ProcessName_lower = tolower(ProcessName)\n| where ProcessName_lower == \"winword\" and CommandLine contains \"csc.exe\"\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "fdd84c68-a1f6-47c9-9477-920584f94905",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SecurityEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ProcessName = coalesce(Process, CommandLine)\n| extend ProcessName_lower = tolower(ProcessName)\n| where ProcessName_lower == \"winword\" and CommandLine contains \"csc.exe\"\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DefenderCheckExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DefenderCheckExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DefenderCheckExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "023394c4-29d5-46ab-92b8-6a534c6f447b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousHWP = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"hanword.exe\"\nand ActorScope == \"User\"\nand ActorUserType == \"InteractiveUser\"\nand TargetProcessName contains \"hanword\"\nand TargetProcessStatusCode != \"Exited\"\n| project TimeGenerated, ActorUserId, TargetProcessName, TargetProcessStatusCode, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "023394c4-29d5-46ab-92b8-6a534c6f447b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousHWP = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"hanword.exe\"\nand ActorScope == \"User\"\nand ActorUserType == \"InteractiveUser\"\nand TargetProcessName contains \"hanword\"\nand TargetProcessStatusCode != \"Exited\"\n| project TimeGenerated, ActorUserId, TargetProcessName, TargetProcessStatusCode, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "023394c4-29d5-46ab-92b8-6a534c6f447b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousHWP = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"hanword.exe\"\nand ActorScope == \"User\"\nand ActorUserType == \"InteractiveUser\"\nand TargetProcessName contains \"hanword\"\nand TargetProcessStatusCode != \"Exited\"\n| project TimeGenerated, ActorUserId, TargetProcessName, TargetProcessStatusCode, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let PotentialDridexActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| take 5"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let PotentialDridexActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| take 5"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let PotentialDridexActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| take 5"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "12b8e9f5-96b2-41e1-9a42-8c6779a5c184",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"PDQDeployRunner\""
+  },
+  {
+   "cond": "parser",
+   "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where Type == \"DotNET CLR Usage Log Artifact\"\n| where EventType == \"Create\"\n| where EventSubType contains \"Usage Log\"\n| extend ActorUserId = ActorUserId\n| extend ActorUserType = ActorUserType\n| extend ActorOriginalUserType = ActorOriginalUserType\n| extend ActorSessionId = ActorSessionId\n| extend ActorUsername = ActorUsername\n| extend ActorScope = ActorScope\n| extend ActorScopeId = ActorScopeId\n| extend ActorUserIdType = ActorUserIdType\n| extend TargetFileName = TargetFileName\n| extend TargetFilePath = TargetFilePath\n| extend TargetFileMD5 = TargetFileMD5\n| extend TargetFileSHA256 = TargetFileSHA256\n| extend TargetFileSHA512 = TargetFileSHA512\n| extend TargetFileSize = TargetFileSize\n| extend SrcFileName = SrcFileName\n| extend SrcFilePath = SrcFilePath\n| extend SrcFileMD5 = SrcFileMD5\n| extend SrcFileSHA256 = SrcFileSHA256\n| extend SrcFileSHA512 = SrcFileSHA512\n| extend SrcFileSize = SrcFileSize\n| extend TargetAppName = TargetAppName\n| extend TargetUrl = TargetUrl\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFilePath, TargetFileMD5, TargetFileSHA256, TargetFileSHA512, TargetAppName, TargetUrl"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where EventType == \"FileCreatedOrModified\" and\n              AdditionalFields contains \"clr.dll\" and\n              TargetFileName endswith \".usage\"\n| project TargetFileName, User"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where Type == \"DotNET CLR Usage Log Artifact\"\n| where EventType == \"Create\"\n| where EventSubType contains \"Usage Log\"\n| extend ActorUserId = ActorUserId\n| extend ActorUserType = ActorUserType\n| extend ActorOriginalUserType = ActorOriginalUserType\n| extend ActorSessionId = ActorSessionId\n| extend ActorUsername = ActorUsername\n| extend ActorScope = ActorScope\n| extend ActorScopeId = ActorScopeId\n| extend ActorUserIdType = ActorUserIdType\n| extend TargetFileName = TargetFileName\n| extend TargetFilePath = TargetFilePath\n| extend TargetFileMD5 = TargetFileMD5\n| extend TargetFileSHA256 = TargetFileSHA256\n| extend TargetFileSHA512 = TargetFileSHA512\n| extend TargetFileSize = TargetFileSize\n| extend SrcFileName = SrcFileName\n| extend SrcFilePath = SrcFilePath\n| extend SrcFileMD5 = SrcFileMD5\n| extend SrcFileSHA256 = SrcFileSHA256\n| extend SrcFileSHA512 = SrcFileSHA512\n| extend SrcFileSize = SrcFileSize\n| extend TargetAppName = TargetAppName\n| extend TargetUrl = TargetUrl\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFilePath, TargetFileMD5, TargetFileSHA256, TargetFileSHA512, TargetAppName, TargetUrl"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where Type == \"DotNET CLR Usage Log Artifact\"\n| where EventType == \"Create\"\n| where EventSubType == \"FileCreated\"\n| extend ActorUserId = ActorUserId\n| extend ActorUserType = ActorUserType\n| extend ActorOriginalUserType = ActorOriginalUserType\n| extend ActorSessionId = ActorSessionId\n| extend ActorUsername = ActorUsername\n| extend ActorScope = ActorScope\n| extend ActorScopeId = ActorScopeId\n| extend ActorUserIdType = ActorUserIdType\n| extend TargetFileName = TargetFileName\n| extend TargetFilePath = TargetFilePath\n| extend TargetFileMD5 = TargetFileMD5\n| extend TargetFileSHA256 = TargetFileSHA256\n| extend TargetFileSHA512 = TargetFileSHA512\n| extend TargetFileSize = TargetFileSize\n| extend SrcFileName = SrcFileName\n| extend SrcFilePath = SrcFilePath\n| extend SrcFileMD5 = SrcFileMD5\n| extend SrcFileSHA256 = SrcFileSHA256\n| extend SrcFileSHA512 = SrcFileSHA512\n| extend SrcFileSize = SrcFileSize\n| extend TargetAppName = TargetAppName\n| extend TargetUrl = TargetUrl\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFilePath, TargetFileMD5, TargetFileSHA256, TargetFileSHA512, TargetAppName, TargetUrl"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "6004abd0-afa4-4557-ba90-49d172e0a299",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let currentEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"pcwrun.exe\"\n| where AdditionalFields contains \"CVE-2022-30190\"\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, EventMessage, EventType, EventSubType, EventResult, EventSeverity, RuleName, RuleNumber, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "6004abd0-afa4-4557-ba90-49d172e0a299",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let currentEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"pcwrun.exe\"\n| where AdditionalFields contains \"CVE-2022-30190\"\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, EventMessage, EventType, EventSubType, EventResult, EventSeverity, RuleName, RuleNumber, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "6004abd0-afa4-4557-ba90-49d172e0a299",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let currentEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"pcwrun.exe\"\n| where AdditionalFields contains \"CVE-2022-30190\"\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, EventMessage, EventType, EventSubType, EventResult, EventSeverity, RuleName, RuleNumber, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "9e4b7d3a-6f2c-4e9a-8d1b-3c5e7a9f2b4d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousFileCreation = _Im_FileEvent\n| where Type == \"Process\"\n| where EventType == \"ProcessStart\"\n| where EventSubType == \"ITSMService\"\n| where TargetFileExtension in (\"exe\", \"bat\", \"cmd\", \"ps1\", \"vbs\")\n| extend TargetFileName = tostring(TargetFileName)\n| extend TargetFilePath = tostring(TargetFilePath)\n| extend TargetFileSize = todouble(TargetFileSize)\n| extend ActorUserId = tostring(ActorUserId)\n| extend ActorUsername = tostring(ActorUsername)\n| extend ActorUserType = tostring(ActorUserType)\n| extend ThreatIsActive = tostring(ThreatIsActive)\n| extend ThreatFirstReportedTime = tostring(ThreatFirstReportedTime)\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime\n| summarize by TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "9e4b7d3a-6f2c-4e9a-8d1b-3c5e7a9f2b4d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousFileCreation = _Im_FileEvent\n| where Type == \"Process\"\n| where EventType == \"ProcessStart\"\n| where EventSubType == \"ITSMService\"\n| where TargetFileExtension in (\"exe\", \"bat\", \"cmd\", \"ps1\", \"vbs\")\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime\n| summarize by TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "9e4b7d3a-6f2c-4e9a-8d1b-3c5e7a9f2b4d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousFileCreation = _Im_FileEvent\n| where Type == \"Process\"\n| where EventType == \"ProcessStart\"\n| where EventSubType in (\"FileCreated\", \"FileModified\", \"FileAccessed\", \"Download\", \"Preview\", \"Checkout\", \"Extended\")\n| extend TargetFileName = tostring(TargetFileName)\n| extend TargetFilePath = tostring(TargetFilePath)\n| extend TargetFileSize = todouble(TargetFileSize)\n| extend ActorUserId = tostring(ActorUserId)\n| extend ActorUsername = tostring(ActorUsername)\n| extend ActorUserType = tostring(ActorUserType)\n| extend ThreatIsActive = tostring(ThreatIsActive)\n| extend ThreatFirstReportedTime = tostring(ThreatFirstReportedTime)\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime\n| summarize by TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorUsername, ActorUserType, ThreatIsActive, ThreatFirstReportedTime"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let CloudflaredExecution = _Im_ProcessCreate\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(_ResourceId, \"Unknown\")\n| project TimeGenerated, _ResourceId, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "396f6630-f3ac-44e3-bfc8-1b161bc00c4e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousWermgr = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"wermgr.exe\"\nand ParentProcessName endswith \"\\\\wermgr.exe\"\nand CommandLine contains \"child_process\"\n| project TimeGenerated, Process, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "d5eb7432-fda4-4bba-a37f-ffa74d9ed639",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let Suspicious = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"schtasks\" and CommandLine contains \"CreateNewEvent\"\n| extend ActorUsername = tostring(User), TargetUsername = tostring(TargetUsername), CommandLine = CommandLine\n| project TimeGenerated, ActorUsername, TargetUsername, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "eee00933-a761-4cd0-be70-c42fe91731e7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DetectedGfxDownload = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"GfxDownloadWrapper.EXE\" and CommandLine contains \"/download\"\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "3215aa19-f060-4332-86d5-5602511f3ca8",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": "Operator Like is not implemented for argument types (string, string).",
+   "kql": "let SuspiciousLNKDoubleExtension = _Im_FileEvent\n| where Type == \"FILE_CREATE\" and TargetFileExtension == \"LNK\" and TargetFileName like \"%.*LNK\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath\n;"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "cd8b36ac-8e4a-4c2f-a402-a29b8fbd5bca",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecycleBin = \n    _Im_FileEvent \n    | where Type == \"Write\" and EventType == \"FileCreate\" and TargetFileName endswith \"Recycle.Bin\" and TargetFilePathType == \"Directory\"\n    | project TimeGenerated, TargetFileName, TargetFilePath, TargetFilePathType, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "117d3d3a-755c-4a61-b23e-9171146d094c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousOutlookMacro = _Im_FileEvent\n| where Type == \"OutlookMacro\"\n| where EventMessage contains \"macro\"\n| where (EventSeverity == \"High\" or EventOriginalSeverity == \"High\")\n| where ThreatId != \"\"\n| where ThreatName contains \"macro\" or ThreatCategory contains \"macro\"\n| where ThreatRiskLevel == \"High\" or ThreatOriginalRiskLevel == \"High\"\n| where ThreatIsActive\n| project TimeGenerated, _ResourceId, EventSeverity, EventOriginalSeverity, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatIsActive"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "8823e85d-31d8-473e-b7f4-92da070f0fc6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousShellExecRunDLL = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ActorProcessName = tostring(Class), TargetProcessName = tostring(TargetProcessName), TargetProcessCommandLine = tostring(TargetProcessCommandLine)\n| where ActorProcessName == \"SHELL32\" and TargetProcessName == \"explorer.exe\" and TargetProcessCommandLine contains \"ShellExec_RunDLL\"\n| project TimeGenerated, ActorProcessName, TargetProcessName, TargetProcessCommandLine"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "6b269392-9eba-40b5-acb6-55c882b20ba6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousExchangeFileDrop = _Im_FileEvent\n| where Type == \"FileCreatedOrModified\" and EventSubType == \"FileCreatedOrModified\"\n| where TargetFileExtension in (\"exe\", \"dll\", \"paf\", \"scr\", \"bat\", \"cmd\", \"vbs\")\n| where TargetFileName contains \"Exchange\" and TargetFileName notcontains \".exe\"\n| project TimeGenerated, SourceSystem, AdditionalFields, EventMessage, EventType, EventResult, EventUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, DvcId, DvcDescription, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, Field, Class, TargetFileName"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "74a12f18-505c-4114-8d0b-8448dd5485c6",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let NimGrabExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"nimgrab\"\nand EventResult !in (\"success\", \"closed normally\")\n| summarize by TimeGenerated, User, Process, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "ba1f7802-adc7-48b4-9ecb-81e227fddfd5",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let detectedSniffing = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand (CommandLine contains \"tshark\" or CommandLine contains \"windump\")\nand EventType == \"ProcessCreate\"\nand EventResult contains \"Success\"\nand ActorUserType == \"Process\"\n| summarize by ActorUserId = ActorUserId, CommandLine = commandline_has_all"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "b06335b3-55ac-4b41-937e-16b7f5d57dfd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let EventData = _Im_FileEvent\n| where Type == \"SUCCESS\" and EventType == \"CREATE_FILE\"\n| where TargetFileName contains \"exch\" and TargetFileExtension == \"exe\" or TargetFileExtension == \"cmd\" or TargetFileExtension == \"scr\"\n| project TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| summarize by TimeGenerated, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize, ActorUserId, ActorScope, ActorScopeId, ActorUserIdType, ActorUsername, User, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, Process, ActingProcessId, ActingProcessGuid, SrcIpAddr, IpAddr, Src, SrcPortNumber, SrcHostname, SrcDomain, SrcDomainType, SrcFQDN, SrcDescription, SrcDvcId, SrcDvcScopeId, SrcDvcScope, SrcDvcIdType, SrcDeviceType, SrcGeoCountry, SrcGeoRegion, SrcGeoCity, SrcGeoLatitude, SrcGeoLongitude, ActingAppName, ActingAppId, TargetAppName, TargetAppId, TargetUrl, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatFilePath, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where ThreatIsActive\n| project TimeGenerated, ActorUserId, TargetFileName, TargetFileExtension, TargetFilePath, TargetFileSize"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "9847f263-4a81-424f-970c-875dab15b79b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousTscon = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"tscon.exe\"\nand ActorScope == \"System\"\nand ActorUserType == \"SYSTEM\"\n| project TimeGenerated, ActorUsername, CommandLine, RuleName, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "d55b793d-f847-4eea-b59a-5ab09908ac90",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let VeeamProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where SourceSystem == \"Veeam Backup & Replication\"\n| where commandline_has_all == \"true\"\n| extend ActorProcessName = tostring(AdditionalFields.VeeamProcessName)\n| extend ActorProcessCommandLine = tostring(AdditionalFields.VeeamProcessCommandLine)\n| extend ActorProcessId = tostring(AdditionalFields.VeeamProcessId)\n| extend ActorProcessGuid = tostring(AdditionalFields.VeeamProcessGuid)\n| extend ActorProcessIntegrityLevel = tostring(AdditionalFields.VeeamProcessIntegrityLevel)\n| extend ActorProcessMD5 = tostring(AdditionalFields.VeeamProcessMD5)\n| extend ActorProcessSHA1 = tostring(AdditionalFields.VeeamProcessSHA1)\n| extend ActorProcessSHA256 = tostring(AdditionalFields.VeeamProcessSHA256)\n| extend ActorProcessSHA512 = tostring(AdditionalFields.VeeamProcessSHA512)\n| extend ActorProcessIMPHASH = tostring(AdditionalFields.VeeamProcessIMPHASH)\n| extend TargetProcessName = tostring(AdditionalFields.TargetProcessName)\n| extend TargetProcessCommandLine = tostring(AdditionalFields.TargetProcessCommandLine)\n| where ActorProcessGuid != TargetProcessGuid\n| where TargetProcessIntegrityLevel != \"Healthy\"\n| where TargetProcessTokenElevation != \"NoElevation\"\n| project ActorProcessId, ActorProcessName, ActorProcessCommandLine, ActorProcessGuid, ActorProcessIntegrityLevel, ActorProcessMD5, ActorProcessSHA1, ActorProcessSHA256, ActorProcessSHA512, ActorProcessIMPHASH, TargetProcessName, TargetProcessCommandLine, TargetProcessIntegrityLevel, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessTokenElevation"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "e890acee-d488-420e-8f20-d9b19b3c3d43",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousArcSOC = _Im_FileEvent\n| where Type == \"FileCreated\" and EventSubType == \"FileCreatedOrModified\"\n| extend FileName = tostring(TargetFileName)\n| extend FileExtension = tostring(TargetFileExtension)\n| extend IsSuspicious = tostring(FileExtension) contains \"exe\" or tostring(FileExtension) contains \"bat\" or tostring(FileExtension) contains \"cmd\" or tostring(FileExtension) contains \"ps1\" or tostring(FileExtension) contains \"vbs\"\n| where IsSuspicious\n| project TimeGenerated, FileName, FileExtension, IsSuspicious"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "36210e0d-5b19-485d-a087-c096088885f0",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where EventID == 4100\n| where CommandLine contains \" -NoPapi32Path\" or CommandLine contains \"-NoPapi32Path -Force\" or CommandLine contains \"-NoPapi32Path -Force -NoPapi32Path\" or CommandLine contains \"-NoPapi32Path -Force -NoPapi32Path\""
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "554601fb-9b71-4bcc-abf4-21a611be4fde",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousRecursiveTakeown = _Im_ProcessCreate\n| where CommandLine contains 'takeown'\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let UACBypassDetected = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where AdditionalFields contains \"UACMe ID\" and (AdditionalFields contains \"41\" or AdditionalFields contains \"43\" or AdditionalFields contains \"58\" or AdditionalFields contains \"65\")\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, ActingProcessTokenElevation, ActingProcessFileSize, ParentProcessName, ParentProcessFileCompany, ParentProcessFileDescription, ParentProcessFileProduct, ParentProcessFileVersion, ParentProcessIsHidden, ParentProcessInjectedAddress, ParentProcessId, ParentProcessGuid, ParentProcessIntegrityLevel, ParentProcessMD5, ParentProcessSHA1, ParentProcessSHA256, ParentProcessSHA512, ParentProcessIMPHASH, ParentProcessTokenElevation, ParentProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "3711eee4-a808-4849-8a14-faf733da3612",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let GreenbugIndicators = \n    _Im_ProcessCreate \n    | where Type == \"ProcessCreate\"\n    | where EventMessage contains \"Greenbug Espionage Group\" and (EventType == \"ProcessCreate\" and EventResult == \"Success\")\n    | project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, commandline_has_all, Class, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime;"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "e01b6eb5-1eb4-4465-a165-85d40d874add",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let COLDSTEEL_RAT = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where ActorUserIdType == \"Anonymous\" and ActorUserId == \"ANONYMOUS\"\n| where TargetUserIdType == \"Anonymous\" and TargetUserId == \"ANONYMOUS\"\n| where CommandLine contains \"COLDSTEEL RAT\"\n| where TargetProcessName contains \"MileStone2016\""
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "1ac14d38-3dfc-4635-92c7-e3fd1c5f5bfc",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinrarCompression = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"WinRAR\"\nand CommandLine contains \".dmp\"\nand CommandLine contains \".dump\"\n| summarize by _ResourceId, CommandLine, Process, User, TimeGenerated, EventType, EventSubType, EventResult, EventSeverity, EventOriginalSeverity, EventProduct, EventSchema, EventReportUrl, EventOwner, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "52cad028-0ff0-4854-8f67-d25dfcbc78b4",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousProcess = _Im_ProcessCreate\n| where Process endswith \"\\\\HH.exe\" and CommandLine contains 'hh.exe' and HashType !in ('MD5', 'SHA1', 'SHA256', 'SHA512', 'IMPHASH')\n| summarize count() by ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| project ActorUserId, ActorUsername, ActorOriginalUserType, ActorSessionId, TargetUsername, TargetUserId, TargetUserSessionId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessStatusCode, RuleName, RuleNumber, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "97805087-93ab-4203-b5cb-287cda6aecaa",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let FakeUpdatesActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"wscript\" and (CommandLine contains \"cmd\" or CommandLine contains \"powershell\")\n| project TimeGenerated, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "2c6bea3a-ef58-4f2e-a775-4928f6b7c58a",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let RaspberryRobinInitialExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"Cmd.EXE\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")\n| extend Hash = tostring(Hash)\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, AdditionalFields, EventMessage, EventCount, EventStartTime, EventEndTime, EventType, EventSubType, EventResult, EventResultDetails, EventUid, EventOriginalUid, EventOriginalType, EventOriginalSubType, EventOriginalResultDetails, EventSeverity, EventOriginalSeverity, EventProduct, EventProductVersion, EventVendor, EventSchema, EventSchemaVersion, EventReportUrl, EventOwner, Dvc, DvcIpAddr, DvcHostname, DvcDomain, DvcDomainType, DvcFQDN, DvcDescription, DvcId, DvcIdType, DvcMacAddr, DvcZone, DvcOs, DvcOsVersion, DvcAction, DvcOriginalAction, DvcInterface, DvcScopeId, DvcScope, User, Process, CommandLine, Hash, ActorUserId, ActorUserIdType, ActorScope, ActorScopeId, ActorUsername, ActorUsernameType, ActorSessionId, ActorUserType, ActorOriginalUserType, ActingProcessCommandLine, ActingProcessName, ActingProcessFilename, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileProduct, ActingProcessFileVersion, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessIsHidden, ActingProcessInjectedAddress, ActingProcessId, ActingProcessGuid, ActingProcessIntegrityLevel, ActingProcessMD5, ActingProcessSHA1, ActingProcessSHA256, ActingProcessSHA512, ActingProcessIMPHASH, ActingProcessCreationTime, TargetUsername, TargetUsernameType, TargetUserId, TargetUserIdType, TargetUserSessionId, TargetUserSessionGuid, TargetUserType, TargetOriginalUserType, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileSize, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, HashType, TargetProcessCommandLine, TargetProcessCurrentDirectory, TargetProcessCreationTime, TargetProcessId, TargetProcessGuid, TargetProcessIntegrityLevel, TargetProcessTokenElevation, TargetProcessStatusCode, RuleName, RuleNumber, Rule, ThreatId, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatOriginalConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime\n| where EventType == \"ProcessCreate\" and (AdditionalFields contains \"Initial execution\" or AdditionalFields contains \"Raspberry Robin\")"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let WinRsProcess = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and CommandLine contains \"winrshost.exe\"\n| extend ProcessName = split(CommandLine, ' ')"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "fdd84c68-a1f6-47c9-9477-920584f94905",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SecurityEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| extend ProcessName = coalesce(Process, CommandLine)\n| extend ProcessName_lower = tolower(ProcessName)\n| where ProcessName_lower == \"winword\" and CommandLine contains \"csc.exe\"\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let DefenderCheckExecution = _Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "023394c4-29d5-46ab-92b8-6a534c6f447b",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let suspiciousHWP = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\nand CommandLine contains \"hanword.exe\"\nand ActorScope == \"User\"\nand ActorUserType == \"InteractiveUser\"\nand TargetProcessName contains \"hanword\"\nand TargetProcessStatusCode != \"Exited\"\n| project TimeGenerated, ActorUserId, TargetProcessName, TargetProcessStatusCode, TargetProcessCommandLine"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let PotentialDridexActivity = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| take 5"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "12b8e9f5-96b2-41e1-9a42-8c6779a5c184",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"PDQDeployRunner\""
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "e0b06658-7d1d-4cd3-bf15-03467507ff7c",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let SuspiciousCLRUsage = _Im_FileEvent\n| where EventType == \"FileCreatedOrModified\" and\n              AdditionalFields contains \"clr.dll\" and\n              TargetFileName endswith \".usage\"\n| project TargetFileName, User"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "6004abd0-afa4-4557-ba90-49d172e0a299",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "let currentEvents = _Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"pcwrun.exe\"\n| where AdditionalFields contains \"CVE-2022-30190\"\n| project TimeGenerated, Type, _ResourceId, TenantId, SourceSystem, EventMessage, EventType, EventSubType, EventResult, EventSeverity, RuleName, RuleNumber, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatOriginalRiskLevel, ThreatField, ThreatConfidence, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  }
+ ]
+}

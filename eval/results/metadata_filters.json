@@ -1,0 +1,146 @@
+{
+ "sigma_strict/gemma3_4b/parser": {
+  "valid": 115,
+  "dead_frozen": 42,
+  "wrong_form": 40,
+  "impossible_metadata": 74,
+  "either": 88,
+  "undocumented_event_type": 38
+ },
+ "sigma_strict/gemma3_4b/docs+parser": {
+  "valid": 100,
+  "dead_frozen": 41,
+  "wrong_form": 39,
+  "impossible_metadata": 3,
+  "either": 40,
+  "undocumented_event_type": 72
+ },
+ "sigma_strict/gemma3_4b/parser+live": {
+  "valid": 109,
+  "dead_frozen": 1,
+  "wrong_form": 0,
+  "impossible_metadata": 71,
+  "either": 71,
+  "undocumented_event_type": 36
+ },
+ "sigma_strict/llama3_1_8b/parser": {
+  "valid": 94,
+  "dead_frozen": 27,
+  "wrong_form": 26,
+  "impossible_metadata": 38,
+  "either": 53,
+  "undocumented_event_type": 7
+ },
+ "sigma_strict/llama3_1_8b/docs+parser": {
+  "valid": 39,
+  "dead_frozen": 5,
+  "wrong_form": 5,
+  "impossible_metadata": 7,
+  "either": 9,
+  "undocumented_event_type": 1
+ },
+ "sigma_strict/llama3_1_8b/parser+live": {
+  "valid": 92,
+  "dead_frozen": 2,
+  "wrong_form": 2,
+  "impossible_metadata": 40,
+  "either": 42,
+  "undocumented_event_type": 7
+ },
+ "sigma_strict/phi4_mini/parser": {
+  "valid": 3,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 2,
+  "either": 2,
+  "undocumented_event_type": 2
+ },
+ "sigma_strict/phi4_mini/docs+parser": {
+  "valid": 2,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 0
+ },
+ "sigma_strict/phi4_mini/parser+live": {
+  "valid": 3,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 2,
+  "either": 2,
+  "undocumented_event_type": 2
+ },
+ "sigma_strict/qwen2_5_coder_7b/parser": {
+  "valid": 122,
+  "dead_frozen": 55,
+  "wrong_form": 47,
+  "impossible_metadata": 0,
+  "either": 47,
+  "undocumented_event_type": 4
+ },
+ "sigma_strict/qwen2_5_coder_7b/docs+parser": {
+  "valid": 109,
+  "dead_frozen": 8,
+  "wrong_form": 8,
+  "impossible_metadata": 0,
+  "either": 8,
+  "undocumented_event_type": 0
+ },
+ "sigma_strict/qwen2_5_coder_7b/parser+live": {
+  "valid": 125,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 5
+ },
+ "v2/phi4_mini/parser": {
+  "valid": 1,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 0
+ },
+ "v2/phi4_mini/docs+parser": {
+  "valid": 0,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 0
+ },
+ "v2/phi4_mini/parser+live": {
+  "valid": 1,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 0
+ },
+ "v2/qwen2_5_coder_7b/parser": {
+  "valid": 94,
+  "dead_frozen": 9,
+  "wrong_form": 9,
+  "impossible_metadata": 0,
+  "either": 9,
+  "undocumented_event_type": 0
+ },
+ "v2/qwen2_5_coder_7b/docs+parser": {
+  "valid": 93,
+  "dead_frozen": 8,
+  "wrong_form": 8,
+  "impossible_metadata": 0,
+  "either": 8,
+  "undocumented_event_type": 0
+ },
+ "v2/qwen2_5_coder_7b/parser+live": {
+  "valid": 93,
+  "dead_frozen": 0,
+  "wrong_form": 0,
+  "impossible_metadata": 0,
+  "either": 0,
+  "undocumented_event_type": 0
+ }
+}

@@ -53,4 +53,6 @@ sections on the live pages) have since advanced.
 | pySigma, pySigma-backend-kusto | 1.5.1, 1.0.1 | see each package | Conversion; Defender mappings also give ActionType values |
 | Microsoft Learn, ASIM and Azure Monitor table pages | 2026-12-26 | see Microsoft Learn terms | Column types and value forms in `data/schema/asim_typed_schema.json` and `asim_value_shapes.json` |
 
+The 63 ASIM process and file parsers of the same repository also give the source tables in `src/liveness/metadata.py`.
+
 Tools: `@kusto/language-service-next` 12.4.1 (MIT) and KustoLoco 1.5.2 (MIT).

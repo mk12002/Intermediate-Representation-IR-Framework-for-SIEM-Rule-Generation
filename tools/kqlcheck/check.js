@@ -93,6 +93,7 @@ function analyze(kql) {
   const code = L.KustoCode.ParseAndAnalyze(kql, globals);
   const diags = list(code.GetDiagnostics()).map((d) => ({ code: d.Code, sev: d.Severity, msg: d.Message }));
   const preds = [], tables = new Set();
+  let runs = false; // `let X = ...` alone parses without an error but returns nothing
   lets = {};
   (function findLets(n) {
     if (!isNode(n)) return;
@@ -103,6 +104,7 @@ function analyze(kql) {
   (function walk(n, neg, disj) {
     if (!isNode(n)) return;
     const k = kindName(n);
+    if (k === 'ExpressionStatement') runs = true;
     if (k === 'NameReference' && n.ReferencedSymbol) {
       const s = n.ReferencedSymbol;
       if (Bridge.is(s, S.TableSymbol) && schema.tables[s.Name]) tables.add(s.Name);
@@ -136,7 +138,7 @@ function analyze(kql) {
     const unionInput = k === 'PipeExpression' && n.Operator && kindName(n.Operator) === 'UnionOperator';
     kids(n).forEach((c) => walk(c, isNot ? !neg : neg, disj || optional || unionInput));
   })(code.Syntax, false, false);
-  return { diags, tables: [...tables], preds };
+  return { diags, tables: [...tables], preds, runs };
 }
 
 const out = [];

@@ -96,3 +96,12 @@ def test_near_miss_puts_the_excluded_program_in_real_form():
     near = dict(near_misses(c))
     assert near["exclude:ActingProcessName =="][0]["ActingProcessName"] == "C:\\Windows\\System32\\cmd.exe"
     assert not near["drop:Process endswith"][0]["Process"].endswith("net.exe")
+
+
+def test_script_that_never_runs_a_query_is_invalid():
+    """Microsoft's parser reports no error for a lone `let`, but it returns nothing."""
+    q = '_Im_ProcessCreate | where CommandLine has "x"'
+    r = analyze([{"id": "alone", "kql": f"let X = {q}"}, {"id": "semicolon", "kql": f"let X = {q};"},
+                 {"id": "used", "kql": f"let X = {q}; X"}, {"id": "plain", "kql": q}])
+    assert {i: x["valid"] for i, x in r.items()} == {"alone": False, "semicolon": False, "used": True, "plain": True}
+    assert "never runs a query" in r["alone"]["errors"][0]["msg"]

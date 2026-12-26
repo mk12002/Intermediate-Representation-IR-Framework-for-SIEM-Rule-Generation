@@ -1,0 +1,290 @@
+% Tables come from the saved results: python -m paper.make_tables
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,listings,url,amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,aboveskip=6pt,belowskip=6pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\begin{document}
+\title{Valid but Dead: LLM-Written Detection Rules\\That Parse and Can Never Fire}
+\author{\IEEEauthorblockN{Anonymous submission}}
+\maketitle
+
+\begin{abstract}
+Security teams increasingly ask large language models (LLMs) to write detection rules. Such rules are commonly
+checked by whether they parse and use real columns. We show that a rule can pass both checks and still be unable to
+match any correctly recorded event. The typical cause is a comparison with a value in a form the column never holds:
+\code{Process == "net.exe"}, when \code{Process} stores a full path. The rule raises no error. It is simply silent,
+which looks the same as an environment with no attacks. We build a static checker that derives the possible forms of
+a column from vendor documentation, and we validate it against recorded Windows events: none of 1{,}690 filters it calls dead
+matched an event. We then ask four small open models to write Kusto Query Language (KQL) rules for 152
+detections from the public Sigma collection. In the three models that produce usable rules, 28--39\% of the rules
+accepted by Microsoft's parser are dead because of a value's form. Counting two further kinds of impossible filter,
+found after the main experiment, the share is 39--77\%. The same checks flag none of 926 human-written rules. Asking a
+model to review its own filters barely helps, and supplying example values helps only some models. A deterministic
+repair that never deletes a filter raises the number of behaviourally correct rules from 3 to 10 of 152 for the
+strongest model, but gives no measurable gain for the others. Removing dead filters is therefore necessary but far from
+sufficient. We argue that rule generators should report whether a rule \emph{can} fire, not only whether it is valid.
+\end{abstract}
+
+\section{Introduction}
+A detection rule that never fires is worse than a rule that crashes. A crash is noticed on the first day. A silent
+rule is counted as coverage until an incident shows otherwise.
+
+LLMs make this failure easy to produce. They write fluent queries in languages such as KQL, the query language of
+Microsoft Sentinel, and tooling can check the result quickly: Microsoft publishes the parser, and the table schemas are
+documented. Consider a request to detect the use of \code{net.exe}. A model may answer:
+\begin{lstlisting}
+_Im_ProcessCreate
+| where Process == "net.exe"
+\end{lstlisting}
+The query parses, the table exists, and \code{Process} is a real string column. However, the documentation defines the
+column as a full path such as \code{C:\textbackslash Windows\textbackslash System32\textbackslash rundll32.exe}. On any source that follows
+the documentation, the comparison is false for every event. We call such a rule \emph{valid but dead}.
+
+Prior work on generating security queries reports syntax and schema validity, textual similarity, or end-to-end
+detection scores (Section~\ref{sec:related}). The first two cannot see this failure. The third sees a missed attack but does
+not say why, and needs data for each attack. We ask how common the failure is, whether it can be found without any
+data, and whether fixing it makes rules correct.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item We define valid-but-dead rules and give a static check for them, derived from public documentation and
+validated by executing filters on recorded events (Section~\ref{sec:checker}).
+\item We measure the failure in four open models on 152 rules, with 926 human-written rules as a control
+(Section~\ref{sec:prevalence}).
+\item We compare four remedies, scoring behaviour by execution against human references instead of by our own checker.
+This includes a repair without a language model that asks the user when it cannot keep a value (Section~\ref{sec:remedies}).
+\item We report the limits plainly, including a flaw in our own validity check that we found during the study and
+corrected by rerunning all models (Section~\ref{sec:threats}).
+\end{itemize}
+
+\section{Background and Definition}
+\label{sec:background}
+Microsoft Sentinel stores logs in tables and queries them with KQL. The Advanced Security Information Model (ASIM)
+offers one normalized view per event type, such as \code{\_Im\_ProcessCreate} for process creation. Its documentation
+states each column's type and, for many columns, an example or a list of values~\cite{asim}.
+
+Let $D(c)$ be the set of values that the documentation allows for column $c$. A filter $c \;\mathit{op}\; v$ is
+\begin{itemize}
+\item \emph{dead} if no value in $D(c)$ satisfies it;
+\item \emph{vacuous} if every value in $D(c)$ satisfies it, for example \code{Process != "net.exe"}, an exclusion that
+excludes nothing;
+\item \emph{live} if we can construct a satisfying value; and
+\item \emph{unknown} if the documentation does not restrict the column enough.
+\end{itemize}
+A \emph{rule} is dead if a dead filter is a condition that every result must meet. A dead filter inside an \code{or}
+does not make the rule dead.
+
+Dead is relative to the documentation. Some connectors do not follow it: Microsoft's own parser for SentinelOne, for example,
+can place a bare file name in the process column. Our claim is that a dead rule cannot match a source that
+follows the schema.
+
+\section{Finding Dead Filters}
+\label{sec:checker}
+\subsection{Static check}
+We parse each query with Microsoft's official parser and the typed schema, and extract every comparison between a column and a
+constant. For each column we derive a form from the documented type, name and example: full Windows path, bare file name,
+hash of fixed length, IP address, or closed list of values. We then decide whether any value of that form can satisfy
+the operator. For instance, a path column can satisfy \code{endswith "\textbackslash\textbackslash net.exe"} but not
+\code{== "net.exe"} or \code{startswith "net"}. If the documentation is not specific, the answer is \emph{unknown} and the filter is
+never flagged. A few real exceptions, such as the kernel process \code{System}, which has no path, are treated as live.
+
+\subsection{Validation by execution}
+A checker derived from documentation needs evidence that data behaves as documented. We used 79 host recordings from the
+OTRF Security Datasets~\cite{otrf} and an open KQL engine~\cite{kustoloco}. All 976 recorded process creations hold a
+full path in the created-process column. We generated 4{,}590 filters from the names of programs and files in the recordings, crossing
+columns and operators, and ran each one:
+\begin{itemize}
+\item 1{,}690 were called dead, and none of them matched an event;
+\item 339 were called vacuous, and all of them matched every event;
+\item 20 were called live although they matched nothing or everything. These are missed detections, not false alarms.
+\end{itemize}
+The filters are templates over a few hundred names, so they are not independent samples. They cover paths and file names from Sysmon and
+Windows security logs, not every column or connector. The recordings also exposed one error in an earlier version of
+the checker (the \code{System} process), which we fixed before the counts above.
+
+\subsection{Human rules as a control}
+We converted 934 Sigma rules~\cite{sigma} for process and file events to KQL. Of the 926 that the parser accepts, the
+checker flags none. In 1{,}028 valid rules from Microsoft's public repository it finds three with a dead filter. For example,
+\code{RobbinhoodDriver.yaml} compares 64-character hashes with a SHA-1 column. We confirmed all three by reading.
+
+\section{Experimental Design}
+\textbf{Test set.} We drew 152 Sigma rules (120 process, 32 file) with a fixed seed. The model sees the
+rule's title and description, and the human-written logic is the reference. Rules were eligible only if the reference filters on a path or
+file-name column, contains no flagged filter, and fires on an event built from its own logic. These criteria use the
+reference alone and were fixed before any model ran. They focus the set on rules where the failure can occur, so
+the rates below are \emph{not} estimates for all detection rules. A separate set was used for development.
+
+\textbf{Models.} Qwen2.5-Coder 7B, Llama 3.1 8B, Phi-4-mini 3.8B and Gemma 3 4B, all with 4-bit quantization, temperature 0 and a fixed seed.
+
+\textbf{Methods.} Every method receives the table and its column names and types.
+\emph{Direct} makes one request. \emph{Example values} adds the documented example for each column. \emph{Parser repair} returns parser errors
+to the model up to three times. \emph{Self-review} adds a request to check whether every filter can match real
+values. \emph{Checker feedback} also returns our checker's findings to the model. \emph{Our repair} takes the
+parser-repair result and rewrites dead filters without a model.
+
+\textbf{Our repair} handles two cases. If the value is right but in the wrong form, it rewrites the
+filter and keeps the value: \code{Process == "net.exe"} becomes \code{Process endswith "\textbackslash\textbackslash net.exe"}. If no
+rewrite keeps the value, it asks the user. It never deletes a filter. This matters because a model can satisfy a checker by
+deleting whatever it complains about.
+
+\textbf{Behaviour score.} Our checker does not judge its own repair. For each reference we build events that the
+reference matches and near misses that it does not, and execute the generated rule on them. A rule \emph{detects} if it
+fires on a matching event, is \emph{robust} if it fires wherever the program is located, and \emph{passes} if it
+detects and stays silent on all near misses. If our repair asks a question, the rule counts as a failure. The primary comparisons, fixed before the full
+results, are our repair against parser repair with and without example values, on pass and robust. We use exact McNemar
+tests and Wilson 95\% intervals.
+
+\section{Results}
+\subsection{How common are dead rules?}
+\label{sec:prevalence}
+\begin{table*}[t]
+\centering
+\caption{Rules accepted by Microsoft's parser after parser repair (of 152), and how many can never match. Brackets: 95\% interval in percent.
+``Impossible metadata'' was added after the main experiment.}
+\label{tab:dead}
+\begin{tabular}{lcccc}
+\toprule
+Model & Valid & Wrong value form & Impossible metadata & Either \\
+\midrule
+\tabinput{tab_dead.tex}
+\midrule
+Human Sigma rules & 926 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:dead} gives the main result. Between 28\% and 39\% of valid rules from the three usable models are dead because of a
+value's form. Almost all of these compare a full-path column with a bare program name. Phi-4-mini produced only three valid rules
+and gives no evidence either way.
+
+\textbf{A second kind of dead filter.} Reading the failures, we saw filters nobody asked for, such as
+\code{Type == "ProcessCreate"} and \code{EventSeverity == "Critical"}. \code{Type} is documented as the name of the
+original table, and the documentation allows only four severities, without \code{Critical}. Microsoft's parsers for several products explicitly
+convert ``Critical'' to ``High''. We added a separate check for these two columns, using the documentation and the tables read by Microsoft's
+published parsers. It flags 64\% of Gemma's valid rules, 40\% of Llama's and none of Qwen's. It also flags none of the 926
+Sigma rules and none of 452 rules from the development pool. Because we designed it after seeing test
+outputs, we report it separately, and it affects no other result.
+
+\textbf{Where it happens.} The failure depends on the schema. For Qwen, 45 of 97 valid process rules on the test set are
+dead under the protocol's count. On the development set, which mostly uses Microsoft Defender tables whose file-name columns do hold bare names,
+only 9 of 94 are.
+
+\subsection{Do the remedies work?}
+\label{sec:remedies}
+\begin{table}[t]
+\centering
+\caption{All methods on 152 rules. Dead: counted by the frozen protocol, which includes file-event subtypes (see
+Section~\ref{sec:threats}). $^\dagger$By construction.}
+\label{tab:behaviour}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Valid & Dead & Detects & Robust & Pass \\
+\midrule
+\tabinput{tab_behaviour.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:behaviour} compares the methods.
+
+\textbf{Self-review does not solve it.} With an explicit request to check each filter against real values, the
+dead counts stay close to those of parser repair for all three models.
+
+\textbf{Example values depend on the model.} They reduce dead rules sharply for Qwen (55 of 122 to 8 of 109), but
+not for Gemma (42 of 115 to 41 of 100). For Llama the share falls, but so does the number of valid rules, from 94 to 39. When they work, they can make the model copy
+one exact path, which misses the same program in another folder. This is why Qwen's robust score does not improve.
+
+\textbf{Our repair helps one model.} For Qwen, pass rises from 3 to 10 (7 gained, 0 lost, $p=0.016$) and robust from 6 to
+14 (8 gained, 0 lost, $p=0.008$). Both remain significant after Holm correction over Qwen's four primary comparisons
+($p=0.047$ and $0.031$), but not over all sixteen comparisons across four models. Against example values with parser repair, the
+pass difference (10 to 7) is not significant ($p=0.55$); the robust difference (14 to 6) is significant only before correction
+($p=0.039$, Holm $0.077$). For Llama the repair gains one rule, and for Gemma none.
+
+\textbf{Feeding the checker to the model works about as well, with a cost.} It passes 11 rules for Qwen. However, it needs
+more model calls, and in 7 of 56 repaired first drafts the model removed the value it was told about.
+
+\textbf{Most rules fail for other reasons.} No method passes more than 11 of 152 rules. The models pick the wrong column, invent keywords,
+or, for Gemma and Llama, add the metadata filters above, which our events leave unset. Liveness is a necessary condition, not a measure of quality.
+
+\section{Implications}
+\textbf{For evaluation.} Syntax and schema validity should not be reported as evidence that a rule works. In our data, 28--39\% of the rules
+that pass both could never fire. Reporting the share of rules that can fire needs no attack data.
+
+\textbf{For tools.} The check is static and runs before deployment. When it finds an impossible value, asking is safer than
+guessing, and much safer than deleting the filter.
+
+\textbf{For schema authors.} Several failures come from names that mislead: \code{Process} holds a path and \code{Type} holds a table name.
+Models, and probably people, read the name before the documentation.
+
+\section{Threats to Validity}
+\label{sec:threats}
+\textbf{Changes made after seeing results.} Three facts must be disclosed. (1)~The validity check first accepted scripts that define a variable
+and never run a query, because Microsoft's parser reports no error for them. This affected 30 of 30 valid Phi rules and 18 of 100
+Llama rules. We corrected the check and reran all models. Qwen and Gemma were unchanged; we report the corrected
+run and publish both. (2)~We read 13 test rules for one model while testing the scorer, which led to one change that favours a
+baseline. Without those rules Qwen's gain in pass is 3 to 8 ($p=0.063$) and in robust 6 to 12 ($p=0.031$). (3)~The frozen
+protocol counted file-event subtypes outside the documented list as dead. The documentation introduces that list with ``include'', so
+Table~\ref{tab:dead} leaves them out (8 rules for Qwen, 2 for Gemma, 1 for Llama).
+
+\textbf{Models.} All four are small, quantized and open. Larger commercial models may behave differently, and we make no claim about them.
+
+\textbf{Prompt.} The prompt lists every column with its type but, except for the example-value methods, no description. It names
+\code{Type} and \code{EventSeverity} without saying what they hold. Another prompt could give other rates, especially for
+metadata filters: with example values, Gemma's share of these falls from 64\% to 3\%.
+
+\textbf{Selection.} The test set contains only Windows process and file rules that use path or name columns. Sigma rules are public, so
+models may have seen them. Requiring that a reference fires on a generated event favours simpler rules.
+
+\textbf{Score.} The events are synthetic and derived from one reference. A reasonable rule that uses other columns can fail, so absolute pass
+counts are a lower bound. No human experts have rated the rules.
+
+\textbf{Language.} We study one query language and one main schema. The idea applies wherever a column's form is documented, but we have not
+tested that.
+
+\section{Related Work}
+\label{sec:related}
+\textbf{KQL generation.} NL2KQL~\cite{nl2kql} selects schema and examples, repairs queries, and evaluates by parsing and by execution.
+Muzammil et al.~\cite{slm} study small models on its benchmark and score syntax, schema validity (which they call semantic accuracy) and filter
+precision. A valid-but-dead rule is schema-valid by definition.
+
+\textbf{Detection engineering.} RulePilot~\cite{rulepilot} generates rules through an intermediate representation and evaluates textual similarity
+and execution success. AVDA~\cite{avda} measures similarity to production detections and finds that generated rules often miss
+exclusions. LLMCloudHunter~\cite{cloudhunter} extracts Sigma candidates from threat reports. CTI-REALM~\cite{ctirealm} scores
+agents on emulated attacks, which can reveal a silent rule but does not identify the filter responsible. Our check is complementary: it needs no attack data and
+names the filter.
+
+\textbf{Text-to-SQL.} Mismatches between a query's literals and stored values are known there. Wang et al.~\cite{toolagent} describe database
+mismatches that raise no exception, and give the model a retriever and a detector. SQLens~\cite{sqlens} combines signals from the
+database and the model to find semantic errors. E-SQL~\cite{esql} augments predicates with database values. These methods query the database. A rule author often has no
+matching event to query, because the attack has not happened yet, so an empty result says nothing. We
+use documentation instead of data.
+
+\section{Conclusion}
+LLM-written detection rules can be valid and unable to fire. In our setting this affects more than a quarter of the
+valid rules from every model that writes usable ones, and none of 926 human rules. A static check finds the failure without data, and a repair
+that never deletes a filter removes it. That repair alone rarely makes a weak model's rule correct. The practical lesson is modest: before
+trusting a generated rule, ask whether it can fire at all.
+
+\section*{Data and Code}
+The checker, repair, frozen test set, model outputs from both runs, scoring code and the script that builds the tables will be released with the paper.
+
+\begin{thebibliography}{00}
+\bibitem{asim} Microsoft, ``Advanced Security Information Model (ASIM) schemas,'' Microsoft Learn, 2026. [Online]. Available: \url{https://learn.microsoft.com/azure/sentinel/normalization-about-schemas}
+\bibitem{otrf} Open Threat Research Forge, ``Security Datasets.'' [Online]. Available: \url{https://github.com/OTRF/Security-Datasets}
+\bibitem{kustoloco} ``KustoLoco,'' version 1.5.2. [Online]. Available: \url{https://github.com/NeilMacMullen/kusto-loco}
+\bibitem{sigma} SigmaHQ, ``Sigma detection rules,'' release r2026-07-01. [Online]. Available: \url{https://github.com/SigmaHQ/sigma}
+\bibitem{nl2kql} X. Tang et al., ``NL2KQL: From natural language to Kusto query,'' arXiv:2404.02933, 2024.
+\bibitem{slm} S. Muzammil, R. Reddy, V. Kamalakrishnan, H. Ahmadi, and W. U. Hassan, ``Effective and efficient threat hunting with small language models,'' arXiv:2512.06660, 2025.
+\bibitem{rulepilot} H. Wang, M. Xu, Y. Guo, W. Han, H. W. Lim, and J. S. Dong, ``RulePilot: An LLM-powered agent for security rule generation,'' arXiv:2511.12224, 2025.
+\bibitem{avda} F. Bulut, C. DePaolis, R. Batta, and A. Mangal, ``AVDA: Autonomous vibe detection authoring for cybersecurity,'' arXiv:2603.25930, 2026.
+\bibitem{cloudhunter} Y. Schwartz, L. Benshimol, D. Mimran, Y. Elovici, and A. Shabtai, ``LLMCloudHunter: Harnessing LLMs for automated extraction of detection rules from cloud-based CTI,'' arXiv:2407.05194, 2024.
+\bibitem{ctirealm} A. Chakraborty, S. Ho, A. Cook, and M. Mel\'endez, ``CTI-REALM: Benchmark to evaluate agent performance on security detection rule generation capabilities,'' arXiv:2603.13517, 2026.
+\bibitem{toolagent} Z. Wang, R. Zhang, Z. Nie, and J. Kim, ``Tool-assisted agent on SQL inspection and refinement in real-world scenarios,'' arXiv:2408.16991, 2024.
+\bibitem{sqlens} Y. Gong, C. Lei, X. Qin, K. Vaidya, B. Narayanaswamy, and T. Kraska, ``SQLens: An end-to-end framework for error detection and correction in text-to-SQL,'' arXiv:2506.04494, 2025.
+\bibitem{esql} H. A. Cafero\u{g}lu and \"O. Ulusoy, ``E-SQL: Direct schema linking via question enrichment in text-to-SQL,'' arXiv:2409.16751, 2024.
+\end{thebibliography}
+\end{document}

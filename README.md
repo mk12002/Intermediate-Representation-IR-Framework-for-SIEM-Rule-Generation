@@ -8,7 +8,7 @@ often that happens, repairs it, and proves the result by running the rule on eve
 > Independent personal research project. Not affiliated with any employer.
 
 **Current work (v2, December 2026):** the valid-but-dead study. Numbers, protocol and limits are in
-[`docs/NL-KQL/V2_FINDINGS.md`](docs/NL-KQL/V2_FINDINGS.md). The four-model experiment is still running.
+[`docs/NL-KQL/V2_FINDINGS.md`](docs/NL-KQL/V2_FINDINGS.md). The four-model experiment is complete.
 
 **Earlier work (v1, June to July 2026):** a natural-language-to-KQL pipeline built on a typed
 intermediate representation (IR). Its code is unchanged since July and is described [below](#v1-the-ir-pipeline). A later
@@ -381,7 +381,7 @@ shell if it is not on `http://127.0.0.1:11434`.
 |---|---|
 | Checker, repair, proof by execution | Built; unit tests pass |
 | Checker validation on recorded attack events | Done |
-| Four open models on 152 unseen rules | First model done, three **running** |
+| Four open models on 152 unseen rules | Done, with a corrected rerun. Paper draft in [`paper/`](paper/paper.pdf) |
 | A frontier model | Not started, needs an API key |
 | Human raters for detection intent | Not started, needs two KQL-literate people |
 | A second rule language | Not started |

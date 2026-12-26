@@ -1,0 +1,150 @@
+{
+ "n": 152,
+ "repair": {},
+ "scores": [
+  {
+   "cond": "parser",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(Process, \"Unknown\")\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(Process, \"Unknown\")\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(Process, \"Unknown\")\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/PrivilegeAssignment\"\n    and EventData contains \"UACMe ID\"\n    and EventData contains \"COM Object Access\"\n    and EventData contains \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/PrivilegeAssignment\"\n    and EventData contains \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/Privilege\"\n| project TimeGenerated, EventData"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| where ActorUserId != \"\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| where ActorUserId != \"\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| where ActorUserId != \"\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode"
+  },
+  {
+   "cond": "parser+review",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| take 1"
+  },
+  {
+   "cond": "parser+live",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode"
+  },
+  {
+   "cond": "docs+parser",
+   "rule_id": "12b8e9f5-96b2-41e1-9a42-8c6779a5c184",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"PDQDeployRunner\""
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "fadb84f0-4e84-4f6d-a1ce-9ef2bffb6ccd",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"cloudflared\"\n| extend ProcessName = coalesce(Process, \"Unknown\")\n| project TimeGenerated, ProcessName, CommandLine"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "4b60e6f2-bf39-47b4-b4ea-398e33cfe253",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/PrivilegeAssignment\"\n    and EventData contains \"UACMe ID\"\n    and EventData contains \"COM Object Access\"\n    and EventData contains \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/PrivilegeAssignment\"\n    and EventData contains \"Microsoft-Windows-Security-Auditing/PrivilegeManagement/Privilege\"\n| project TimeGenerated, EventData"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "f0ca6c24-3225-47d5-b1f5-352bf07ecfa7",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\" and EventType == \"ProcessCreate\"\n| where CommandLine contains \"DefenderCheck\"\n| where ActorUserId != \"\"\n| project TimeGenerated, ActorUserId, ActorUsername, Process, CommandLine, HashType, ThreatName, ThreatCategory, ThreatRiskLevel, ThreatIsActive, ThreatFirstReportedTime, ThreatLastReportedTime"
+  },
+  {
+   "cond": "parser+fix",
+   "rule_id": "e6eb5a96-9e6f-4a18-9cdd-642cfda21c8e",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "_Im_ProcessCreate\n| where Type == \"ProcessCreate\"\n| where EventType == \"success\"\n| where CommandLine contains \"dridex\"\n| project TimeGenerated, CommandLine, ActorUserId, ActorUsername, TargetUsername, TargetUserId, TargetUserSessionId, TargetUserScope, TargetUserScopeId, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode\n| summarize by TimeGenerated, ActorUserId, TargetUsername, TargetProcessName, TargetProcessFilename, TargetProcessFileCompany, TargetProcessFileDescription, TargetProcessFileProduct, TargetProcessFileVersion, TargetProcessFileInternalName, TargetProcessFileOriginalName, TargetProcessIsHidden, TargetProcessInjectedAddress, TargetProcessMD5, TargetProcessSHA1, TargetProcessSHA256, TargetProcessSHA512, TargetProcessIMPHASH, TargetProcessTokenElevation, TargetProcessCreationTime, TargetProcessStatusCode"
+  },
+  {
+   "cond": "docs+parser+fix",
+   "rule_id": "12b8e9f5-96b2-41e1-9a42-8c6779a5c184",
+   "detects": false,
+   "robust": false,
+   "quiet": true,
+   "error": null,
+   "kql": "SecurityEvent\n| where Type == \"ProcessCreate\"\n| where CommandLine contains \"PDQDeployRunner\""
+  }
+ ]
+}

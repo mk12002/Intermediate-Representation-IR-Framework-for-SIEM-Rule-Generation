@@ -147,11 +147,12 @@ def main() -> None:
     ap.add_argument("--model", required=True)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--set", default="eval/v2_set.json", help="eval/sigma_set.json is the fresh, untuned test set")
+    ap.add_argument("--out", help="result folder name under eval/results")
     ap.add_argument("--focus", action="store_true", help="only tables with path/name/hash columns")
     a = ap.parse_args()
     client = ollama.Client(host=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"), timeout=300)
     data = [d for d in json.loads(Path(a.set).read_text(encoding="utf-8")) if d["focus"] or not a.focus][: a.limit]
-    out = Path("eval/results", "sigma" if "sigma" in a.set else "v2") / (re.sub(r"\W+", "_", a.model) + ".jsonl")
+    out = Path("eval/results", a.out or ("sigma" if "sigma" in a.set else "v2")) / (re.sub(r"\W+", "_", a.model) + ".jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(l)["rule_id"] for l in out.read_text(encoding="utf-8").splitlines()} if out.exists() else set()
     lock = threading.Lock()

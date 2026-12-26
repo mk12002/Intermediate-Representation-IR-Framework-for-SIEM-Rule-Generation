@@ -18,6 +18,8 @@ SCHEMA = ROOT / "data/schema/asim_typed_schema.json"
 SHAPES = ROOT / "data/schema/asim_value_shapes.json"
 _FENCE = re.compile(r"^\s*```\w*\s*\n(.*?)\n?```\s*$", re.S)
 
+NO_QUERY = "the script only defines variables with let and never runs a query, so it returns nothing; end it with a query expression"
+
 
 def unfence(q: str | None) -> str:
     m = _FENCE.match(q or "")
@@ -50,6 +52,8 @@ def analyze(rows: list[dict], workers: int = 4) -> dict:
     for r in recs:
         r["live"] = classify(r, shapes)
         r["errors"] = [x for x in r["diags"] if x["sev"] == "Error"]
+        if not r.get("crash") and not r["runs"]:
+            r["errors"].append({"code": "NO_QUERY", "sev": "Error", "msg": NO_QUERY})
         r["valid"] = not r["errors"] and not r.get("crash") and bool(r["tables"])
         out[r["id"]] = r
     return out
