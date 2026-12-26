@@ -1,37 +1,61 @@
-# Schema-Grounded Natural Language to KQL Translation
+# Valid but Dead: Finding and Repairing LLM-Written KQL Rules That Can Never Match
 
-**Reducing syntax and field hallucination in LLM-generated Microsoft Sentinel detection rules via an explicit, schema-validated intermediate representation.**
+An LLM can write a Microsoft Sentinel rule that passes Microsoft's own parser, uses only real
+columns, and still never fires. `Process == "net.exe"` is an example: `Process` holds a full
+path, so the comparison is never true for data in the documented form. This project measures how
+often that happens, repairs it, and proves the result by running the rule on events.
 
 > Independent personal research project. Not affiliated with any employer.
-> Status: ✅ Core result established and hardened across ~30 rounds. Two
-> IR architectures shipped (a flat schema, then an AST of typed pipeline
-> stages); primary comparison, ablations, and a held-out generalization
-> test all complete; an execution-validation substitute (`src/execution/`)
-> and a retrieval-augmented retrieval layer (`src/retrieval/`) both built
-> and measured. Current state: `docs/NL-KQL/PROJECT_STATUS.md` (full
-> chronological record) and `docs/NL-KQL/RESULTS_DRAFT.md` (current-state
-> summary) — both kept reconciled with shipped code. The roadmap/timeline
-> below this point in the README predates that work and is not current;
-> see [Project Status & Roadmap](#project-status-roadmap) for the
-> corrected summary.
+
+**Current work (v2, December 2026):** the valid-but-dead study. Numbers, protocol and limits are in
+[`docs/NL-KQL/V2_FINDINGS.md`](docs/NL-KQL/V2_FINDINGS.md). The four-model experiment is still running.
+
+**Earlier work (v1, June to July 2026):** a natural-language-to-KQL pipeline built on a typed
+intermediate representation (IR). Its code is unchanged since July and is described [below](#v1-the-ir-pipeline). A later
+audit found that its headline comparison overstates the gain; read
+[the corrections](docs/NL-KQL/RESULTS_DRAFT.md) before quoting any v1 number.
+
+## Check a rule
+
+```bash
+pip install -r requirements.txt
+npm ci --prefix tools/kqlcheck        # Microsoft's official KQL parser, needs Node.js
+python -m src.liveness rule.kql --request "what the rule should detect"
+```
+
+```
+Result: repaired
+  Process == "net.exe"
+    -> Process endswith "\\net.exe"
+```
+
+The tool rewrites a value written in the wrong form and keeps the value. If no column could hold the
+value, it asks a question instead of deleting the filter. Add `--prove` to build an event the rule
+should catch and run the rule on it (needs the replay engine, see [Getting Started](#getting-started)).
+
+Coverage: columns whose documented form is known, mainly paths, file names, hashes, IP addresses and
+fixed value lists in ASIM and Defender tables. "No dead filter found" does not mean that a rule is correct.
 
 ---
 
 ## Table of Contents
 
+- [Check a rule](#check-a-rule)
+- [v2: how it works](#v2-how-it-works)
+- [v1: the IR pipeline](#v1-the-ir-pipeline)
 - [Overview](#overview)
 - [The Problem](#the-problem)
 - [Why an Intermediate Representation](#why-an-intermediate-representation)
 - [Architecture](#architecture)
 - [The Security IR Schema](#the-security-ir-schema)
-- [Research Questions & Hypotheses](#research-questions-hypotheses)
+- [Research Questions & Hypotheses](#research-questions--hypotheses)
 - [Dataset](#dataset)
 - [Evaluation](#evaluation)
 - [Repository Structure](#repository-structure)
 - [Getting Started](#getting-started)
-- [Project Status & Roadmap](#project-status-roadmap)
+- [Project Status & Roadmap](#project-status--roadmap)
 - [Limitations](#limitations)
-- [Acknowledgements & Data Sources](#acknowledgements-data-sources)
+- [Acknowledgements & Data Sources](#acknowledgements--data-sources)
 - [License](#license)
 
 ### Deep-Dive Documentation
@@ -40,13 +64,34 @@ This README is a landing page. Full technical depth lives in `docs/`:
 
 | Document | Covers |
 |---|---|
-| [`docs/NL-KQL/MASTER_PLAN.md`](docs/NL-KQL/MASTER_PLAN.md) | **Start here for full depth.** Complete planning + implementation reference in one file — motivation through future work |
-| [`docs/NL-KQL/architecture.md`](docs/NL-KQL/architecture.md) | Full pipeline specs, agent prompts, IR schema, repair loop logic, a worked end-to-end example |
-| [`docs/NL-KQL/dataset.md`](docs/NL-KQL/dataset.md) | Full construction methodology, paraphrasing guidelines, verification rubric, complexity tagging |
-| [`docs/NL-KQL/evaluation.md`](docs/NL-KQL/evaluation.md) | Exact metric definitions, ablation protocol, statistical methodology, logic-correctness rubric |
-| [`docs/NL-KQL/kql-asim-primer.md`](docs/NL-KQL/kql-asim-primer.md) | KQL/ASIM technical reference scoped to what this project uses |
+| [`V2_FINDINGS.md`](docs/NL-KQL/V2_FINDINGS.md) | **Start here.** Current results, protocol, limits, how to reproduce |
+| [`PROJECT_STATUS.md`](docs/NL-KQL/PROJECT_STATUS.md) | Full chronological history; v2 is section 4AI |
+| [`RESULTS_DRAFT.md`](docs/NL-KQL/RESULTS_DRAFT.md) | v1 results, with corrections |
+| [`architecture_v2_ast.md`](docs/NL-KQL/architecture_v2_ast.md) | v1 pipeline: agents, IR schema, repair loop |
+| [`dataset.md`](docs/NL-KQL/dataset.md), [`evaluation.md`](docs/NL-KQL/evaluation.md) | v1 dataset and metrics |
+| [`kql-asim-primer.md`](docs/NL-KQL/kql-asim-primer.md) | KQL and ASIM background |
+| [`SOURCE_ATTRIBUTION.md`](data/raw/SOURCE_ATTRIBUTION.md) | Data sources and licences |
+
+The other files in `docs/` are earlier plans, kept for history and marked as such.
 
 ---
+
+## v2: how it works
+
+1. **Check.** Microsoft's parser finds each `column <op> literal` filter. The checker compares the
+   literal with the form Microsoft documents for that column (`src/liveness/liveness.py`).
+2. **Repair or ask.** Rewrite rules keep the value; impossible values become a question
+   (`src/liveness/repair.py`). No model call is needed.
+3. **Prove.** An event in documented form is built and the rule is run on it with an independent
+   open-source engine, KustoLoco (`src/liveness/witness.py`, `tools/kqlrun/`).
+4. **Measure.** Generated rules are scored on events defined by human-written rules, not by the
+   checker (`eval/replay/intent.py`).
+
+---
+
+## v1: the IR pipeline
+
+Everything from here to [Repository Structure](#repository-structure) describes v1.
 
 ## Overview
 
@@ -56,7 +101,7 @@ Direct LLM generation of KQL from such descriptions is unreliable: single-prompt
 
 This project tests a specific hypothesis: **inserting an explicit, schema-validated Intermediate Representation (IR) between natural language input and KQL output reduces hallucination compared to direct generation** — and measures *how much*, *where*, and *why*, using a purpose-built dataset derived from Microsoft's public [`Azure/Azure-Sentinel`](https://github.com/Azure/Azure-Sentinel) repository.
 
-The project is intentionally scoped to one platform (KQL / Microsoft Sentinel) and one schema standard (ASIM), with a small 2–3 agent pipeline — narrow enough to evaluate rigorously, with a real dataset, real baselines, and statistical testing, within a single research cycle. Extensions such as additional target platforms or full telemetry execution validation are noted as future work in [Limitations](#limitations), but are not part of this project's scope.
+The project is intentionally scoped to one platform (KQL / Microsoft Sentinel) and one schema standard (ASIM), with a small 2–3 agent pipeline — narrow enough to evaluate rigorously, with a real dataset, real baselines, and statistical testing, within a single research cycle. Additional target platforms are out of scope.
 
 ---
 
@@ -112,7 +157,7 @@ This project applies the same idea: instead of asking an LLM to go straight from
 
 ## Architecture
 
-> 📄 Full specification — agent prompts, schema validator logic, the repair loop's code, and a worked end-to-end example — in [`docs/NL-KQL/architecture.md`](docs/NL-KQL/architecture.md).
+> 📄 Full specification — agent prompts, schema validator logic, the repair loop's code, and a worked end-to-end example — in [`docs/NL-KQL/architecture_v2_ast.md`](docs/NL-KQL/architecture_v2_ast.md).
 
 Two complete pipelines are run on identical inputs so all measured differences are attributable to the IR layer, not incidental implementation differences.
 
@@ -159,6 +204,9 @@ A single prompt with the NL description, a KQL syntax primer, and relevant ASIM 
 
 ## The Security IR Schema
 
+> This shows the first, flat IR. The shipped IR is a typed list of pipeline stages (`KqlPipeline`), specified in
+> [`architecture_v2_ast.md`](docs/NL-KQL/architecture_v2_ast.md).
+
 A deliberately reduced subset of the original IR design — enough to express the detection logic in real Sentinel analytics rules, not a general-purpose schema covering every SIEM construct.
 
 | Field | Type | Purpose |
@@ -186,7 +234,7 @@ A deliberately reduced subset of the original IR design — enough to express th
 }
 ```
 
-Deliberately **excluded** from this scoped IR (reserved for productization — see [Roadmap](#project-status-roadmap)): MITRE ATT&CK mapping, multi-event correlation chains, cross-platform vendor mapping tags, confidence/severity metadata. The schema is designed so these can be added as new optional fields later without breaking the template compiler.
+Deliberately **excluded** from this scoped IR (reserved for productization): MITRE ATT&CK mapping, multi-event correlation chains, cross-platform vendor mapping tags, confidence/severity metadata. The schema is designed so these can be added as new optional fields later without breaking the template compiler.
 
 ---
 
@@ -278,122 +326,95 @@ All metrics are reported **in aggregate and stratified by complexity tier** (tes
 
 ```
 .
-├── README.md                      # this file — landing page
-├── docs/
-│   ├── MASTER_PLAN.md              # complete planning + implementation reference, single file
-│   ├── architecture.md            # full pipeline spec, agent prompts, IR schema, repair loop
-│   ├── dataset.md                 # full dataset construction methodology
-│   ├── evaluation.md              # full evaluation methodology and statistics
-│   └── kql-asim-primer.md         # scoped KQL/ASIM technical reference
+├── app.py                 Streamlit demo of the v1 pipeline
 ├── data/
-│   ├── raw/                       # pulled Detections/ and Hunting Queries/ YAML
-│   ├── processed/                 # cleaned, paraphrased, complexity-tagged (NL, KQL) pairs
-│   ├── schema/                    # extracted ASIM field reference
-│   └── splits/                    # train/dev/test split definitions
-├── src/
-│   ├── ir/                        # Pydantic IR schema + validator
-│   ├── agents/                    # extraction agent, IR builder agent
-│   ├── generator/                 # Jinja2 KQL templates + compiler
-│   ├── validators/                # KQL syntax validator, field validator
-│   ├── baseline/                  # System A (direct generation)
-│   └── pipeline/                  # System B orchestration (LangGraph) + repair loop
+│   ├── benchmarks/        NL2KQL benchmark (Microsoft)
+│   ├── processed/, raw/, splits/, rag_indexes/   v1 dataset and indexes
+│   └── schema/            ASIM and Defender columns, types, value forms, ActionType values
+├── docs/NL-KQL/           current documentation
 ├── eval/
-│   ├── metrics.py                 # SVR, FVR, CodeBLEU, etc.
-│   ├── run_comparison.py          # primary A/B comparison
-│   ├── run_ablations.py           # the 3 ablations
-│   └── results/                   # raw + aggregated results, by complexity tier
-├── notebooks/                     # exploratory analysis, stratified breakdowns
-└── tests/                         # unit tests for IR schema, templates, validators
+│   ├── run_v2.py, analyze_v2.py                  v2 experiment
+│   ├── v2_set.json, sigma_set.json               development set, unseen test set
+│   ├── replay/            recorded events, checker validation, behaviour scoring
+│   ├── run_comparison.py, run_ablations.py       v1 experiments
+│   └── results/
+├── src/
+│   ├── liveness/          v2: check, repair, prove
+│   ├── agents/, ir_engine/, generator/, pipeline/, validation/, baseline/   v1 pipeline
+│   ├── clarification/, execution/, retrieval/, synthesis/                   v1 extensions
+│   └── data/              dataset construction
+├── tests/                 unit tests; integration tests need a live model
+└── tools/
+    ├── kqlcheck/          bridge to Microsoft's KQL parser (Node.js)
+    └── kqlrun/            runs KQL on events with KustoLoco (.NET 10)
 ```
-
-> Folder layout is a working plan, not yet fully implemented — see [Project Status](#project-status-roadmap).
 
 ---
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/<your-username>/nl-to-kql-research.git
-cd nl-to-kql-research
-
-python -m venv venv && source venv/bin/activate
+git clone https://github.com/mk12002/Intermediate-Representation-IR-Framework-for-SIEM-Rule-Generation.git
+cd Intermediate-Representation-IR-Framework-for-SIEM-Rule-Generation
+python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Pull and process the dataset from Azure/Azure-Sentinel
-python src/data/build_dataset.py
-
-# Run the MVP pipeline on a small hand-picked slice (10 cases)
-python src/pipeline/run_mvp.py --n 10
-
-# Run the full comparison once the dataset and pipeline are validated
-python eval/run_comparison.py
+npm ci --prefix tools/kqlcheck
+python -m pytest tests/unit                         # no model needed
 ```
 
-> Requires an LLM API key (Anthropic or OpenAI — pick one and hold it fixed across the whole study to avoid a cross-provider confound). Set via `.env` (see `.env.example`).
+| To do this | You need | Run |
+|---|---|---|
+| Check or repair a rule | Node.js | `python -m src.liveness rule.kql` |
+| Prove a rule on an event | .NET 10 SDK | `dotnet build tools/kqlrun -c Release -o .local/kqlrun`, then add `--prove` |
+| Run the v2 experiment | Ollama and a model | `python -m eval.run_v2 --model qwen2.5-coder:7b --set eval/sigma_set.json` |
+| Try the v1 demo | A model set in `.env` | `streamlit run app.py` |
+| Rerun the v1 comparison | A model set in `.env` | `python -m eval.run_comparison` |
+
+Copy `.env.example` to `.env` for v1. The v2 experiment uses Ollama directly; set `OLLAMA_BASE_URL` in the
+shell if it is not on `http://127.0.0.1:11434`.
 
 ---
 
 ## Project Status & Roadmap
 
-**⚠️ The timeline below is the ORIGINAL plan, kept for historical
-context — it does not reflect current status.** All six phases it
-describes are complete. Current numbers (primary comparison, ablations,
-held-out generalization, RAG A/B, the independent-rater Logic
-Correctness check): `docs/NL-KQL/RESULTS_DRAFT.md`. Full causal history
-of how the project actually unfolded (~30 rounds, two IR architectures,
-several found-and-fixed bug classes including a severe abstention-
-safety issue): `docs/NL-KQL/PROJECT_STATUS.md`.
-
-**What actually shipped, beyond the original plan**: an execution-
-validation substitute (`src/execution/ir_interpreter.py`, a pandas
-re-implementation of the IR's intended semantics, since a real Kusto
-emulator was environment-blocked) and a retrieval-augmented generation
-layer (`src/retrieval/`, two TF-IDF indexes — a third was built, A/B
-tested, and removed on measured evidence). Both are documented and
-measured, not just attempted.
-
-**What's still genuinely open**: a human (not just AI) rater on Logic
-Correctness (`eval/score_logic_correctness.py` is built for this, not
-yet run); rotating the Azure API key exposed during initial setup.
-
-### Indicative timeline (original plan, historical)
-
-| Phase | Duration | Output |
-|---|---|---|
-| Dataset construction + ASIM schema extraction | 3–4 weeks | 100–150 verified pairs, complexity-tagged, test split held out |
-| MVP pipeline + KQL validator scoping | 2–3 weeks | Working System B pipeline validated on 10 hand-picked cases |
-| Baseline (System A) implementation | 1 week | Fairly-prompted direct-generation baseline |
-| Full evaluation: primary comparison + 3 ablations | 2 weeks | Raw results, all metrics, all configurations |
-| Stratified/statistical analysis | 2 weeks | Final tables, significance tests, complexity breakdowns |
-| Write-up | 3–4 weeks | Paper/report draft |
-
-### Known risks (original plan; see PROJECT_STATUS.md for how each actually played out)
-
-- **No mature open-source KQL parser/linter** may be readily available — may require scoping the syntax checker to the operator subset actually used in the dataset rather than full grammar coverage (documented explicitly as a limitation, not glossed over).
-- Dataset descriptions in the source repo are sometimes terse or loosely correlated with query logic — manual review step exists specifically to screen for this.
-- Manual logic-correctness scoring needs a concrete rubric (event type correct / comparison direction correct / aggregation field correct) to stay consistent across 100+ cases.
+| Part | Status |
+|---|---|
+| Checker, repair, proof by execution | Built; unit tests pass |
+| Checker validation on recorded attack events | Done |
+| Four open models on 152 unseen rules | First model done, three **running** |
+| A frontier model | Not started, needs an API key |
+| Human raters for detection intent | Not started, needs two KQL-literate people |
+| A second rule language | Not started |
+| Paper draft | Waits for the results |
+| Azure API key exposed in June 2026 | Must be rotated by its owner; no record that this was done |
 
 ---
 
 ## Limitations
 
-Stated up front, not discovered later:
+**v2**
+- "Dead" is relative to the documented form. Some sources deviate from it (SentinelOne can supply a bare
+  process name), so such a rule could still match there.
+- The checker covers columns with a documented form only, and does not follow computed columns.
+- Defender's full `ActionType` list is not public, so unknown values are a warning, not a verdict.
+- The engine is an open reimplementation of KQL, not Microsoft's. It lacks some functions.
+- Firing on a constructed event proves that a rule can match, not that it detects what was asked.
 
-- **Single platform, single schema standard.** KQL/Sentinel + ASIM only. Sigma, SPL, and OCSF are future work, not demonstrated here.
-- **Syntax/field validation plus an execution-validation SUBSTITUTE, not real telemetry execution.** A real Kusto emulator/seeded workspace is environment-blocked (no Docker, no Azure credentials, confirmed directly). Built the honest substitute instead: `src/execution/ir_interpreter.py`, a pandas re-implementation of the IR's own intended semantics, run against synthetic should-fire/should-not-fire events. This validates the IR's selected logic, not the compiled-KQL-execution surface against a real engine — a real but different guarantee than the original scope boundary stated, and the one actually buildable here.
-- **Dataset size (100–150 pairs)** is appropriate for a scoped individual project but small relative to large-scale code-gen benchmarks. Results are reported with confidence intervals, not bare point estimates.
-- **Manual logic-correctness scoring** introduces some subjectivity even with a rubric.
-- **Source data is cleaner than real-world analyst language.** Paraphrasing partially addresses this but doesn't fully replicate field-collected SOC prose.
+**v1**
+- Its field-validity comparison is confounded: the baseline was never told the table names.
+- The 45 test cases are 15 rules in 3 phrasings each, not 45 independent rules.
+- Logic correctness was scored by AI raters only.
+- Execution was simulated by `src/execution/ir_interpreter.py`, which runs the IR, not the generated KQL.
+- The source descriptions are cleaner than real analyst language.
 
 ### Future Extensions
 
-Not part of this project's scope, but natural next steps once the core result is established:
+Ideas for the v1 pipeline that are not being worked on:
 
 | Extension | What It Would Add | Why It's Out of Scope Now |
 |---|---|---|
-| Multi-platform generation (Sigma, SPL) | New Jinja2 templates consuming the same IR | Each platform needs its own schema reference and dataset slice to evaluate fairly |
+| Multi-platform generation (Sigma, SPL) | New templates consuming the same IR | Each platform needs its own schema reference and dataset |
 | OCSF as a second normalization layer | Cross-platform field mapping | Only necessary once a second platform is in scope |
-| Real-engine telemetry execution validation | Running generated KQL against an actual Kusto emulator/seeded workspace for real precision/recall | Environment-blocked here (no Docker, no Azure credentials); the pandas-based substitute (`src/execution/ir_interpreter.py`) is already built and in active use, but validates the IR's own semantics, not a real engine's |
 | MITRE ATT&CK mapping | Automatic technique/tactic tagging on generated rules | Orthogonal to the core hallucination question this project tests |
 | Production hardening | RBAC, containerization, observability, scaling | Pure engineering, no research content |
 
@@ -405,6 +426,8 @@ Not part of this project's scope, but natural next steps once the core result is
 
 - Dataset derived and adapted from [`Azure/Azure-Sentinel`](https://github.com/Azure/Azure-Sentinel) (MIT License), Microsoft's public Sentinel content repository — `Detections/`, `Hunting Queries/`, `Sample Data/`, and `ASIM/` folders specifically.
 - [ASIM (Advanced Security Information Model)](https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema) documentation, Microsoft.
+- v2 also uses SigmaHQ rules, OTRF Security-Datasets, the NL2KQL benchmark, KustoLoco and Google's Defender parser
+  reference. Versions and licences: [`SOURCE_ATTRIBUTION.md`](data/raw/SOURCE_ATTRIBUTION.md).
 - [Kusto Query Language documentation](https://learn.microsoft.com/en-us/kusto/query/), Microsoft.
 
 ---
@@ -413,4 +436,4 @@ Not part of this project's scope, but natural next steps once the core result is
 
 This repository's original code and written content: [MIT](LICENSE).
 
-Dataset content adapted from `Azure/Azure-Sentinel` retains attribution to Microsoft per the [upstream MIT license](https://github.com/Azure/Azure-Sentinel/blob/master/LICENSE). See [`data/raw/SOURCE_ATTRIBUTION.md`](data/raw/SOURCE_ATTRIBUTION.md) for per-file provenance once the dataset pipeline is populated.
+Dataset content adapted from `Azure/Azure-Sentinel` retains attribution to Microsoft per the [upstream MIT license](https://github.com/Azure/Azure-Sentinel/blob/master/LICENSE). See [`data/raw/SOURCE_ATTRIBUTION.md`](data/raw/SOURCE_ATTRIBUTION.md) for provenance. Third-party data keeps its own licence; the Sigma-derived test set is under the Detection Rule License 1.1.

@@ -1,5 +1,8 @@
 # Implementation Checklist
 
+> **Historical document.** Plan from May 2026 for a multi-platform framework (Sigma, KQL, SPL) that was cut to KQL only. Features described here may not exist. Current state: [`V2_FINDINGS.md`](NL-KQL/V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](NL-KQL/PROJECT_STATUS.md).
+
 ## Project Status Update: May 19, 2026
 **What has been completely and correctly done:**
 1. **Architectural Blueprints**: Formalized the framework through academic-grade documentation (`PROJECT_MASTER_DOCUMENT.md`, `RFC-001`, `IMPLEMENTATION_PLAYBOOK.md`, `EVALUATION_HANDBOOK.md`), establishing rigorous schemas and methodologies.

@@ -1,4 +1,8 @@
 # Project Executive Summary & Index
+
+> **Historical document.** Plan from May 2026 for a multi-platform framework (Sigma, KQL, SPL) that was cut to KQL only. Features described here may not exist. Current state: [`V2_FINDINGS.md`](NL-KQL/V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](NL-KQL/PROJECT_STATUS.md).
+
 **Natural Language to Executable Detection Logic**
 
 This document serves as the high-level index and navigational hub for the AI-driven Detection Engineering project.

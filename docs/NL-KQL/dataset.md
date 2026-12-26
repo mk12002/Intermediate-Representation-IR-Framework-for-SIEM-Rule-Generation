@@ -1,6 +1,9 @@
 # Dataset Construction — Deep Dive
 
-The [README](../README.md) covers dataset construction at landing-page depth. This document is the full methodology — this is, deliberately, the most important document in this repository. A weak or small dataset undermines every downstream metric regardless of how well the architecture in [`architecture.md`](architecture.md) is built, so this gets the most procedural detail of any deep-dive.
+> **Historical document.** Construction of the v1 dataset. The v2 sets are described in [`V2_FINDINGS.md`](V2_FINDINGS.md). Current state: [`V2_FINDINGS.md`](V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+
+The [README](../../README.md) covers dataset construction at landing-page depth. This document is the full methodology — this is, deliberately, the most important document in this repository. A weak or small dataset undermines every downstream metric regardless of how well the architecture in [`architecture.md`](architecture.md) is built, so this gets the most procedural detail of any deep-dive.
 
 ## Table of Contents
 
@@ -87,7 +90,7 @@ query: |
   ) on UserPrincipalName
 ```
 
-The fields this project consumes directly are `description` and `query`. `tactics` and `relevantTechniques` are **not** consumed in the current scope (MITRE mapping is out of scope for this project — see the README's [Future Extensions](../README.md#future-extensions) section) but are preserved in the raw data pull in case they become useful later.
+The fields this project consumes directly are `description` and `query`. `tactics` and `relevantTechniques` are **not** consumed in the current scope (MITRE mapping is out of scope for this project — see the README's [Future Extensions](../../README.md#future-extensions) section) but are preserved in the raw data pull in case they become useful later.
 
 ---
 
@@ -105,7 +108,7 @@ python src/data/pull_detections.py \
 
 The `--filter-asim-only` flag restricts the first pass to rules already written against ASIM-normalized tables (the `ASim*` subfolders, plus any rule elsewhere in the repo whose `query` references an `im*` or `Asim*` table name). This keeps the dataset's schema grounding consistent with the project's single-schema scope decision — see the [Schema Reference Extraction](#schema-reference-extraction) section below for why this consistency matters mechanically, not just conceptually.
 
-Rules **not** ASIM-normalized (e.g. raw `SecurityEvent` or `Syslog` table queries) are pulled into a separate `detections_raw_non_asim.jsonl` and held in reserve — not discarded — in case the dataset needs supplementing later, but they are out of scope for the primary dataset because validating them would require a second schema reference (the raw table schema, not ASIM), which the project's scope decision (see [README](../README.md#limitations)) explicitly defers.
+Rules **not** ASIM-normalized (e.g. raw `SecurityEvent` or `Syslog` table queries) are pulled into a separate `detections_raw_non_asim.jsonl` and held in reserve — not discarded — in case the dataset needs supplementing later, but they are out of scope for the primary dataset because validating them would require a second schema reference (the raw table schema, not ASIM), which the project's scope decision (see [README](../../README.md#limitations)) explicitly defers.
 
 ### Step 2 — Field extraction and basic filtering
 
@@ -178,7 +181,7 @@ The original `description` fields in the Azure-Sentinel repo are themselves fair
 ### What NOT to do
 
 - Do not fully automate paraphrasing without review — see Step 3 above. This is the single highest-risk step in the entire dataset pipeline for silently corrupting ground truth.
-- Do not paraphrase so aggressively that the threshold/time-window information is lost entirely (e.g. *"detect brute forcing"* with no number or window) — these provide no signal for evaluating whether the system correctly extracts threshold/temporal logic, which is a core part of what's being measured (see the [failure taxonomy](../README.md#the-problem)).
+- Do not paraphrase so aggressively that the threshold/time-window information is lost entirely (e.g. *"detect brute forcing"* with no number or window) — these provide no signal for evaluating whether the system correctly extracts threshold/temporal logic, which is a core part of what's being measured (see the [failure taxonomy](../../README.md#the-problem)).
 
 ---
 

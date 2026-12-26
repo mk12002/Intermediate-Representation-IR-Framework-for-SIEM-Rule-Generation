@@ -1,5 +1,8 @@
 # Master Plan — Schema-Grounded Natural Language to KQL Translation
 
+> **Historical document.** Original v1 plan. Its status and timeline are out of date. Current state: [`V2_FINDINGS.md`](V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+
 **A complete planning and implementation reference for an independent research project on reducing syntax and field hallucination in LLM-generated Microsoft Sentinel detection rules.**
 
 > **Author:** Mohit — B.Tech, Electronics & Computer Engineering, VIT Chennai

@@ -1,6 +1,6 @@
 # Project Status — NL-to-KQL Scope
 
-**Last updated:** 2026-06-24
+**Last updated:** 2026-12-26 (§4AI). Sections 1 to 4AH are a historical log and are not edited.
 **Reference plan:** [`MASTER_PLAN.md`](MASTER_PLAN.md) — phases and section numbers below refer to it.
 
 This document tracks the repository as it actually exists right now, not as
@@ -5319,6 +5319,33 @@ None of the three regression-gated files were touched this round.
 
 ---
 
+## 4AI. v2: valid but dead rules, and corrections to v1 (2026-12-26)
+
+The project now studies rules that parse but can never match. Results, protocol and limits live in
+one place, [`V2_FINDINGS.md`](V2_FINDINGS.md), and are not repeated here.
+
+**Why the direction changed.** An audit of the saved v1 outputs found that the headline
+field-validity comparison was confounded and that the held-out set had been tuned on. The list is at the
+top of [`RESULTS_DRAFT.md`](RESULTS_DRAFT.md). The same audit showed that 10 of System B's 37 valid
+queries could not match documented data, a failure no v1 metric could see.
+
+**Built:**
+- `tools/kqlcheck/`: Microsoft's official parser, replacing the regex checks for v2.
+- `src/liveness/`: checker, repair without a model, event builder, command-line tool.
+- `tools/kqlrun/` and `eval/replay/`: execution with KustoLoco on public attack recordings. This removes the
+  "no real engine" limitation of earlier sections. KustoLoco is a reimplementation, not Microsoft's
+  engine. Microsoft's emulator was rejected because its licence restricts publishing benchmarks.
+- `eval/v2_set.json` (development) and `eval/sigma_set.json` (152 unseen rules, frozen).
+
+**Bugs found and fixed on the way:** `Process == "System"` was called dead, although Windows records the
+kernel that way; the open engine shifted `Z` timestamps by the local time zone; a rule ending in
+`| count` was counted as firing; feedback to the model led it to delete filters, which looked like a fix.
+
+**The v1 pipeline was not changed**, so the regression gate was not run in this round. v2 is not yet wired
+into `app.py`.
+
+---
+
 ## 5. What you have to do (irreducibly human) — narrowed, not eliminated
 
 **Rewritten in §4AC** — this section had not been touched since roughly
@@ -5328,6 +5355,10 @@ were resolved over a dozen rounds ago. The items below reflect actual
 current state as of §4AC. See §6/§7 immediately following for the
 parallel rewrite of the working-state table and future-plans list —
 all three sections had gone stale together and are fixed together.
+
+**Added in §4AI for v2:** provide an API key and spending limit for a frontier model; find two
+KQL-literate raters; keep the repository private until submission; decide whether to report the
+dead filters found in Microsoft's public rules. The items below are from v1; item 1 still applies.
 
 1. **Rotate the Azure AI Foundry API key** — pasted into a chat session
    during setup on 2026-06-22, must be treated as compromised regardless
@@ -5370,6 +5401,8 @@ repeated here to avoid this section going stale in the same way again.
 
 ## 6. What's confirmed working vs. not, right now
 
+**This table describes the v1 pipeline as of §4AH. Its scores are subject to the corrections in §4AI.**
+
 **Rewritten in §4AC** — this table had not been updated since §4K
 (over 15 rounds ago) and was describing 84.4% completion / 64.7% Logic
 Correctness with no RAG, no construct coverage beyond the original
@@ -5393,6 +5426,10 @@ is current. This is the actual state as of §4AC.
 ---
 
 ## 7. Future plans
+
+**Current plan (§4AI):** finish the four-model run on the unseen set, score it with the fixed protocol,
+choose the paper's main claim from the result, then add a frontier model, human raters and a second
+rule language. The list below is the v1 plan, kept for history; item 0 was resolved in §4AE.
 
 **Rewritten in §4AC, re-ordered in §4AD** — the previous version of
 this section was framed entirely around "closing the gap back to the

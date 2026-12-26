@@ -1,6 +1,6 @@
 # KQL & ASIM Technical Primer
 
-A scoped technical reference for the KQL operators and ASIM schema concepts this project actually touches. This is **not** a complete KQL or ASIM reference — it deliberately covers only what's needed to understand the [Security IR](architecture.md#the-security-ir-full-schema), the [KQL Generator templates](architecture.md#kql-generator-template-compiler), and the [failure taxonomy](../README.md#the-problem) this project measures against. For the full language reference, see the [official KQL documentation](https://learn.microsoft.com/en-us/kusto/query/) and [ASIM documentation](https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema).
+A scoped technical reference for the KQL operators and ASIM schema concepts this project actually touches. This is **not** a complete KQL or ASIM reference — it deliberately covers only what's needed to understand the [Security IR](architecture.md#the-security-ir-full-schema), the [KQL Generator templates](architecture.md#kql-generator-template-compiler), and the [failure taxonomy](../../README.md#the-problem) this project measures against. For the full language reference, see the [official KQL documentation](https://learn.microsoft.com/en-us/kusto/query/) and [ASIM documentation](https://learn.microsoft.com/en-us/azure/sentinel/normalization-schema).
 
 ## Table of Contents
 
@@ -41,7 +41,7 @@ These are the operators that appear in the [KQL Generator's Jinja2 templates](ar
 | where SrcIpAddr in ("1.2.3.4", "5.6.7.8")
 ```
 
-Maps directly from `SecurityIR.filters` — each `Filter.field`, `Filter.operator`, `Filter.value` becomes one `where` clause. Multiple filters chain as sequential `where` lines (implicit AND), matching how `SecurityIR.filters` is a flat list rather than a nested boolean expression tree — this is a **deliberate scope limit**: the current IR cannot express OR-combined filters or nested boolean groups, which is a known restriction (see [Limitations](../README.md#limitations)).
+Maps directly from `SecurityIR.filters` — each `Filter.field`, `Filter.operator`, `Filter.value` becomes one `where` clause. Multiple filters chain as sequential `where` lines (implicit AND), matching how `SecurityIR.filters` is a flat list rather than a nested boolean expression tree — this is a **deliberate scope limit**: the current IR cannot express OR-combined filters or nested boolean groups, which is a known restriction (see [Limitations](../../README.md#limitations)).
 
 ### `summarize ... by` — aggregation
 
@@ -77,13 +77,13 @@ LeftTable
 | join kind=inner (RightTable) on JoinKey
 ```
 
-**Not currently in the IR schema** (see [The Security IR — Full Schema](architecture.md#the-security-ir-full-schema), which has no `join` field). Detection rules requiring a join are tagged `complex` in the [dataset's complexity tiering](dataset.md#complexity-tagging-criteria) and are included in the evaluation set specifically so System B's failure on join-requiring cases is *measured*, not hidden — the current IR scope is expected to underperform on these cases by design, which is itself useful signal for [H4](evaluation.md#what-would-falsify-each-hypothesis) and for prioritizing the IR schema's next iteration (see [Future Extensions](../README.md#future-extensions)).
+**Not currently in the IR schema** (see [The Security IR — Full Schema](architecture.md#the-security-ir-full-schema), which has no `join` field). Detection rules requiring a join are tagged `complex` in the [dataset's complexity tiering](dataset.md#complexity-tagging-criteria) and are included in the evaluation set specifically so System B's failure on join-requiring cases is *measured*, not hidden — the current IR scope is expected to underperform on these cases by design, which is itself useful signal for [H4](evaluation.md#what-would-falsify-each-hypothesis) and for prioritizing the IR schema's next iteration (see [Future Extensions](../../README.md#future-extensions)).
 
 ---
 
 ## Common KQL Mistakes This Project Measures
 
-These map directly onto the [failure taxonomy](../README.md#the-problem) in the README, with the specific KQL mechanics behind each:
+These map directly onto the [failure taxonomy](../../README.md#the-problem) in the README, with the specific KQL mechanics behind each:
 
 | Mistake | What It Looks Like | Why It Happens |
 |---|---|---|
@@ -99,7 +99,7 @@ These map directly onto the [failure taxonomy](../README.md#the-problem) in the 
 
 ASIM (Advanced Security Information Model) solves a specific problem: raw log data arrives from dozens of different products (Azure AD, Windows Security Events, Syslog-based firewalls, etc.), each with its own field names for conceptually the same thing — a source IP address might be `SourceIP`, `src_ip`, `c-ip`, or `ClientIP` depending on the connector. ASIM defines a **normalized schema** per event category, and **parsers** (KQL functions, found in the `ASIM/ASimParsers/` folder of the source repo) that map each raw connector's fields into the normalized schema.
 
-The practical consequence for this project: writing detection logic against `imAuthentication` (the ASIM authentication view) instead of, say, raw `SigninLogs` means the same KQL query works regardless of which underlying connector produced the data — which is also exactly why ASIM is a good fit as this project's single schema standard (see the [README's scope decision](../README.md#overview)): it's the schema layer practitioners are actually encouraged to write against, not a raw, connector-specific schema.
+The practical consequence for this project: writing detection logic against `imAuthentication` (the ASIM authentication view) instead of, say, raw `SigninLogs` means the same KQL query works regardless of which underlying connector produced the data — which is also exactly why ASIM is a good fit as this project's single schema standard (see the [README's scope decision](../../README.md#overview)): it's the schema layer practitioners are actually encouraged to write against, not a raw, connector-specific schema.
 
 ```
 Raw connector data (SigninLogs, OktaSSO, etc.)
@@ -155,4 +155,4 @@ These conventions are exactly what the [ASIM field reference extracted in `datas
 | String equality | `=` | `=` | `==` |
 | Structure | Declarative, clause order fixed (`SELECT...FROM...WHERE...GROUP BY`) | Pipe-based, search-first | Pipe-based, source-table-first |
 
-The pipe-based structure superficially aligns KQL with SPL more than SQL, but the specific keywords and operator semantics differ from both — which is precisely the gap that produces hybrid, invalid output when a model pattern-matches on "pipe-based query language" without tracking which specific dialect it's in. This table is the concrete version of the claim made in the [README's Background section](../README.md#why-an-intermediate-representation) and in [`architecture.md`'s design philosophy](architecture.md#design-philosophy): KQL's syntax surface is genuinely confusable with adjacent query languages, which is exactly the failure mode the [Schema Validator and KQL Syntax Validator](architecture.md#system-b-ir-mediated-pipeline) are built to catch before it reaches a SOC analyst.
+The pipe-based structure superficially aligns KQL with SPL more than SQL, but the specific keywords and operator semantics differ from both — which is precisely the gap that produces hybrid, invalid output when a model pattern-matches on "pipe-based query language" without tracking which specific dialect it's in. This table is the concrete version of the claim made in the [README's Background section](../../README.md#why-an-intermediate-representation) and in [`architecture.md`'s design philosophy](architecture.md#design-philosophy): KQL's syntax surface is genuinely confusable with adjacent query languages, which is exactly the failure mode the [Schema Validator and KQL Syntax Validator](architecture.md#system-b-ir-mediated-pipeline) are built to catch before it reaches a SOC analyst.

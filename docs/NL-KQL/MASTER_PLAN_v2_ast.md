@@ -1,5 +1,7 @@
 # Master Plan — Schema-Grounded Natural Language to KQL Translation
 
+> Current state: [`V2_FINDINGS.md`](V2_FINDINGS.md) (December 2026).
+
 **⚠️ STALE AS OF §4AE (2026-06-30) — this document was never updated
 past its original planning-phase draft and now describes a project
 state from ~30 rounds ago** ("Status: dataset construction phase"

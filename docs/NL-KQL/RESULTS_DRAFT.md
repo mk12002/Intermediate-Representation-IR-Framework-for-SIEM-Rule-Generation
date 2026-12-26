@@ -1,6 +1,27 @@
 # Results — Draft (2026-06-30, gpt-4.1-mini, post §4AD)
 
-**Status: draft, current.** This supersedes every earlier version of
+> ## Corrections (2026-12-26): read before quoting any number below
+>
+> This describes the v1 IR pipeline. It is kept as a record; current work is in
+> [`V2_FINDINGS.md`](V2_FINDINGS.md). An audit of the saved v1 outputs found:
+>
+> 1. **The field-validity result (86.7% against 6.7%) is confounded.** The baseline prompt never gives
+>    the table names. If only field names are checked, System A scores 25/45, not 3/45.
+> 2. **The metric rejects correct rules.** The human reference queries score only 24/45 on it, while
+>    Microsoft's parser accepts all 45.
+> 3. **Microsoft's parser gives a different picture:** System B 37/45 valid, System A 3/45.
+>    Of System B's 37 valid queries, 10 (27%) are valid but dead. They come from 4 rules.
+> 4. **The 45 cases are not independent:** they are 15 rules in 3 phrasings each. The p-values below
+>    treat them as independent and are too small.
+> 5. **The held-out set was tuned on.** Its first blind score was 6/17 (35%). It reached 82.4% after
+>    fixes made while looking at it, so 82.4% is not a held-out number. At least 7 of the 18 descriptions
+>    also appear partly in the prompts.
+> 6. Logic correctness was scored by AI raters only.
+>
+> Reproduce point 3 with `python -m eval.rescore_v1`. Points 1 and 2 use the functions in `eval/metrics.py` on
+> `eval/results/primary/comparison_raw.jsonl`.
+
+**Status: superseded by v2; the text below is unchanged since June 2026.** This supersedes every earlier version of
 this document, including the §4S-era version this replaces (which had
 gone stale through §4K-§4AD — ~15 rounds — describing a system that no
 longer exists: 84.4% completion, no RAG, no construct coverage beyond

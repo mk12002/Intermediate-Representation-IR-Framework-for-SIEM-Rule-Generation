@@ -1,5 +1,8 @@
 # Schema-Grounded Natural Language to KQL Translation
 
+> **Historical document.** Early copy of the project README, from before v1 was built. Current state: [`V2_FINDINGS.md`](V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+
 **Reducing syntax and field hallucination in LLM-generated Microsoft Sentinel detection rules via an explicit, schema-validated intermediate representation.**
 
 > Independent personal research project. Not affiliated with any employer.
@@ -30,11 +33,11 @@ This README is a landing page. Full technical depth lives in `docs/`:
 
 | Document | Covers |
 |---|---|
-| [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) | **Start here for full depth.** Complete planning + implementation reference in one file — motivation through future work |
-| [`docs/architecture.md`](docs/architecture.md) | Full pipeline specs, agent prompts, IR schema, repair loop logic, a worked end-to-end example |
-| [`docs/dataset.md`](docs/dataset.md) | Full construction methodology, paraphrasing guidelines, verification rubric, complexity tagging |
-| [`docs/evaluation.md`](docs/evaluation.md) | Exact metric definitions, ablation protocol, statistical methodology, logic-correctness rubric |
-| [`docs/kql-asim-primer.md`](docs/kql-asim-primer.md) | KQL/ASIM technical reference scoped to what this project uses |
+| [`docs/MASTER_PLAN.md`](MASTER_PLAN.md) | **Start here for full depth.** Complete planning + implementation reference in one file — motivation through future work |
+| [`docs/architecture.md`](architecture.md) | Full pipeline specs, agent prompts, IR schema, repair loop logic, a worked end-to-end example |
+| [`docs/dataset.md`](dataset.md) | Full construction methodology, paraphrasing guidelines, verification rubric, complexity tagging |
+| [`docs/evaluation.md`](evaluation.md) | Exact metric definitions, ablation protocol, statistical methodology, logic-correctness rubric |
+| [`docs/kql-asim-primer.md`](kql-asim-primer.md) | KQL/ASIM technical reference scoped to what this project uses |
 
 ---
 
@@ -52,7 +55,7 @@ The project is intentionally scoped to one platform (KQL / Microsoft Sentinel) a
 
 ## The Problem
 
-> 📄 For the full KQL/ASIM technical background behind this taxonomy — operators, naming conventions, and why KQL is easily confused with SQL/SPL — see [`docs/kql-asim-primer.md`](docs/kql-asim-primer.md).
+> 📄 For the full KQL/ASIM technical background behind this taxonomy — operators, naming conventions, and why KQL is easily confused with SQL/SPL — see [`docs/kql-asim-primer.md`](kql-asim-primer.md).
 
 > **Given** a natural-language description of a detection requirement, and the ASIM/Sentinel schema as a ground-truth field reference, **generate** a KQL query that is syntactically valid, uses only fields that exist in the target schema, and correctly implements the described detection logic — **while requiring less correction effort than direct single-prompt LLM generation.**
 
@@ -102,7 +105,7 @@ This project applies the same idea: instead of asking an LLM to go straight from
 
 ## Architecture
 
-> 📄 Full specification — agent prompts, schema validator logic, the repair loop's code, and a worked end-to-end example — in [`docs/architecture.md`](docs/architecture.md).
+> 📄 Full specification — agent prompts, schema validator logic, the repair loop's code, and a worked end-to-end example — in [`docs/architecture.md`](architecture.md).
 
 Two complete pipelines are run on identical inputs so all measured differences are attributable to the IR layer, not incidental implementation differences.
 
@@ -200,7 +203,7 @@ Deliberately **excluded** from this scoped IR (reserved for productization — s
 
 ## Dataset
 
-> 📄 Full methodology — step-by-step procedure, paraphrasing guidelines, the manual verification rubric, and complexity-tagging criteria — in [`docs/dataset.md`](docs/dataset.md).
+> 📄 Full methodology — step-by-step procedure, paraphrasing guidelines, the manual verification rubric, and complexity-tagging criteria — in [`docs/dataset.md`](dataset.md).
 
 Built primarily from Microsoft's public [`Azure/Azure-Sentinel`](https://github.com/Azure/Azure-Sentinel) repository — not just for sample logs, but because its `Detections/` folder contains hundreds of production-quality YAML analytics rules that already pair a `description` (NL ground truth) with a working `query` (KQL ground truth).
 
@@ -239,7 +242,7 @@ Built primarily from Microsoft's public [`Azure/Azure-Sentinel`](https://github.
 
 ## Evaluation
 
-> 📄 Exact metric formulas, the full ablation protocol, statistical methodology (bootstrap CIs, McNemar's test), and the logic-correctness scoring rubric — in [`docs/evaluation.md`](docs/evaluation.md).
+> 📄 Exact metric formulas, the full ablation protocol, statistical methodology (bootstrap CIs, McNemar's test), and the logic-correctness scoring rubric — in [`docs/evaluation.md`](evaluation.md).
 
 | Metric | Definition | Tests |
 |---|---|---|
@@ -382,6 +385,6 @@ Not part of this project's scope, but natural next steps once the core result is
 
 ## License
 
-This repository's original code and written content: [MIT](LICENSE).
+This repository's original code and written content: [MIT](../../LICENSE).
 
-Dataset content adapted from `Azure/Azure-Sentinel` retains attribution to Microsoft per the [upstream MIT license](https://github.com/Azure/Azure-Sentinel/blob/master/LICENSE). See [`data/raw/SOURCE_ATTRIBUTION.md`](data/raw/SOURCE_ATTRIBUTION.md) for per-file provenance once the dataset pipeline is populated.
+Dataset content adapted from `Azure/Azure-Sentinel` retains attribution to Microsoft per the [upstream MIT license](https://github.com/Azure/Azure-Sentinel/blob/master/LICENSE). See [`data/raw/SOURCE_ATTRIBUTION.md`](../../data/raw/SOURCE_ATTRIBUTION.md) for per-file provenance once the dataset pipeline is populated.

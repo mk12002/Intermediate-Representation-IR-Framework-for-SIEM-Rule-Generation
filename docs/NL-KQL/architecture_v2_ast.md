@@ -1,6 +1,9 @@
 # Architecture — Deep Dive
 
-This document is the full technical specification of the two systems under test, the Security IR schema, the agent prompts, and the repair loop. The [README](../README.md) covers this at landing-page depth; this document covers it at implementation depth.
+> Covers the v1 pipeline (typed pipeline stages), which is still the shipped generator. The v2 checker and repair
+> are described in [`V2_FINDINGS.md`](V2_FINDINGS.md).
+
+This document is the full technical specification of the two systems under test, the Security IR schema, the agent prompts, and the repair loop. The [README](../../README.md) covers this at landing-page depth; this document covers it at implementation depth.
 
 ## Table of Contents
 
@@ -42,7 +45,7 @@ NL input + ASIM field reference + KQL syntax primer (few-shot)
    Raw KQL string output
 ```
 
-**Prompt structure** (see [`src/baseline/prompt.py`](../src/baseline/prompt.py) once implemented):
+**Prompt structure** (see [`src/baseline/prompt.py`](../../src/baseline/prompt.py) once implemented):
 
 ```
 SYSTEM: You are a Microsoft Sentinel detection engineer. Given a natural language
@@ -771,7 +774,7 @@ imAuthentication
 |---|---|---|
 | Hallucinated field name | Schema Validator (on the IR) | Could not be caught at extraction time — extraction output is intentionally pre-schema; could be caught later at KQL string time, but that's strictly worse since the IR is structured and cheaper to check |
 | Wrong KQL operator syntax | KQL Syntax Validator | Cannot occur in System B's deterministic generation step except via template bugs (see above); this is the *only* meaningful syntax failure surface in System A |
-| Missing time window on aggregation | Schema Validator (explicit rule) | Deliberately enforced as a hard IR-level rule rather than left to the KQL Generator to silently omit a `bin()` clause — this exact failure mode is in [the failure taxonomy](../README.md#the-problem) the project is built to reduce |
+| Missing time window on aggregation | Schema Validator (explicit rule) | Deliberately enforced as a hard IR-level rule rather than left to the KQL Generator to silently omit a `bin()` clause — this exact failure mode is in [the failure taxonomy](../../README.md#the-problem) the project is built to reduce |
 | Wrong aggregation direction (e.g. `min` vs `max`) | Logic Correctness manual review only | Neither the Schema Validator nor Syntax Validator can detect this — both the field and the syntax are valid; this is precisely why manual logic review exists as a separate metric rather than being folded into FVR/SVR |
 | Threshold present with no aggregation | Schema Validator (soft warning, not hard fail) | Ambiguous — could be a legitimate filter pattern in rare cases — so it's surfaced rather than auto-rejected |
 

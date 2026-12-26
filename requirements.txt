@@ -24,6 +24,10 @@ scipy>=1.13.0
 statsmodels>=0.14.0
 codebleu>=0.6.1
 
+# v2 experiment (eval/run_v2.py) and event replay (eval/replay/)
+ollama>=0.3.0
+python-dateutil>=2.9.0
+
 # Testing
 pytest>=8.2.0
 

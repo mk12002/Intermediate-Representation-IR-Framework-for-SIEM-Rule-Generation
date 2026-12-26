@@ -1,4 +1,8 @@
 # Natural Language to Executable Detection Logic
+
+> **Historical document.** Plan from May 2026 for a multi-platform framework (Sigma, KQL, SPL) that was cut to KQL only. Features described here may not exist. Current state: [`V2_FINDINGS.md`](NL-KQL/V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](NL-KQL/PROJECT_STATUS.md).
+
 ## A Multi-Agent Intermediate Representation Framework for Autonomous SIEM Rule Generation and Validation
 ### Complete Project Planning, Architecture & Implementation Reference
 

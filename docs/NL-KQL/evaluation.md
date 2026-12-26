@@ -1,6 +1,9 @@
 # Evaluation Methodology — Deep Dive
 
-The [README](../README.md) covers evaluation at landing-page depth. This document specifies exact metric definitions, the ablation protocol, statistical methodology, and the logic-correctness rubric in full.
+> **Historical document.** Methodology of the v1 evaluation. See the corrections in [`RESULTS_DRAFT.md`](RESULTS_DRAFT.md); v2 uses a different protocol. Current state: [`V2_FINDINGS.md`](V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+
+The [README](../../README.md) covers evaluation at landing-page depth. This document specifies exact metric definitions, the ablation protocol, statistical methodology, and the logic-correctness rubric in full.
 
 ## Table of Contents
 
@@ -159,7 +162,7 @@ A 3-point checklist, scored independently for each syntax-valid and field-valid 
 
 **Scoring:** a query passes Logic Correctness only if **all three** checklist items pass — this is a conjunctive, not averaged, score, because a query that gets the event type and grouping right but inverts the comparison direction is not "67% correct," it's wrong in a way that would produce the opposite alerting behavior in production, which is a binary-consequence error, not a partial-credit one.
 
-**Inter-rater reliability:** if a second reviewer familiar with KQL is available (e.g. a colleague), independently score a 20-case sample and report Cohen's κ. This is explicitly optional given the project is primarily single-researcher, but should be attempted if feasible — even a small inter-rater sample meaningfully strengthens the credibility of the manual metric, and its absence should be listed as a limitation if not done (see the [README's Limitations section](../README.md#limitations)).
+**Inter-rater reliability:** if a second reviewer familiar with KQL is available (e.g. a colleague), independently score a 20-case sample and report Cohen's κ. This is explicitly optional given the project is primarily single-researcher, but should be attempted if feasible — even a small inter-rater sample meaningfully strengthens the credibility of the manual metric, and its absence should be listed as a limitation if not done (see the [README's Limitations section](../../README.md#limitations)).
 
 ---
 
@@ -170,13 +173,13 @@ Restated here in full, since it's load-bearing for the entire comparison's valid
 - **Same schema access.** System A receives the same ASIM field reference in its prompt that System B's IR Builder Agent receives. The comparison being tested is IR-mediation vs. direct generation, not "who has schema access" — giving System B exclusive schema access would confound the two.
 - **Same underlying LLM, same provider, same decoding settings** (model identity and temperature) across both systems for the primary comparison. A version/provider mismatch would make any observed difference impossible to attribute cleanly to the architectural difference under test.
 - **Few-shot, not zero-shot.** System A's prompt includes 2–3 worked NL→KQL examples (the [prompt sketch in `architecture.md`](architecture.md#system-a-baseline-pipeline)), matching how a reasonably careful real-world user would actually prompt a general-purpose assistant — a zero-shot baseline would be a weaker, less realistic comparison point and would risk the paper reading as having beaten a strawman.
-- **System A's failures are qualitatively reviewed, not just counted.** The [failure taxonomy](../README.md#the-problem) (syntax / field / table / temporal / logic) is applied to a sample of System A's specific failures and reported with examples — turning the taxonomy from an assertion into something empirically demonstrated on real baseline output, which is itself one of the paper's secondary contributions.
+- **System A's failures are qualitatively reviewed, not just counted.** The [failure taxonomy](../../README.md#the-problem) (syntax / field / table / temporal / logic) is applied to a sample of System A's specific failures and reported with examples — turning the taxonomy from an assertion into something empirically demonstrated on real baseline output, which is itself one of the paper's secondary contributions.
 
 ---
 
 ## Reporting Format
 
-The final results section (see the [proposed paper structure](../README.md), Results) should present, in this order:
+The final results section (see the [proposed paper structure](../../README.md), Results) should present, in this order:
 
 1. **Primary comparison table** — SVR, FVR, Logic Correctness, CodeBLEU, Latency/Cost — System A vs. System B, aggregate, with 95% CIs and McNemar/Wilcoxon p-values.
 2. **Stratified comparison table** (the Simple/Moderate/Complex breakdown above) for SVR, FVR, and Logic Correctness — this is where H4 is directly addressed.

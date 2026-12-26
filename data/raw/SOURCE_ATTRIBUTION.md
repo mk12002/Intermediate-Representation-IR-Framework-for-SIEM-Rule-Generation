@@ -40,3 +40,17 @@ against the live docs before relying on this for anything beyond this
 project's schema-validation use case, and re-pull if ASIM schema versions
 referenced in `data/raw/asim_docs/*.md` (see per-schema "Schema updates"
 sections on the live pages) have since advanced.
+
+## Added for v2 (2026-12-26)
+
+| Source | Version | Licence | Used for |
+|---|---|---|---|
+| [SigmaHQ/sigma](https://github.com/SigmaHQ/sigma) | release `r2026-07-01` | [Detection Rule License 1.1](https://github.com/SigmaHQ/Detection-Rule-License) | `eval/sigma_set.json`. Titles, descriptions and logic come from Sigma rules, converted to KQL with pySigma. Each item keeps its rule ID and author. |
+| [microsoft/NL2KQL](https://github.com/microsoft/NL2KQL) | downloaded 2026-12-26 | MIT, copy in `data/benchmarks/nl2kql/LICENSE` | `data/benchmarks/nl2kql/`, part of `eval/v2_set.json` |
+| [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets) | `master`, 79 host recordings, 2026-12-26 | MIT | Replay events. Downloaded locally, not committed |
+| [Google SecOps, Defender for Endpoint parser](https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/microsoft-defender-endpoint) | page of 2026-12-26 | CC BY 4.0 | `data/schema/actiontype_vocab.json` |
+| [Azure/Azure-Sentinel](https://github.com/Azure/Azure-Sentinel) ASIM parsers | `master`, 2026-12-26 | MIT | Column mappings for replay events, ActionType values |
+| pySigma, pySigma-backend-kusto | 1.5.1, 1.0.1 | see each package | Conversion; Defender mappings also give ActionType values |
+| Microsoft Learn, ASIM and Azure Monitor table pages | 2026-12-26 | see Microsoft Learn terms | Column types and value forms in `data/schema/asim_typed_schema.json` and `asim_value_shapes.json` |
+
+Tools: `@kusto/language-service-next` 12.4.1 (MIT) and KustoLoco 1.5.2 (MIT).

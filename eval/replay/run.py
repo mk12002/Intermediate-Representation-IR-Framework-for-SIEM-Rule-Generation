@@ -48,12 +48,20 @@ def _times(events):
     return events and {t: [fix(e) for e in ev] for t, ev in events.items()}
 
 
-def execute(rows: list[dict]) -> dict:
-    """[{id, kql, events?}] -> {id: {rows, error}}; rows is -1 on error."""
+def execute(rows: list[dict], batch: int = 600) -> dict:
+    """[{id, kql, events?}] -> {id: {rows, error}}; rows is -1 on error.
+
+    Queries that bring their own events are independent, so they run in batches
+    to limit memory. Queries on the recordings share one load of the tables.
+    """
+    if len(rows) > batch and all(r.get("events") for r in rows):
+        return {k: v for i in range(0, len(rows), batch) for k, v in execute(rows[i:i + batch], batch).items()}
     local = ROOT / ".local/dotnet/dotnet.exe"
     with tempfile.TemporaryDirectory() as d:
         a, b = Path(d) / "q.jsonl", Path(d) / "o.jsonl"
-        a.write_text("\n".join(json.dumps({"id": r["id"], "kql": plain_tables(r["kql"]), "events": _times(r.get("events"))}) for r in rows), encoding="utf-8")
+        with a.open("w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps({"id": r["id"], "kql": plain_tables(r["kql"]), "events": _times(r.get("events"))}) + "\n")
         subprocess.run([str(local) if local.exists() else os.getenv("DOTNET", "dotnet"), str(ROOT / ".local/kqlrun/kqlrun.dll"),
                         str(ROOT / "data/schema/asim_typed_schema.json"), str(ROOT / ".local/replay"), str(a), str(b)],
                        check=True, timeout=1200)

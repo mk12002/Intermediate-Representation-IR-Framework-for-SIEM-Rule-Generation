@@ -1,5 +1,8 @@
 # System Diagrams — IR Framework for SIEM Rule Generation
 
+> These diagrams cover the v1 pipeline. The v2 checker is not drawn here; see
+> [`V2_FINDINGS.md`](../docs/NL-KQL/V2_FINDINGS.md).
+
 These diagrams describe **what is actually built**: a KQL/ASIM-only
 System B pipeline (two LLM calls, everything else deterministic) with a
 bounded repair loop, refuse-to-emit abstention, a clarification loop for

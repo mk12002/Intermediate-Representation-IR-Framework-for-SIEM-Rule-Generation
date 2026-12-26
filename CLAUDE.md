@@ -5,6 +5,22 @@ Full project history and architecture: `docs/NL-KQL/PROJECT_STATUS.md`
 ~30 rounds of prior findings, including bug classes that have been
 fixed and re-broken before).
 
+## Current work: v2, valid but dead rules (§4AI)
+
+Read `docs/NL-KQL/V2_FINDINGS.md` first. It holds all v2 numbers; do not copy them elsewhere.
+
+- Do not quote v1 headline numbers (86.7% against 6.7%, 82.4% held-out) without the corrections at the
+  top of `RESULTS_DRAFT.md`.
+- `eval/sigma_set.json` is the frozen test set. Do not tune the checker, repair, event builder or scoring
+  on it. `eval/v2_set.json` is for development.
+- The scoring protocol was fixed before the full results. A later change must be disclosed in
+  `V2_FINDINGS.md`.
+- `src/liveness/repair.py` must never delete a filter. If a value is impossible, it asks.
+- An `ActionType` missing from `actiontype_vocab.json` is a warning, never "dead": the list is incomplete.
+- After editing `src/liveness/` or `tools/kqlcheck/`, run `python -m pytest tests/unit` and
+  `python -m eval.replay.validate_checker`. No DEAD filter may return rows.
+- Do not use Microsoft's Kusto emulator: its licence restricts publishing benchmark results.
+
 ## Mandatory regression gate
 
 After ANY edit to `src/agents/extraction_agent.py`,

@@ -1,6 +1,6 @@
 # V2 findings: valid but dead rules
 
-Numbers here come from saved result files. Anything unfinished is marked.
+Last updated: 2026-12-26. Numbers here come from saved result files. Anything unfinished is marked.
 
 ## Claim
 LLM-written KQL can pass Microsoft's parser, use only real columns, and still
@@ -64,12 +64,37 @@ Development set, qwen2.5-coder:7b, all 111 rules:
 - Behaviour, 76 rules with reference events: pass 27 for `parser`, 29 for `parser+fix`, 29 for
   `docs+parser`. A small gain with no losses, not significant (p = 0.5).
 
-Test set: RUNNING. In the first 10 rules all 10 parser-repaired rules were valid and dead.
-Example values led the model to hard-code one exact path, so no such rule was robust.
-Too few rules for any claim.
+Test set, qwen2.5-coder:7b, all 152 rules, complete. The other three models are RUNNING.
+
+| Method | Valid | Dead among valid | Detects | Robust | Pass |
+|---|---|---|---|---|---|
+| `direct` | 99/152 | 43/99 (43%) | 6 | 6 | 3 |
+| `direct+docs` | 79/152 | 4/79 (5%) | 7 | 5 | 5 |
+| `parser` | 122/152 | 55/122 (45%) | 6 | 6 | 3 |
+| `docs+parser` | 109/152 | 8/109 (7%) | 9 | 6 | 7 |
+| `parser+review` | 122/152 | 56/122 (46%) | 5 | 5 | 3 |
+| `parser+live` | 125/152 | 0/125 | 15 | 15 | 11 |
+| `parser+fix` | 118/152 (4 more asked) | 0 by design | 14 | 14 | 10 |
+
+Protocol comparisons for `parser+fix` (exact McNemar, not corrected for multiple tests):
+
+| Against | Metric | All 152 | Without the 13 rules that were read |
+|---|---|---|---|
+| `parser` | pass | 10 to 3, p = 0.016 | 8 to 3, p = 0.063 |
+| `parser` | robust | 14 to 6, p = 0.008 | 12 to 6, p = 0.031 |
+| `docs+parser` | pass | 10 to 7, p = 0.55 | 8 to 5, p = 0.51 |
+| `docs+parser` | robust | 14 to 6, p = 0.039 | 12 to 6, p = 0.11 |
+
+- `parser+fix` never lost a rule that `parser` had.
+- The advantage over `docs+parser` is not established.
+- Reviewing its own filters did not reduce the number of dead rules.
+- Example values make the model hard-code one exact path, which passes the checker but misses the
+  program in any other folder.
+- `parser+live`, which feeds checker errors back to the model, does as well as `parser+fix` (pass 11 to 10)
+  but needs more model calls. It deleted the value in 7 of 56 repaired first drafts.
 
 Limits of the method: most rules that fail do so for other reasons (wrong field, invented
-keywords). Removing dead filters is necessary, not sufficient.
+keywords). Pass is at most 11 of 152 for any method. Removing dead filters is necessary, not sufficient.
 
 ## Public rules
 Of 1,028 valid rules from Microsoft's repository, three contain a dead filter. All three were
@@ -84,8 +109,16 @@ still there on 2026-12-26:
 - A second rule language, and a wider related-work search.
 
 ## Reproduce
+Needs Node.js, the .NET 10 SDK, Ollama, and `pip install -r requirements.txt`. Sources and versions:
+`data/raw/SOURCE_ATTRIBUTION.md`. The two test sets are committed, so the Sigma steps are optional.
+
+    npm ci --prefix tools/kqlcheck
+    # recordings: the zips under datasets/atomic/windows/*/host/ in OTRF/Security-Datasets
     python eval/replay/build_events.py <OTRF zips> .local/replay
     dotnet build tools/kqlrun -c Release -o .local/kqlrun
+    # optional, in an environment with pysigma and pysigma-backend-kusto:
+    #   python eval/sigma_convert.py <SigmaHQ rules> <out.jsonl>
+    #   python -m eval.make_sigma_set <out.jsonl>
     python -m eval.replay.validate_checker
     python -m eval.replay.certify gold
     python -m eval.run_v2 --model <ollama model> --set eval/sigma_set.json

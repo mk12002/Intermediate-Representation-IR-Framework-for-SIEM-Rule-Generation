@@ -1,4 +1,8 @@
 # Evaluation Handbook
+
+> **Historical document.** Plan from May 2026 for a multi-platform framework (Sigma, KQL, SPL) that was cut to KQL only. Features described here may not exist. Current state: [`V2_FINDINGS.md`](NL-KQL/V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](NL-KQL/PROJECT_STATUS.md).
+
 **Natural Language to Executable Detection Logic Framework**
 
 This handbook defines the exact methodology, baselines, ablation configurations, and metric computations required to scientifically evaluate the IR-based multi-agent framework against traditional Large Language Model approaches.

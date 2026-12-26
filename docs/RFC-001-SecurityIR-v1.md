@@ -1,5 +1,8 @@
 # RFC-001: Security Intermediate Representation (SecurityIR) v1.0
 
+> **Historical document.** Plan from May 2026 for a multi-platform framework (Sigma, KQL, SPL) that was cut to KQL only. Features described here may not exist. Current state: [`V2_FINDINGS.md`](NL-KQL/V2_FINDINGS.md) and
+> [`PROJECT_STATUS.md`](NL-KQL/PROJECT_STATUS.md).
+
 **Status:** Draft  
 **Version:** 1.0  
 **Authors:** IR Framework Architecture Team  
