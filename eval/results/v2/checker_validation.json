@@ -1,0 +1,132 @@
+{
+ "filters": 4590,
+ "confusion": {
+  "DEAD / none": 1690,
+  "LIVE / some": 2541,
+  "VACUOUS / all": 339,
+  "LIVE / none": 16,
+  "LIVE / all": 4
+ },
+ "disagreements": [
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath == \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath =~ \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath in~ (\"Registry\")",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath startswith \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "all",
+   "_Im_FileEvent | where TargetFilePath != \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath == \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath =~ \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath in~ (\"SYSTEM\")",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "_Im_FileEvent | where TargetFilePath startswith \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "all",
+   "_Im_FileEvent | where TargetFilePath != \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath == \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath =~ \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath in~ (\"Registry\")",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath startswith \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "all",
+   "DeviceFileEvents | where FolderPath != \"Registry\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath == \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath =~ \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath in~ (\"SYSTEM\")",
+   null
+  ],
+  [
+   "LIVE",
+   "none",
+   "DeviceFileEvents | where FolderPath startswith \"SYSTEM\"",
+   null
+  ],
+  [
+   "LIVE",
+   "all",
+   "DeviceFileEvents | where FolderPath != \"SYSTEM\"",
+   null
+  ]
+ ]
+}

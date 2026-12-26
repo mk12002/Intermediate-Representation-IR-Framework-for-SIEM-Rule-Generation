@@ -52,3 +52,13 @@ Thumbs.db
 
 # Blog drafts — publishing artifacts, not project source
 blogs/
+
+# v2: local models, parser packages, doc corpora
+.env.*
+!.env.example
+*.pyc
+node_modules/
+docs/nl_kql_breakdown/
+.local/
+tools/kqlrun/bin/
+tools/kqlrun/obj/
