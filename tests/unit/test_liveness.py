@@ -1,0 +1,65 @@
+import json
+
+import pytest
+
+from src.liveness.liveness import DEAD, LIVE, UNKNOWN, VACUOUS, check
+from src.liveness.run import SHAPES, analyze
+
+PATH, BASE, SHA = {"shape": "win_path"}, {"shape": "basename"}, {"shape": "hash", "len": 64}
+
+
+@pytest.mark.parametrize("shape,op,vals,neg,want", [
+    (PATH, "==", ["net.exe"], False, DEAD), (PATH, "in~", ["a.exe", "b.exe"], False, DEAD),
+    (PATH, "in", ["a.exe", "C:\\b.exe"], False, LIVE), (PATH, "endswith", ["\\net.exe"], False, LIVE),
+    (PATH, "has", ["net.exe"], False, LIVE), (PATH, "!=", ["sdelete.exe"], False, VACUOUS),
+    (PATH, "==", ["sdelete.exe"], True, VACUOUS), (PATH, "startswith", ["net"], False, DEAD),
+    (PATH, "startswith", ["C:\\Users"], False, LIVE), (PATH, "==", ["/usr/bin/curl"], False, LIVE),
+    (PATH, "matches regex", ["net"], False, UNKNOWN), (PATH, "==", None, False, UNKNOWN),
+    (BASE, "==", ["net.exe"], False, LIVE), (BASE, "endswith", ["\\net.exe"], False, DEAD),
+    (SHA, "==", ["a" * 64], False, LIVE), (SHA, "==", ["a" * 63], False, DEAD),
+    ({"shape": "ip"}, "==", ["10.0.0.1"], False, LIVE), ({"shape": "ip"}, "==", ["<IoC_IP>"], False, DEAD),
+    ({"shape": "enum", "values": ["Allow", "Deny"]}, "==", ["Blocked"], False, DEAD),
+    ({"shape": "unknown"}, "==", ["x"], False, UNKNOWN), (None, "==", ["x"], False, UNKNOWN)])
+def test_check(shape, op, vals, neg, want):
+    assert check(shape, op, vals, neg)[0] == want
+
+
+D = 'imProcessCreate | where Process == "net.exe"'
+CASES = {  # kql -> (dead query, dead somewhere)
+    D: (True, True),
+    f"{D} | summarize count() by Dvc": (True, True),
+    'imProcessCreate | where Process == "a.exe" or CommandLine has "b"': (False, True),
+    f"union (SecurityEventX), ({D})": (False, True),
+    f"imProcessCreate | join kind=inner ({D}) on Dvc": (True, True),
+    f"imProcessCreate | join kind=leftanti ({D}) on Dvc": (False, True),
+    f"let x = {D}; imProcessCreate": (False, True),
+    'imProcessCreate | extend F=tostring(split(Process,"\\\\")[-1]) | where F == "net.exe"': (False, False),
+    'let l=dynamic([\'net.exe\',"b.exe"]); imProcessCreate | where Process in~ (l)': (True, True),
+    f"let h=dynamic(['{'a' * 64}']); imFileEvent | where TargetFileSHA256 in~ (h)": (False, False),
+    'imProcessCreate | where not(Process == "net.exe")': (False, False),
+    # same column name, different table: SecurityEvent.Process is a bare name
+    'union (imProcessCreate | where Dvc == "x"), (SecurityEvent | where Process == "cmd.exe")': (False, False),
+    'SecurityEvent | where NewProcessName == "cmd.exe"': (True, True),
+    'DeviceProcessEvents | where FileName == "cmd.exe"': (False, False),
+    'DeviceProcessEvents | where FileName == @"C:\\a\\cmd.exe"': (True, True),
+}
+
+
+def test_query_level():
+    r = analyze([{"id": i, "kql": q} for i, q in enumerate(CASES)])
+    got = {q: (r[i]["live"]["dead"], r[i]["live"]["dead_branch"]) for i, q in enumerate(CASES)}
+    assert got == CASES
+
+
+def test_official_parser_verdicts():
+    qs = {"_Im_Dns(responsecodename='NXDOMAIN') | take 5": True, "imProcessCreate | where Foo == 1": False,
+          "NetworkSession | take 1": False, "imWebSession | where HttpStatusCode >= 500": False,
+          "```kql\nimDns | count\n```": True}
+    r = analyze([{"id": q, "kql": q} for q in qs])
+    assert {q: r[q]["valid"] for q in qs} == qs
+
+
+def test_shape_catalogue_is_doc_derived():
+    s = json.loads(SHAPES.read_text(encoding="utf-8"))["ASimProcessEvent"]
+    assert s["Process"]["shape"] == s["ActingProcessName"]["shape"] == "win_path"
+    assert s["TargetProcessFilename"]["shape"] == "basename" and s["CommandLine"]["shape"] == "unknown"

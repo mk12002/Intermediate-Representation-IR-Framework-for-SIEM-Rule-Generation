@@ -1,0 +1,118 @@
+[
+ {
+  "id": "85|nl2kql_Defender",
+  "src": "Defender",
+  "valid": true,
+  "dead": true,
+  "findings": [
+   {
+    "verdict": "DEAD",
+    "col": "MD5",
+    "op": "==",
+    "values": [
+     "563651253bfda673"
+    ],
+    "in_or": false,
+    "shape": "hash",
+    "text": "MD5 == '563651253bfda673'"
+   }
+  ]
+ },
+ {
+  "id": "4713d763-122d-419c-bf6f-bdef111cd8e2|detections_raw_non_asim",
+  "src": "/Solutions\\Microsoft Defender XDR\\Hunting Queries\\Campaigns\\RobbinhoodDriver.yaml",
+  "valid": true,
+  "dead": true,
+  "findings": [
+   {
+    "verdict": "DEAD",
+    "col": "SHA1",
+    "op": "in",
+    "values": [
+     "0b15b5cc64caf0c6ad9bd759eb35383b1f718edf3d7ab4cd912d0d8c1826edf8",
+     "31f4cfb4c71da44120752721103a16512444c13c2ac2d857a7e6f13cb679b427"
+    ],
+    "in_or": false,
+    "shape": "hash",
+    "text": "SHA1 in('0b15b5cc64caf0c6ad9bd759eb35383b1f718edf3d7ab4cd912d0d8c1826edf8',\n'31f4cfb4c71da44120752721103a16512444c13c2ac2d857a7e6f13cb679b427')"
+   }
+  ]
+ },
+ {
+  "id": "27|nl2kql_Defender",
+  "src": "Defender",
+  "valid": true,
+  "dead": true,
+  "findings": [
+   {
+    "verdict": "DEAD",
+    "col": "FileName",
+    "op": "==",
+    "values": [
+     "C:\\Windows\\Temp\\contonso.exe"
+    ],
+    "in_or": false,
+    "shape": "basename",
+    "text": "FileName == @\"C:\\Windows\\Temp\\contonso.exe\""
+   }
+  ]
+ },
+ {
+  "id": "40|nl2kql_Defender",
+  "src": "Defender",
+  "valid": true,
+  "dead": false,
+  "findings": [
+   {
+    "verdict": "VACUOUS",
+    "col": "InitiatingProcessSHA256",
+    "op": "!in",
+    "values": [
+     "581920651205971297109265102bafdc",
+     "591279bfcadf1285912"
+    ],
+    "in_or": false,
+    "shape": "hash",
+    "text": "InitiatingProcessSHA256 !in (\"581920651205971297109265102bafdc\", \"591279bfcadf1285912\")"
+   }
+  ]
+ },
+ {
+  "id": "2d1a3e86-f1a0-49d0-b88a-55789e1d6660|hunting_raw",
+  "src": "/Hunting Queries\\MultipleDataSources\\PossibleCommandInjectionagainstAzureIR.yaml",
+  "valid": true,
+  "dead": false,
+  "findings": [
+   {
+    "verdict": "DEAD",
+    "col": "ActingProcessName",
+    "op": "==",
+    "values": [
+     "cmd.exe"
+    ],
+    "in_or": true,
+    "shape": "win_path",
+    "text": "ActingProcessName == \"cmd.exe\""
+   }
+  ]
+ },
+ {
+  "id": "30c8b802-ace1-4408-bc29-4c5c5afb49e1|detections_raw",
+  "src": "/Detections\\ASimProcess\\SdeletedeployedviaGPOandrunrecursively(ASIMVersion).yaml",
+  "valid": true,
+  "dead": false,
+  "findings": [
+   {
+    "verdict": "DEAD",
+    "col": "Process",
+    "op": "=~",
+    "values": [
+     "sdelete.exe"
+    ],
+    "in_or": true,
+    "shape": "win_path",
+    "text": "Process =~ \"sdelete.exe\""
+   }
+  ]
+ }
+]

@@ -1,0 +1,8848 @@
+{
+ "ASimProcessEvent": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "commandline_has_all": {
+   "shape": "unknown",
+   "example": "10.0."
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "TargetUsername"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "TargetProcessName"
+  },
+  "CommandLine": {
+   "shape": "unknown",
+   "example": "\"choco.exe\" -v",
+   "alias_of": "TargetProcessCommandLine"
+  },
+  "Hash": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "ActorUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "ActorUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "ActorSessionId": {
+   "shape": "unknown",
+   "example": "999"
+  },
+  "ActorUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessCommandLine": {
+   "shape": "unknown",
+   "example": "\"choco.exe\" -v"
+  },
+  "ActingProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "ActingProcessFilename": {
+   "shape": "basename",
+   "example": "explorer.exe"
+  },
+  "ActingProcessFileCompany": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "ActingProcessFileDescription": {
+   "shape": "unknown",
+   "example": "Notepad++ : a free (GPL) source code editor"
+  },
+  "ActingProcessFileProduct": {
+   "shape": "unknown",
+   "example": "Notepad++"
+  },
+  "ActingProcessFileVersion": {
+   "shape": "unknown",
+   "example": "7.9.5.0"
+  },
+  "ActingProcessFileInternalName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessFileOriginalName": {
+   "shape": "unknown",
+   "example": "Notepad++.exe"
+  },
+  "ActingProcessIsHidden": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessInjectedAddress": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "ActingProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "ActingProcessIntegrityLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "ActingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "ActingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "ActingProcessSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "ActingProcessIMPHASH": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessCreationTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessTokenElevation": {
+   "shape": "unknown",
+   "example": "None"
+  },
+  "ActingProcessFileSize": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ParentProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "ParentProcessFileCompany": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "ParentProcessFileDescription": {
+   "shape": "unknown",
+   "example": "Notepad++ : a free (GPL) source code editor"
+  },
+  "ParentProcessFileProduct": {
+   "shape": "unknown",
+   "example": "Notepad++"
+  },
+  "ParentProcessFileVersion": {
+   "shape": "unknown",
+   "example": "7.9.5.0"
+  },
+  "ParentProcessIsHidden": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ParentProcessInjectedAddress": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ParentProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "ParentProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "ParentProcessIntegrityLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ParentProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "ParentProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "ParentProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "ParentProcessSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "ParentProcessIMPHASH": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ParentProcessTokenElevation": {
+   "shape": "unknown",
+   "example": "None"
+  },
+  "ParentProcessCreationTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "TargetUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "TargetUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "TargetUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserSessionId": {
+   "shape": "unknown",
+   "example": "999"
+  },
+  "TargetUserSessionGuid": {
+   "shape": "unknown",
+   "example": "{12345678-1234-1234-1234-123456789012}"
+  },
+  "TargetUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "TargetProcessFilename": {
+   "shape": "basename",
+   "example": "explorer.exe"
+  },
+  "TargetProcessFileCompany": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "TargetProcessFileDescription": {
+   "shape": "unknown",
+   "example": "Notepad++ : a free (GPL) source code editor"
+  },
+  "TargetProcessFileProduct": {
+   "shape": "unknown",
+   "example": "Notepad++"
+  },
+  "TargetProcessFileSize": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessFileVersion": {
+   "shape": "unknown",
+   "example": "7.9.5.0"
+  },
+  "TargetProcessFileInternalName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessFileOriginalName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessIsHidden": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessInjectedAddress": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "TargetProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "TargetProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "TargetProcessSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "TargetProcessIMPHASH": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HashType": {
+   "shape": "enum",
+   "values": [
+    "MD5",
+    "SHA",
+    "SHA256",
+    "SHA512",
+    "IMPHASH"
+   ]
+  },
+  "TargetProcessCommandLine": {
+   "shape": "unknown",
+   "example": "\"choco.exe\" -v"
+  },
+  "TargetProcessCurrentDirectory": {
+   "shape": "unknown",
+   "example": "c:\\windows\\system32"
+  },
+  "TargetProcessCreationTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "TargetProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "TargetProcessIntegrityLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetProcessTokenElevation": {
+   "shape": "unknown",
+   "example": "None"
+  },
+  "TargetProcessStatusCode": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": "EICAR Test File"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": "Trojan"
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimNetworkSession": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "enum",
+   "values": [
+    "EndpointNetworkSession",
+    "NetworkSession",
+    "L2NetworkSession",
+    "IDS",
+    "Flow"
+   ]
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "enum",
+   "values": [
+    "Allow",
+    "Deny",
+    "Drop",
+    "Drop ICMP",
+    "Reset",
+    "Reset Source",
+    "Reset Destination",
+    "Encrypt",
+    "Decrypt",
+    "VPNroute"
+   ]
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkApplicationProtocol": {
+   "shape": "unknown",
+   "example": "FTP"
+  },
+  "NetworkProtocol": {
+   "shape": "unknown",
+   "example": "TCP"
+  },
+  "NetworkProtocolVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkDirection": {
+   "shape": "enum",
+   "values": [
+    "Inbound",
+    "Outbound",
+    "Local",
+    "External",
+    "NA",
+    "EndpointNetworkSession",
+    "Inbound",
+    "Outbound",
+    "Local",
+    "Listen",
+    "NA",
+    "Listen"
+   ]
+  },
+  "NetworkDuration": {
+   "shape": "unknown",
+   "example": "1500"
+  },
+  "Duration": {
+   "shape": "unknown",
+   "example": "1500",
+   "alias_of": "NetworkDuration"
+  },
+  "NetworkIcmpType": {
+   "shape": "unknown",
+   "example": "Destination Unreachable"
+  },
+  "NetworkIcmpCode": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkConnectionHistory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstBytes": {
+   "shape": "unknown",
+   "example": "32455"
+  },
+  "SrcBytes": {
+   "shape": "unknown",
+   "example": "46536"
+  },
+  "NetworkBytes": {
+   "shape": "unknown",
+   "example": "78991"
+  },
+  "DstPackets": {
+   "shape": "unknown",
+   "example": "446"
+  },
+  "SrcPackets": {
+   "shape": "unknown",
+   "example": "6478"
+  },
+  "NetworkPackets": {
+   "shape": "unknown",
+   "example": "6924"
+  },
+  "NetworkSessionId": {
+   "shape": "unknown",
+   "example": "172\\_12\\_53\\_32\\_4322\\_\\_123\\_64\\_207\\_1\\_80"
+  },
+  "SessionId": {
+   "shape": "unknown",
+   "example": "172\\_12\\_53\\_32\\_4322\\_\\_123\\_64\\_207\\_1\\_80",
+   "alias_of": "NetworkSessionId"
+  },
+  "TcpFlagsAck": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsFin": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsSyn": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsUrg": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsPsh": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsRst": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsEce": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsCwr": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsNs": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dst": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "DstIpAddr": {
+   "shape": "ip"
+  },
+  "DstPortNumber": {
+   "shape": "unknown",
+   "example": "443"
+  },
+  "DstHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "DstDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DstDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DstDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "DstDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DstInterfaceName": {
+   "shape": "unknown",
+   "example": "Microsoft Hyper-V Network Adapter"
+  },
+  "DstInterfaceGuid": {
+   "shape": "unknown",
+   "example": "46ad544b-eaf0-47ef-"
+  },
+  "DstMacAddr": {
+   "shape": "unknown",
+   "example": "06:10:9f:eb:8f:14"
+  },
+  "DstVlanId": {
+   "shape": "unknown",
+   "example": "130"
+  },
+  "OuterVlanId": {
+   "shape": "unknown",
+   "example": "130",
+   "alias_of": "DstVlanId"
+  },
+  "DstGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "DstGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "DstGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "DstGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "DstGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "DstDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DstUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "DstUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "DstUsername"
+  },
+  "DstUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DstUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstAppName": {
+   "shape": "unknown",
+   "example": "Facebook"
+  },
+  "DstAppId": {
+   "shape": "unknown",
+   "example": "124"
+  },
+  "DstAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "DstProcessName"
+  },
+  "DstProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "DstProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "Src": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "2335"
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcZone": {
+   "shape": "unknown",
+   "example": "Internet"
+  },
+  "SrcInterfaceName": {
+   "shape": "unknown",
+   "example": "eth01"
+  },
+  "SrcInterfaceGuid": {
+   "shape": "unknown",
+   "example": "46ad544b-eaf0-47ef-"
+  },
+  "SrcMacAddr": {
+   "shape": "unknown",
+   "example": "06:10:9f:eb:8f:14"
+  },
+  "SrcVlanId": {
+   "shape": "unknown",
+   "example": "130"
+  },
+  "InnerVlanId": {
+   "shape": "unknown",
+   "example": "130",
+   "alias_of": "SrcVlanId"
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "SrcUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "SrcUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "SrcUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcAppName": {
+   "shape": "unknown",
+   "example": "filezilla.exe"
+  },
+  "SrcAppId": {
+   "shape": "unknown",
+   "example": "124"
+  },
+  "SrcAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "SrcProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "SrcProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "Hostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D",
+   "alias_of": "DstHostname"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "DstNatIpAddr": {
+   "shape": "ip"
+  },
+  "DstNatPortNumber": {
+   "shape": "unknown",
+   "example": "443"
+  },
+  "SrcNatIpAddr": {
+   "shape": "ip"
+  },
+  "SrcNatPortNumber": {
+   "shape": "unknown",
+   "example": "345"
+  },
+  "DvcInboundInterface": {
+   "shape": "unknown",
+   "example": "eth0"
+  },
+  "DvcOutboundInterface": {
+   "shape": "unknown",
+   "example": "Ethernet adapter Ethernet 4e"
+  },
+  "NetworkRuleName": {
+   "shape": "unknown",
+   "example": "AnyAnyDrop"
+  },
+  "NetworkRuleNumber": {
+   "shape": "unknown",
+   "example": "23"
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": "Tr.124"
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": "EICAR Test File"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": "Trojan"
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIpAddr": {
+   "shape": "ip"
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ASimMatchingIpAddr": {
+   "shape": "ip"
+  },
+  "ASimMatchingHostname": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimDns": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "unknown",
+   "example": "Query"
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "domain_has_any": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "Field": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Src": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "54312"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "SrcRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "SrcOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Suspicious"
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "Hostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D",
+   "alias_of": "SrcHostname"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcUserId": {
+   "shape": "unknown",
+   "example": "S-1-12-1-4141952679-1282074057-627758481-2916039507"
+  },
+  "SrcUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "SrcUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "SrcUsername"
+  },
+  "SrcUserType": {
+   "shape": "unknown",
+   "example": "Guest"
+  },
+  "SrcUserSessionId": {
+   "shape": "unknown",
+   "example": "102pTUgC3p8RIqHvzxLCHnFlg"
+  },
+  "SrcOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "SrcProcessName"
+  },
+  "SrcProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "SrcProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "Dst": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "DstIpAddr": {
+   "shape": "ip"
+  },
+  "DstGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "DstGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "DstGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "DstGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "DstGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "DstRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "DstOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Malicious"
+  },
+  "DstPortNumber": {
+   "shape": "unknown",
+   "example": "53"
+  },
+  "DstHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "DstDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DstDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DstDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "DstDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DnsQuery": {
+   "shape": "unknown",
+   "example": "www.malicious.com"
+  },
+  "Domain": {
+   "shape": "unknown",
+   "example": "www.malicious.com",
+   "alias_of": "DnsQuery"
+  },
+  "DnsQueryType": {
+   "shape": "unknown",
+   "example": "28"
+  },
+  "DnsQueryTypeName": {
+   "shape": "unknown",
+   "example": "AAAA"
+  },
+  "DnsResponseName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsResponseCodeName": {
+   "shape": "unknown",
+   "example": "NXDOMAIN",
+   "alias_of": "EventResultDetails"
+  },
+  "DnsResponseCode": {
+   "shape": "unknown",
+   "example": "3"
+  },
+  "TransactionIdHex": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkProtocol": {
+   "shape": "unknown",
+   "example": "UDP"
+  },
+  "NetworkProtocolVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsQueryClass": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsQueryClassName": {
+   "shape": "unknown",
+   "example": "IN"
+  },
+  "DnsFlags": {
+   "shape": "unknown",
+   "example": "[\"DR\"]"
+  },
+  "DnsNetworkDuration": {
+   "shape": "unknown",
+   "example": "1500"
+  },
+  "Duration": {
+   "shape": "unknown",
+   "example": "1500",
+   "alias_of": "DnsNetworkDuration"
+  },
+  "DnsFlagsAuthenticated": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsAuthoritative": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsCheckingDisabled": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsRecursionAvailable": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsRecursionDesired": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsTruncated": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsFlagsZ": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DnsSessionId": {
+   "shape": "unknown",
+   "example": "EB4BFA28-2EAD-4EF7-BC8A-51DF4FDF5B55"
+  },
+  "SessionId": {
+   "shape": "unknown",
+   "example": "EB4BFA28-2EAD-4EF7-BC8A-51DF4FDF5B55",
+   "alias_of": "DnsSessionId"
+  },
+  "DnsResponseIpCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "DnsResponseIpRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "DnsResponseIpCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "DnsResponseIpLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "DnsResponseIpLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "UrlCategory": {
+   "shape": "unknown",
+   "example": "Educational \\\\ Phishing"
+  },
+  "DomainCategory": {
+   "shape": "unknown",
+   "example": "Educational \\\\ Phishing",
+   "alias_of": "UrlCategory"
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": "Tr.124"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIpAddr": {
+   "shape": "ip"
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimWebSession": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "enum",
+   "values": [
+    "HTTPsession",
+    "WebServerSession",
+    "ApiRequest"
+   ]
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "enum",
+   "values": [
+    "Allow",
+    "Deny",
+    "Drop",
+    "Drop ICMP",
+    "Reset",
+    "Reset Source",
+    "Reset Destination",
+    "Encrypt",
+    "Decrypt",
+    "VPNroute"
+   ]
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkApplicationProtocol": {
+   "shape": "unknown",
+   "example": "FTP"
+  },
+  "NetworkProtocol": {
+   "shape": "unknown",
+   "example": "TCP"
+  },
+  "NetworkProtocolVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkDirection": {
+   "shape": "enum",
+   "values": [
+    "Inbound",
+    "Outbound",
+    "Local",
+    "External",
+    "NA",
+    "EndpointNetworkSession",
+    "Inbound",
+    "Outbound",
+    "Local",
+    "Listen",
+    "NA",
+    "Listen"
+   ]
+  },
+  "NetworkDuration": {
+   "shape": "unknown",
+   "example": "1500"
+  },
+  "Duration": {
+   "shape": "unknown",
+   "example": "1500",
+   "alias_of": "NetworkDuration"
+  },
+  "NetworkIcmpType": {
+   "shape": "unknown",
+   "example": "Destination Unreachable"
+  },
+  "NetworkIcmpCode": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NetworkConnectionHistory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstBytes": {
+   "shape": "unknown",
+   "example": "32455"
+  },
+  "SrcBytes": {
+   "shape": "unknown",
+   "example": "46536"
+  },
+  "NetworkBytes": {
+   "shape": "unknown",
+   "example": "78991"
+  },
+  "DstPackets": {
+   "shape": "unknown",
+   "example": "446"
+  },
+  "SrcPackets": {
+   "shape": "unknown",
+   "example": "6478"
+  },
+  "NetworkPackets": {
+   "shape": "unknown",
+   "example": "6924"
+  },
+  "NetworkSessionId": {
+   "shape": "unknown",
+   "example": "172\\_12\\_53\\_32\\_4322\\_\\_123\\_64\\_207\\_1\\_80"
+  },
+  "SessionId": {
+   "shape": "unknown",
+   "example": "172\\_12\\_53\\_32\\_4322\\_\\_123\\_64\\_207\\_1\\_80",
+   "alias_of": "NetworkSessionId"
+  },
+  "TcpFlagsAck": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsFin": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsSyn": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsUrg": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsPsh": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsRst": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsEce": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsCwr": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TcpFlagsNs": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dst": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "DstIpAddr": {
+   "shape": "ip"
+  },
+  "DstPortNumber": {
+   "shape": "unknown",
+   "example": "443"
+  },
+  "DstHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "DstDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DstDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DstDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "DstDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DstInterfaceName": {
+   "shape": "unknown",
+   "example": "Microsoft Hyper-V Network Adapter"
+  },
+  "DstInterfaceGuid": {
+   "shape": "unknown",
+   "example": "46ad544b-eaf0-47ef-"
+  },
+  "DstMacAddr": {
+   "shape": "unknown",
+   "example": "06:10:9f:eb:8f:14"
+  },
+  "DstVlanId": {
+   "shape": "unknown",
+   "example": "130"
+  },
+  "OuterVlanId": {
+   "shape": "unknown",
+   "example": "130",
+   "alias_of": "DstVlanId"
+  },
+  "DstGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "DstGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "DstGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "DstGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "DstGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "DstDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DstUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "DstUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "DstUsername"
+  },
+  "DstUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DstUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstAppName": {
+   "shape": "unknown",
+   "example": "Facebook"
+  },
+  "DstAppId": {
+   "shape": "unknown",
+   "example": "124"
+  },
+  "DstAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DstProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "DstProcessName"
+  },
+  "DstProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "DstProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "Src": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "2335"
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcZone": {
+   "shape": "unknown",
+   "example": "Internet"
+  },
+  "SrcInterfaceName": {
+   "shape": "unknown",
+   "example": "eth01"
+  },
+  "SrcInterfaceGuid": {
+   "shape": "unknown",
+   "example": "46ad544b-eaf0-47ef-"
+  },
+  "SrcMacAddr": {
+   "shape": "unknown",
+   "example": "06:10:9f:eb:8f:14"
+  },
+  "SrcVlanId": {
+   "shape": "unknown",
+   "example": "130"
+  },
+  "InnerVlanId": {
+   "shape": "unknown",
+   "example": "130",
+   "alias_of": "SrcVlanId"
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "SrcUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "SrcUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "SrcUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcAppName": {
+   "shape": "unknown",
+   "example": "filezilla.exe"
+  },
+  "SrcAppId": {
+   "shape": "unknown",
+   "example": "124"
+  },
+  "SrcAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "SrcProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "SrcProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "Hostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D",
+   "alias_of": "DstHostname"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "DstNatIpAddr": {
+   "shape": "ip"
+  },
+  "DstNatPortNumber": {
+   "shape": "unknown",
+   "example": "443"
+  },
+  "SrcNatIpAddr": {
+   "shape": "ip"
+  },
+  "SrcNatPortNumber": {
+   "shape": "unknown",
+   "example": "345"
+  },
+  "DvcInboundInterface": {
+   "shape": "unknown",
+   "example": "eth0"
+  },
+  "DvcOutboundInterface": {
+   "shape": "unknown",
+   "example": "Ethernet adapter Ethernet 4e"
+  },
+  "NetworkRuleName": {
+   "shape": "unknown",
+   "example": "AnyAnyDrop"
+  },
+  "NetworkRuleNumber": {
+   "shape": "unknown",
+   "example": "23"
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": "Tr.124"
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": "EICAR Test File"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": "Trojan"
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIpAddr": {
+   "shape": "ip"
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ASimMatchingIpAddr": {
+   "shape": "ip"
+  },
+  "ASimMatchingHostname": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Url": {
+   "shape": "unknown",
+   "example": "https://contoso.com/fo/?k=v&amp;q=u#f"
+  },
+  "UrlCategory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "UrlOriginal": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HttpVersion": {
+   "shape": "unknown",
+   "example": "2.0"
+  },
+  "HttpRequestMethod": {
+   "shape": "unknown",
+   "example": "GET"
+  },
+  "HttpStatusCode": {
+   "shape": "unknown",
+   "example": "",
+   "alias_of": "EventResultDetails"
+  },
+  "HttpContentType": {
+   "shape": "unknown",
+   "example": "text/html; charset=ISO-8859-4"
+  },
+  "HttpContentFormat": {
+   "shape": "unknown",
+   "example": "text/html"
+  },
+  "HttpReferrer": {
+   "shape": "unknown",
+   "example": "https://developer.mozilla.org/docs"
+  },
+  "HttpUserAgent": {
+   "shape": "unknown",
+   "example": "Mozilla/5.0"
+  },
+  "UserAgent": {
+   "shape": "unknown",
+   "example": "Mozilla/5.0",
+   "alias_of": "HttpUserAgent"
+  },
+  "HttpRequestXff": {
+   "shape": "unknown",
+   "example": "120.12.41.1"
+  },
+  "HttpRequestTime": {
+   "shape": "unknown",
+   "example": "700"
+  },
+  "HttpResponseTime": {
+   "shape": "unknown",
+   "example": "800"
+  },
+  "HttpHost": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FileName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FileMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "FileSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "FileSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "FileSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "Hash": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HashType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FileSize": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FileContentType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HttpCookie": {
+   "shape": "unknown",
+   "example": "session_id=abc123; user_pref=dark_mode"
+  },
+  "HttpIsProxied": {
+   "shape": "unknown",
+   "example": "true"
+  },
+  "HttpRequestBodyBytes": {
+   "shape": "unknown",
+   "example": "1024"
+  },
+  "HttpRequestCacheControl": {
+   "shape": "unknown",
+   "example": "no-cache"
+  },
+  "HttpRequestHeaderCount": {
+   "shape": "unknown",
+   "example": "12"
+  },
+  "HttpResponseBodyBytes": {
+   "shape": "unknown",
+   "example": "8192"
+  },
+  "HttpResponseCacheControl": {
+   "shape": "unknown",
+   "example": "max-age=3600, public"
+  },
+  "HttpResponseExpires": {
+   "shape": "unknown",
+   "example": "Thu, 01 Dec 2024 16:00:00 GMT"
+  },
+  "HttpResponseHeaderCount": {
+   "shape": "unknown",
+   "example": "15"
+  }
+ },
+ "ASimFileEvent": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSubType": {
+   "shape": "enum",
+   "values": [
+    "FileCreated",
+    "Upload",
+    "Checkin",
+    "FileModified",
+    "Checkin",
+    "FileCreatedOrModified",
+    "Checkin",
+    "FileAccessed",
+    "Download",
+    "Preview",
+    "Checkout",
+    "Extended",
+    "FileDeleted",
+    "Recycled",
+    "Versions",
+    "Site"
+   ]
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Field": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFileCreationTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFileDirectory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFileExtension": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFileMimeType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFileName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FileName": {
+   "shape": "unknown",
+   "example": "",
+   "alias_of": "TargetFileName"
+  },
+  "TargetFilePath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\notepad.exe"
+  },
+  "TargetFilePathType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "FilePath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\notepad.exe",
+   "alias_of": "TargetFilePath"
+  },
+  "TargetFileMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "TargetFileSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "TargetFileSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "TargetFileSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "Hash": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HashType": {
+   "shape": "enum",
+   "values": [
+    "MD5",
+    "SHA",
+    "SHA256",
+    "SHA512",
+    "IMPHASH",
+    "Hash"
+   ]
+  },
+  "TargetFileSize": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileCreationTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileDirectory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileExtension": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileMimeType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFilePath": {
+   "shape": "unknown",
+   "example": "/etc/init.d/networking"
+  },
+  "SrcFilePathType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFileMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "SrcFileSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "SrcFileSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "SrcFileSHA512": {
+   "shape": "hash",
+   "len": 128
+  },
+  "SrcFileSize": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserId": {
+   "shape": "unknown",
+   "example": "S-1-12"
+  },
+  "ActorScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "ActorUsername"
+  },
+  "ActorUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "ActorSessionId": {
+   "shape": "unknown",
+   "example": "999"
+  },
+  "ActorUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingProcessCommandLine": {
+   "shape": "unknown",
+   "example": "\"choco.exe\" -v"
+  },
+  "ActingProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "ActingProcessName"
+  },
+  "ActingProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "ActingProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "Src": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "2335"
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "ActingAppName": {
+   "shape": "unknown",
+   "example": "Facebook"
+  },
+  "ActingAppId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HttpUserAgent": {
+   "shape": "unknown",
+   "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+  },
+  "NetworkApplicationProtocol": {
+   "shape": "unknown",
+   "example": "SMB"
+  },
+  "TargetAppName": {
+   "shape": "unknown",
+   "example": "Facebook"
+  },
+  "Application": {
+   "shape": "unknown",
+   "example": "Facebook",
+   "alias_of": "TargetAppName"
+  },
+  "TargetAppId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetOriginalAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUrl": {
+   "shape": "unknown",
+   "example": "https://onedrive.live.com/?authkey=..."
+  },
+  "Url": {
+   "shape": "unknown",
+   "example": "https://onedrive.live.com/?authkey=...",
+   "alias_of": "TargetUrl"
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": "EICAR Test File"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": "Trojan"
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFilePath": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimAuthentication": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "LogonMethod": {
+   "shape": "unknown",
+   "example": "Managed Identity"
+  },
+  "LogonProtocol": {
+   "shape": "unknown",
+   "example": "NTLM"
+  },
+  "ActorUserId": {
+   "shape": "unknown",
+   "example": "S-1-12-1-4141952679-1282074057-627758481-2916039507"
+  },
+  "ActorScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "ActorUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "ActorUserType": {
+   "shape": "unknown",
+   "example": "Guest"
+  },
+  "ActorOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorSessionId": {
+   "shape": "unknown",
+   "example": "102pTUgC3p8RIqHvzxLCHnFlg"
+  },
+  "ActingAppId": {
+   "shape": "unknown",
+   "example": "0x12ae8"
+  },
+  "ActingAppName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\svchost.exe"
+  },
+  "ActingAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingOriginalAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HttpUserAgent": {
+   "shape": "unknown",
+   "example": "Mozilla/5.0 (iPhone; CPU iPhone OS 12_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.0 Mobile/15E148 Safari/604.1"
+  },
+  "TargetUserId": {
+   "shape": "unknown",
+   "example": "00urjk4znu3BcncfY0h7"
+  },
+  "TargetUserScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserIdType": {
+   "shape": "unknown",
+   "example": "SID"
+  },
+  "TargetUsername": {
+   "shape": "unknown",
+   "example": "MarieC"
+  },
+  "TargetUsernameType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUserType": {
+   "shape": "unknown",
+   "example": "Member"
+  },
+  "TargetSessionId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "MarieC",
+   "alias_of": "TargetUsername"
+  },
+  "Src": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "2335"
+  },
+  "SrcDvcOs": {
+   "shape": "unknown",
+   "example": "Windows 10"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "SrcIsp": {
+   "shape": "unknown",
+   "example": "corpconnect"
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "Canada"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Montreal"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Quebec"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "-73.614830"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "45.505918"
+  },
+  "SrcRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "SrcOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Suspicious"
+  },
+  "TargetAppId": {
+   "shape": "unknown",
+   "example": "89162"
+  },
+  "TargetAppName": {
+   "shape": "unknown",
+   "example": "Saleforce"
+  },
+  "Application": {
+   "shape": "unknown",
+   "example": "Saleforce",
+   "alias_of": "TargetAppName"
+  },
+  "TargetAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetOriginalAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUrl": {
+   "shape": "unknown",
+   "example": "https://console.aws.amazon.com/console/home?fromtb=true&hashArgs=%23&isauthcode=true&nc2=h_ct&src=header-signin&state=hashArgsFromTB_us-east-1_7596bc16c83d260b"
+  },
+  "LogonTarget": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dst": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "TargetHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "TargetDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "TargetDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "TargetDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "TargetDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "TargetDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetIpAddr": {
+   "shape": "ip"
+  },
+  "TargetDvcOs": {
+   "shape": "unknown",
+   "example": "Windows 10"
+  },
+  "TargetPortNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "TargetGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "TargetGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "TargetGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "TargetGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "TargetRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "TargetOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Suspicious"
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIpAddr": {
+   "shape": "ip"
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimRegistryEvent": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RegistryKey": {
+   "shape": "unknown",
+   "example": "HKEY_LOCAL_MACHINE\\SOFTWARE\\MTG"
+  },
+  "RegistryValue": {
+   "shape": "unknown",
+   "example": "Path"
+  },
+  "RegistryValueType": {
+   "shape": "unknown",
+   "example": "Reg_Expand_Sz"
+  },
+  "RegistryValueData": {
+   "shape": "unknown",
+   "example": "C:\\Windows\\system32;C:\\Windows;"
+  },
+  "RegistryPreviousKey": {
+   "shape": "unknown",
+   "example": "HKEY_LOCAL_MACHINE\\SOFTWARE\\MTG"
+  },
+  "RegistryPreviousValue": {
+   "shape": "unknown",
+   "example": "Path"
+  },
+  "RegistryPreviousValueType": {
+   "shape": "unknown",
+   "example": "Reg_Expand_Sz"
+  },
+  "RegistryPreviousValueData": {
+   "shape": "unknown",
+   "example": "C:\\Windows\\system32;C:\\Windows;"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "CONTOSO\\WIN-GG82ULGC9GO$",
+   "alias_of": "ActorUsername"
+  },
+  "Process": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe",
+   "alias_of": "ActingProcessName"
+  },
+  "ActorUsername": {
+   "shape": "unknown",
+   "example": "CONTOSO\\WIN-GG82ULGC9GO$"
+  },
+  "ActorUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "ActorUserId": {
+   "shape": "unknown",
+   "example": "S-1-5-18"
+  },
+  "ActorScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserIdType": {
+   "shape": "unknown",
+   "example": "SID"
+  },
+  "ActorSessionId": {
+   "shape": "unknown",
+   "example": "999"
+  },
+  "ActingProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "ActingProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "ActingProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "ParentProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\explorer.exe"
+  },
+  "ParentProcessId": {
+   "shape": "unknown",
+   "example": "48610176"
+  },
+  "ParentProcessGuid": {
+   "shape": "unknown",
+   "example": "EF3BD0BD-2B74-60C5-AF5C-010000001E00"
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": "EICAR Test File"
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": "Trojan"
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HKEY_LOCAL_MACHINE": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Reg_None": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Reg_Expand_Sz": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Reg_DWord": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "ASimAuditEvent": {
+  "EventMessage": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventCount": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventStartTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventEndTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventType": {
+   "shape": "enum",
+   "values": [
+    "Set",
+    "Read",
+    "Create",
+    "Delete",
+    "Execute",
+    "Install",
+    "Clear",
+    "Enable",
+    "Disable",
+    "Initialize",
+    "Start",
+    "Stop",
+    "Other",
+    "Other",
+    "EventType",
+    "Other"
+   ]
+  },
+  "EventSubType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventResult": {
+   "shape": "unknown",
+   "example": "Success"
+  },
+  "EventResultDetails": {
+   "shape": "unknown",
+   "example": "NXDOMAIN"
+  },
+  "EventUid": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalUid": {
+   "shape": "unknown",
+   "example": "69f37748-ddcd-4331-bf0f-b137f1ea83b"
+  },
+  "EventOriginalType": {
+   "shape": "unknown",
+   "example": "4624"
+  },
+  "EventOriginalSubType": {
+   "shape": "unknown",
+   "example": "2"
+  },
+  "EventOriginalResultDetails": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOriginalSeverity": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventProduct": {
+   "shape": "unknown",
+   "example": "Sysmon"
+  },
+  "EventProductVersion": {
+   "shape": "unknown",
+   "example": "12.1"
+  },
+  "EventVendor": {
+   "shape": "unknown",
+   "example": "Microsoft"
+  },
+  "EventSchema": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventSchemaVersion": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventReportUrl": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "EventOwner": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Dvc": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcIpAddr": {
+   "shape": "ip"
+  },
+  "DvcHostname": {
+   "shape": "unknown",
+   "example": "ContosoDc"
+  },
+  "DvcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "DvcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "DvcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "DvcId": {
+   "shape": "unknown",
+   "example": "41502da5-21b7-48ec-81c9-baeea8d7d669"
+  },
+  "DvcIdType": {
+   "shape": "enum",
+   "values": [
+    "AzureResourceId",
+    "MDEid",
+    "MD4IoTid",
+    "VMConnectionId",
+    "AwsVpcId",
+    "VectraId",
+    "AppGateId",
+    "FQDN",
+    "Other",
+    "FQDN"
+   ]
+  },
+  "DvcMacAddr": {
+   "shape": "unknown",
+   "example": "00:1B:44:11:3A:B7"
+  },
+  "DvcZone": {
+   "shape": "unknown",
+   "example": "Dmz"
+  },
+  "DvcOs": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "DvcOsVersion": {
+   "shape": "unknown",
+   "example": "10"
+  },
+  "DvcAction": {
+   "shape": "unknown",
+   "example": "Blocked"
+  },
+  "DvcOriginalAction": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcInterface": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "DvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "AdditionalFields": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Class": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Operation": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Object": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ObjectId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ObjectType": {
+   "shape": "enum",
+   "values": [
+    "Cloud Resource",
+    "Configuration Atom",
+    "Policy Rule",
+    "Event Log",
+    "Scheduled Task",
+    "Service",
+    "Directory Service Object",
+    "Other"
+   ]
+  },
+  "OriginalObjectType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "OldValue": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "NewValue": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Value": {
+   "shape": "unknown",
+   "example": "",
+   "alias_of": "NewValue"
+  },
+  "ValueType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserId": {
+   "shape": "unknown",
+   "example": "S-1-12-1-4141952679-1282074057-627758481-2916039507"
+  },
+  "ActorScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUserIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorUsername": {
+   "shape": "unknown",
+   "example": "AlbertE"
+  },
+  "User": {
+   "shape": "unknown",
+   "example": "AlbertE",
+   "alias_of": "ActorUsername"
+  },
+  "ActorUsernameType": {
+   "shape": "unknown",
+   "example": "Windows"
+  },
+  "ActorUserType": {
+   "shape": "unknown",
+   "example": "Guest"
+  },
+  "ActorOriginalUserType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActorSessionId": {
+   "shape": "unknown",
+   "example": "102pTUgC3p8RIqHvzxLCHnFlg"
+  },
+  "TargetAppId": {
+   "shape": "unknown",
+   "example": "89162"
+  },
+  "TargetAppName": {
+   "shape": "unknown",
+   "example": "Exchange 365"
+  },
+  "Application": {
+   "shape": "unknown",
+   "example": "Exchange 365",
+   "alias_of": "TargetAppName"
+  },
+  "TargetAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetOriginalAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetUrl": {
+   "shape": "unknown",
+   "example": "https://console.aws.amazon.com/console/home?fromtb=true&hashArgs=%23&isauthcode=true&nc2=h_ct&src=header-signin&state=hashArgsFromTB_us-east-1_7596bc16c83d260b"
+  },
+  "Dst": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "TargetHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "TargetDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "TargetDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "TargetDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "TargetDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "TargetDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetIpAddr": {
+   "shape": "ip"
+  },
+  "TargetDvcOs": {
+   "shape": "unknown",
+   "example": "Windows 10"
+  },
+  "TargetPortNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "TargetGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "TargetGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "TargetGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "TargetGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "TargetGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "TargetRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "TargetOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Suspicious"
+  },
+  "ActingAppId": {
+   "shape": "unknown",
+   "example": "0x12ae8"
+  },
+  "ActingAppName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\svchost.exe"
+  },
+  "ActingAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ActingOriginalAppType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "HttpUserAgent": {
+   "shape": "unknown",
+   "example": "Mozilla/5.0 (iPhone; CPU iPhone OS 12_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.0 Mobile/15E148 Safari/604.1"
+  },
+  "Src": {
+   "shape": "unknown",
+   "example": "192.168.12.1"
+  },
+  "SrcIpAddr": {
+   "shape": "ip"
+  },
+  "IpAddr": {
+   "shape": "ip",
+   "alias_of": "SrcIpAddr"
+  },
+  "SrcPortNumber": {
+   "shape": "unknown",
+   "example": "2335"
+  },
+  "SrcHostname": {
+   "shape": "unknown",
+   "example": "DESKTOP-1282V4D"
+  },
+  "SrcDomain": {
+   "shape": "unknown",
+   "example": "Contoso"
+  },
+  "SrcDomainType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcFQDN": {
+   "shape": "unknown",
+   "example": "Contoso\\DESKTOP-1282V4D"
+  },
+  "SrcDescription": {
+   "shape": "unknown",
+   "example": "Primary Domain Controller"
+  },
+  "SrcDvcId": {
+   "shape": "unknown",
+   "example": "ac7e9755-8eae-4ffc-8a02-50ed7a2216c3"
+  },
+  "SrcDvcScopeId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcScope": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDvcIdType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcDeviceType": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "SrcGeoCountry": {
+   "shape": "unknown",
+   "example": "USA"
+  },
+  "SrcGeoRegion": {
+   "shape": "unknown",
+   "example": "Vermont"
+  },
+  "SrcGeoCity": {
+   "shape": "unknown",
+   "example": "Burlington"
+  },
+  "SrcGeoLatitude": {
+   "shape": "unknown",
+   "example": "44.475833"
+  },
+  "SrcGeoLongitude": {
+   "shape": "unknown",
+   "example": "73.211944"
+  },
+  "SrcRiskLevel": {
+   "shape": "unknown",
+   "example": "90"
+  },
+  "SrcOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": "Suspicious"
+  },
+  "RuleName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "RuleNumber": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "Rule": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatId": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatName": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatCategory": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalRiskLevel": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatOriginalConfidence": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIsActive": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatFirstReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatLastReportedTime": {
+   "shape": "unknown",
+   "example": ""
+  },
+  "ThreatIpAddr": {
+   "shape": "ip"
+  },
+  "ThreatField": {
+   "shape": "unknown",
+   "example": ""
+  }
+ },
+ "AuditLogs": {
+  "AADOperationType": {
+   "shape": "unknown"
+  },
+  "AADTenantId": {
+   "shape": "unknown"
+  },
+  "ActivityDateTime": {
+   "shape": "unknown"
+  },
+  "ActivityDisplayName": {
+   "shape": "unknown"
+  },
+  "AdditionalDetails": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "Category": {
+   "shape": "unknown"
+  },
+  "CorrelationId": {
+   "shape": "unknown"
+  },
+  "DurationMs": {
+   "shape": "unknown"
+  },
+  "Id": {
+   "shape": "unknown"
+  },
+  "Identity": {
+   "shape": "unknown"
+  },
+  "InitiatedBy": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "Level": {
+   "shape": "unknown"
+  },
+  "Location": {
+   "shape": "unknown"
+  },
+  "LoggedByService": {
+   "shape": "unknown"
+  },
+  "OperationName": {
+   "shape": "unknown"
+  },
+  "OperationVersion": {
+   "shape": "unknown"
+  },
+  "Resource": {
+   "shape": "unknown"
+  },
+  "ResourceGroup": {
+   "shape": "unknown"
+  },
+  "ResourceId": {
+   "shape": "unknown"
+  },
+  "ResourceProvider": {
+   "shape": "unknown"
+  },
+  "Result": {
+   "shape": "unknown"
+  },
+  "ResultDescription": {
+   "shape": "unknown"
+  },
+  "ResultReason": {
+   "shape": "unknown"
+  },
+  "ResultSignature": {
+   "shape": "unknown"
+  },
+  "ResultType": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TargetResources": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "AWSCloudTrail": {
+  "AdditionalEventData": {
+   "shape": "unknown"
+  },
+  "APIVersion": {
+   "shape": "unknown"
+  },
+  "AwsEventId": {
+   "shape": "unknown"
+  },
+  "AWSRegion": {
+   "shape": "unknown"
+  },
+  "AwsRequestId": {
+   "shape": "unknown"
+  },
+  "AwsRequestId_": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "Category": {
+   "shape": "unknown"
+  },
+  "CidrIp": {
+   "shape": "unknown"
+  },
+  "CipherSuite": {
+   "shape": "unknown"
+  },
+  "ClientProvidedHostHeader": {
+   "shape": "unknown"
+  },
+  "DestinationPort": {
+   "shape": "unknown"
+  },
+  "EC2RoleDelivery": {
+   "shape": "unknown"
+  },
+  "ErrorCode": {
+   "shape": "unknown"
+  },
+  "ErrorMessage": {
+   "shape": "unknown"
+  },
+  "EventName": {
+   "shape": "unknown"
+  },
+  "EventSource": {
+   "shape": "unknown"
+  },
+  "EventTypeName": {
+   "shape": "unknown"
+  },
+  "EventVersion": {
+   "shape": "unknown"
+  },
+  "IpProtocol": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "ManagementEvent": {
+   "shape": "unknown"
+  },
+  "OperationName": {
+   "shape": "unknown"
+  },
+  "ReadOnly": {
+   "shape": "unknown"
+  },
+  "RecipientAccountId": {
+   "shape": "unknown"
+  },
+  "RequestParameters": {
+   "shape": "unknown"
+  },
+  "Resources": {
+   "shape": "unknown"
+  },
+  "ResponseElements": {
+   "shape": "unknown"
+  },
+  "ServiceEventDetails": {
+   "shape": "unknown"
+  },
+  "SessionCreationDate": {
+   "shape": "unknown"
+  },
+  "SessionIssuerAccountId": {
+   "shape": "unknown"
+  },
+  "SessionIssuerArn": {
+   "shape": "unknown"
+  },
+  "SessionIssuerPrincipalId": {
+   "shape": "unknown"
+  },
+  "SessionIssuerType": {
+   "shape": "unknown"
+  },
+  "SessionIssuerUserName": {
+   "shape": "unknown"
+  },
+  "SessionMfaAuthenticated": {
+   "shape": "unknown"
+  },
+  "SharedEventId": {
+   "shape": "unknown"
+  },
+  "SourceIpAddress": {
+   "shape": "unknown"
+  },
+  "SourcePort": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "TlsVersion": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UserAgent": {
+   "shape": "unknown"
+  },
+  "UserIdentityAccessKeyId": {
+   "shape": "unknown"
+  },
+  "UserIdentityAccountId": {
+   "shape": "unknown"
+  },
+  "UserIdentityArn": {
+   "shape": "unknown"
+  },
+  "UserIdentityInvokedBy": {
+   "shape": "unknown"
+  },
+  "UserIdentityPrincipalid": {
+   "shape": "unknown"
+  },
+  "UserIdentityStoreArn": {
+   "shape": "unknown"
+  },
+  "UserIdentityType": {
+   "shape": "unknown"
+  },
+  "UserIdentityUserId": {
+   "shape": "unknown"
+  },
+  "UserIdentityUserName": {
+   "shape": "unknown"
+  },
+  "VpcEndpointId": {
+   "shape": "unknown"
+  }
+ },
+ "AzureActivity": {
+  "ActivityStatus": {
+   "shape": "unknown"
+  },
+  "ActivityStatusValue": {
+   "shape": "unknown"
+  },
+  "ActivitySubstatus": {
+   "shape": "unknown"
+  },
+  "ActivitySubstatusValue": {
+   "shape": "unknown"
+  },
+  "Authorization": {
+   "shape": "unknown"
+  },
+  "Authorization_d": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "Caller": {
+   "shape": "unknown"
+  },
+  "CallerIpAddress": {
+   "shape": "unknown"
+  },
+  "Category": {
+   "shape": "unknown"
+  },
+  "CategoryValue": {
+   "shape": "unknown"
+  },
+  "Claims": {
+   "shape": "unknown"
+  },
+  "Claims_d": {
+   "shape": "unknown"
+  },
+  "CorrelationId": {
+   "shape": "unknown"
+  },
+  "EventDataId": {
+   "shape": "unknown"
+  },
+  "EventSubmissionTimestamp": {
+   "shape": "unknown"
+  },
+  "Hierarchy": {
+   "shape": "unknown"
+  },
+  "HTTPRequest": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "Level": {
+   "shape": "unknown"
+  },
+  "OperationId": {
+   "shape": "unknown"
+  },
+  "OperationName": {
+   "shape": "unknown"
+  },
+  "OperationNameValue": {
+   "shape": "unknown"
+  },
+  "Properties": {
+   "shape": "unknown"
+  },
+  "Properties_d": {
+   "shape": "unknown"
+  },
+  "Resource": {
+   "shape": "unknown"
+  },
+  "ResourceGroup": {
+   "shape": "unknown"
+  },
+  "ResourceId": {
+   "shape": "unknown"
+  },
+  "_ResourceId": {
+   "shape": "unknown"
+  },
+  "ResourceProvider": {
+   "shape": "unknown"
+  },
+  "ResourceProviderValue": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "SubscriptionId": {
+   "shape": "unknown"
+  },
+  "_SubscriptionId": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "CloudAppEvents": {
+  "AccountDisplayName": {
+   "shape": "unknown"
+  },
+  "AccountId": {
+   "shape": "unknown"
+  },
+  "AccountObjectId": {
+   "shape": "unknown"
+  },
+  "AccountType": {
+   "shape": "unknown"
+  },
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "ActivityObjects": {
+   "shape": "unknown"
+  },
+  "ActivityType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppInstanceId": {
+   "shape": "unknown"
+  },
+  "Application": {
+   "shape": "unknown"
+  },
+  "ApplicationId": {
+   "shape": "unknown"
+  },
+  "AuditSource": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "City": {
+   "shape": "unknown"
+  },
+  "CountryCode": {
+   "shape": "unknown"
+  },
+  "DeviceType": {
+   "shape": "unknown"
+  },
+  "IPAddress": {
+   "shape": "unknown"
+  },
+  "IPCategory": {
+   "shape": "unknown"
+  },
+  "IPTags": {
+   "shape": "unknown"
+  },
+  "IsAdminOperation": {
+   "shape": "unknown"
+  },
+  "IsAnonymousProxy": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsExternalUser": {
+   "shape": "unknown"
+  },
+  "IsImpersonated": {
+   "shape": "unknown"
+  },
+  "ISP": {
+   "shape": "unknown"
+  },
+  "LastSeenForUser": {
+   "shape": "unknown"
+  },
+  "OAuthAppId": {
+   "shape": "unknown"
+  },
+  "ObjectId": {
+   "shape": "unknown"
+  },
+  "ObjectName": {
+   "shape": "unknown"
+  },
+  "ObjectType": {
+   "shape": "unknown"
+  },
+  "OSPlatform": {
+   "shape": "unknown"
+  },
+  "RawEventData": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SessionData": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UncommonForUser": {
+   "shape": "unknown"
+  },
+  "UserAgent": {
+   "shape": "unknown"
+  },
+  "UserAgentTags": {
+   "shape": "unknown"
+  }
+ },
+ "CommonSecurityLog": {
+  "Activity": {
+   "shape": "unknown"
+  },
+  "AdditionalExtensions": {
+   "shape": "unknown"
+  },
+  "ApplicationProtocol": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CollectorHostName": {
+   "shape": "unknown"
+  },
+  "CommunicationDirection": {
+   "shape": "unknown"
+  },
+  "Computer": {
+   "shape": "unknown"
+  },
+  "DestinationDnsDomain": {
+   "shape": "unknown"
+  },
+  "DestinationHostName": {
+   "shape": "unknown"
+  },
+  "DestinationIP": {
+   "shape": "unknown"
+  },
+  "DestinationMACAddress": {
+   "shape": "unknown"
+  },
+  "DestinationNTDomain": {
+   "shape": "unknown"
+  },
+  "DestinationPort": {
+   "shape": "unknown"
+  },
+  "DestinationProcessId": {
+   "shape": "unknown"
+  },
+  "DestinationProcessName": {
+   "shape": "unknown"
+  },
+  "DestinationServiceName": {
+   "shape": "unknown"
+  },
+  "DestinationTranslatedAddress": {
+   "shape": "unknown"
+  },
+  "DestinationTranslatedPort": {
+   "shape": "unknown"
+  },
+  "DestinationUserID": {
+   "shape": "unknown"
+  },
+  "DestinationUserName": {
+   "shape": "unknown"
+  },
+  "DestinationUserPrivileges": {
+   "shape": "unknown"
+  },
+  "DeviceAction": {
+   "shape": "unknown"
+  },
+  "DeviceAddress": {
+   "shape": "unknown"
+  },
+  "DeviceCustomDate1": {
+   "shape": "unknown"
+  },
+  "DeviceCustomDate1Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomDate2": {
+   "shape": "unknown"
+  },
+  "DeviceCustomDate2Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint1": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint1Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint2": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint2Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint3": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint3Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint4": {
+   "shape": "unknown"
+  },
+  "DeviceCustomFloatingPoint4Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address1": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address1Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address2": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address2Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address3": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address3Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address4": {
+   "shape": "unknown"
+  },
+  "DeviceCustomIPv6Address4Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber1": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber1Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber2": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber2Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber3": {
+   "shape": "unknown"
+  },
+  "DeviceCustomNumber3Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString1": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString1Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString2": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString2Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString3": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString3Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString4": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString4Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString5": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString5Label": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString6": {
+   "shape": "unknown"
+  },
+  "DeviceCustomString6Label": {
+   "shape": "unknown"
+  },
+  "DeviceDnsDomain": {
+   "shape": "unknown"
+  },
+  "DeviceEventCategory": {
+   "shape": "unknown"
+  },
+  "DeviceEventClassID": {
+   "shape": "unknown"
+  },
+  "DeviceExternalID": {
+   "shape": "unknown"
+  },
+  "DeviceFacility": {
+   "shape": "unknown"
+  },
+  "DeviceInboundInterface": {
+   "shape": "unknown"
+  },
+  "DeviceMacAddress": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "DeviceNtDomain": {
+   "shape": "unknown"
+  },
+  "DeviceOutboundInterface": {
+   "shape": "unknown"
+  },
+  "DevicePayloadId": {
+   "shape": "unknown"
+  },
+  "DeviceProduct": {
+   "shape": "unknown"
+  },
+  "DeviceTimeZone": {
+   "shape": "unknown"
+  },
+  "DeviceTranslatedAddress": {
+   "shape": "unknown"
+  },
+  "DeviceVendor": {
+   "shape": "unknown"
+  },
+  "DeviceVersion": {
+   "shape": "unknown"
+  },
+  "EndTime": {
+   "shape": "unknown"
+  },
+  "EventCount": {
+   "shape": "unknown"
+  },
+  "EventOutcome": {
+   "shape": "unknown"
+  },
+  "EventType": {
+   "shape": "unknown"
+  },
+  "ExternalID": {
+   "shape": "unknown"
+  },
+  "ExtID": {
+   "shape": "unknown"
+  },
+  "FieldDeviceCustomNumber1": {
+   "shape": "unknown"
+  },
+  "FieldDeviceCustomNumber2": {
+   "shape": "unknown"
+  },
+  "FieldDeviceCustomNumber3": {
+   "shape": "unknown"
+  },
+  "FileCreateTime": {
+   "shape": "unknown"
+  },
+  "FileHash": {
+   "shape": "unknown"
+  },
+  "FileID": {
+   "shape": "unknown"
+  },
+  "FileModificationTime": {
+   "shape": "unknown"
+  },
+  "FileName": {
+   "shape": "unknown"
+  },
+  "FilePath": {
+   "shape": "unknown"
+  },
+  "FilePermission": {
+   "shape": "unknown"
+  },
+  "FileSize": {
+   "shape": "unknown"
+  },
+  "FileType": {
+   "shape": "unknown"
+  },
+  "FlexDate1": {
+   "shape": "unknown"
+  },
+  "FlexDate1Label": {
+   "shape": "unknown"
+  },
+  "FlexNumber1": {
+   "shape": "unknown"
+  },
+  "FlexNumber1Label": {
+   "shape": "unknown"
+  },
+  "FlexNumber2": {
+   "shape": "unknown"
+  },
+  "FlexNumber2Label": {
+   "shape": "unknown"
+  },
+  "FlexString1": {
+   "shape": "unknown"
+  },
+  "FlexString1Label": {
+   "shape": "unknown"
+  },
+  "FlexString2": {
+   "shape": "unknown"
+  },
+  "FlexString2Label": {
+   "shape": "unknown"
+  },
+  "IndicatorThreatType": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "LogSeverity": {
+   "shape": "unknown"
+  },
+  "MaliciousIP": {
+   "shape": "unknown"
+  },
+  "MaliciousIPCountry": {
+   "shape": "unknown"
+  },
+  "MaliciousIPLatitude": {
+   "shape": "unknown"
+  },
+  "MaliciousIPLongitude": {
+   "shape": "unknown"
+  },
+  "Message": {
+   "shape": "unknown"
+  },
+  "OldFileCreateTime": {
+   "shape": "unknown"
+  },
+  "OldFileHash": {
+   "shape": "unknown"
+  },
+  "OldFileID": {
+   "shape": "unknown"
+  },
+  "OldFileModificationTime": {
+   "shape": "unknown"
+  },
+  "OldFileName": {
+   "shape": "unknown"
+  },
+  "OldFilePath": {
+   "shape": "unknown"
+  },
+  "OldFilePermission": {
+   "shape": "unknown"
+  },
+  "OldFileSize": {
+   "shape": "unknown"
+  },
+  "OldFileType": {
+   "shape": "unknown"
+  },
+  "OriginalLogSeverity": {
+   "shape": "unknown"
+  },
+  "ProcessID": {
+   "shape": "unknown"
+  },
+  "ProcessName": {
+   "shape": "unknown"
+  },
+  "Protocol": {
+   "shape": "unknown"
+  },
+  "Reason": {
+   "shape": "unknown"
+  },
+  "ReceiptTime": {
+   "shape": "unknown"
+  },
+  "ReceivedBytes": {
+   "shape": "unknown"
+  },
+  "RemoteIP": {
+   "shape": "unknown"
+  },
+  "RemotePort": {
+   "shape": "unknown"
+  },
+  "ReportReferenceLink": {
+   "shape": "unknown"
+  },
+  "RequestClientApplication": {
+   "shape": "unknown"
+  },
+  "RequestContext": {
+   "shape": "unknown"
+  },
+  "RequestCookies": {
+   "shape": "unknown"
+  },
+  "RequestMethod": {
+   "shape": "unknown"
+  },
+  "RequestURL": {
+   "shape": "unknown"
+  },
+  "_ResourceId": {
+   "shape": "unknown"
+  },
+  "SentBytes": {
+   "shape": "unknown"
+  },
+  "SimplifiedDeviceAction": {
+   "shape": "unknown"
+  },
+  "SourceDnsDomain": {
+   "shape": "unknown"
+  },
+  "SourceHostName": {
+   "shape": "unknown"
+  },
+  "SourceIP": {
+   "shape": "unknown"
+  },
+  "SourceMACAddress": {
+   "shape": "unknown"
+  },
+  "SourceNTDomain": {
+   "shape": "unknown"
+  },
+  "SourcePort": {
+   "shape": "unknown"
+  },
+  "SourceProcessId": {
+   "shape": "unknown"
+  },
+  "SourceProcessName": {
+   "shape": "unknown"
+  },
+  "SourceServiceName": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "SourceTranslatedAddress": {
+   "shape": "unknown"
+  },
+  "SourceTranslatedPort": {
+   "shape": "unknown"
+  },
+  "SourceUserID": {
+   "shape": "unknown"
+  },
+  "SourceUserName": {
+   "shape": "unknown"
+  },
+  "SourceUserPrivileges": {
+   "shape": "unknown"
+  },
+  "StartTime": {
+   "shape": "unknown"
+  },
+  "_SubscriptionId": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "ThreatConfidence": {
+   "shape": "unknown"
+  },
+  "ThreatDescription": {
+   "shape": "unknown"
+  },
+  "ThreatSeverity": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceEvents": {
+  "AccountDomain": {
+   "shape": "unknown"
+  },
+  "AccountName": {
+   "shape": "unknown"
+  },
+  "AccountSid": {
+   "shape": "unknown"
+  },
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CreatedProcessSessionId": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "FileName": {
+   "shape": "unknown"
+  },
+  "FileOriginIP": {
+   "shape": "unknown"
+  },
+  "FileOriginUrl": {
+   "shape": "unknown"
+  },
+  "FileSize": {
+   "shape": "unknown"
+  },
+  "FolderPath": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessLogonId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "IsProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "LocalIP": {
+   "shape": "unknown"
+  },
+  "LocalPort": {
+   "shape": "unknown"
+  },
+  "LogonId": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "MD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "ProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "ProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "ProcessId": {
+   "shape": "unknown"
+  },
+  "ProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "ProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "ProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "RegistryKey": {
+   "shape": "unknown"
+  },
+  "RegistryValueData": {
+   "shape": "unknown"
+  },
+  "RegistryValueName": {
+   "shape": "unknown"
+  },
+  "RemoteDeviceName": {
+   "shape": "unknown"
+  },
+  "RemoteIP": {
+   "shape": "unknown"
+  },
+  "RemotePort": {
+   "shape": "unknown"
+  },
+  "RemoteUrl": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "SHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceFileEvents": {
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "FileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "FileOriginIP": {
+   "shape": "unknown"
+  },
+  "FileOriginReferrerUrl": {
+   "shape": "unknown"
+  },
+  "FileOriginUrl": {
+   "shape": "unknown"
+  },
+  "FileSize": {
+   "shape": "unknown"
+  },
+  "FolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "IsAzureInfoProtectionApplied": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "MD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "PreviousFileName": {
+   "shape": "unknown"
+  },
+  "PreviousFolderPath": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "RequestAccountDomain": {
+   "shape": "unknown"
+  },
+  "RequestAccountName": {
+   "shape": "unknown"
+  },
+  "RequestAccountSid": {
+   "shape": "unknown"
+  },
+  "RequestProtocol": {
+   "shape": "unknown"
+  },
+  "RequestSourceIP": {
+   "shape": "unknown"
+  },
+  "RequestSourcePort": {
+   "shape": "unknown"
+  },
+  "SensitivityLabel": {
+   "shape": "unknown"
+  },
+  "SensitivitySubLabel": {
+   "shape": "unknown"
+  },
+  "SHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "SHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "ShareName": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceImageLoadEvents": {
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "FileName": {
+   "shape": "unknown"
+  },
+  "FileSize": {
+   "shape": "unknown"
+  },
+  "FolderPath": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "MD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "SHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceLogonEvents": {
+  "AccountDomain": {
+   "shape": "unknown"
+  },
+  "AccountName": {
+   "shape": "unknown"
+  },
+  "AccountSid": {
+   "shape": "unknown"
+  },
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "FailureReason": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "IsLocalAdmin": {
+   "shape": "unknown"
+  },
+  "LogonId": {
+   "shape": "unknown"
+  },
+  "LogonType": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "Protocol": {
+   "shape": "unknown"
+  },
+  "RemoteDeviceName": {
+   "shape": "unknown"
+  },
+  "RemoteIP": {
+   "shape": "unknown"
+  },
+  "RemoteIPType": {
+   "shape": "unknown"
+  },
+  "RemotePort": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceNetworkEvents": {
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "LocalIP": {
+   "shape": "unknown"
+  },
+  "LocalIPType": {
+   "shape": "unknown"
+  },
+  "LocalPort": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "Protocol": {
+   "shape": "unknown"
+  },
+  "RemoteIP": {
+   "shape": "unknown"
+  },
+  "RemoteIPType": {
+   "shape": "unknown"
+  },
+  "RemotePort": {
+   "shape": "unknown"
+  },
+  "RemoteUrl": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceProcessEvents": {
+  "AccountDomain": {
+   "shape": "unknown"
+  },
+  "AccountName": {
+   "shape": "unknown"
+  },
+  "AccountObjectId": {
+   "shape": "unknown"
+  },
+  "AccountSid": {
+   "shape": "unknown"
+  },
+  "AccountUpn": {
+   "shape": "unknown"
+  },
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CreatedProcessSessionId": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "FileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "FileSize": {
+   "shape": "unknown"
+  },
+  "FolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessLogonId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessSignatureStatus": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSignerType": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "IsProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "LogonId": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "MD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "ProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "ProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "ProcessId": {
+   "shape": "unknown"
+  },
+  "ProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "ProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "ProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "ProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "ProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "ProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "SHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "DeviceRegistryEvents": {
+  "ActionType": {
+   "shape": "unknown"
+  },
+  "AppGuardContainerId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountDomain": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountObjectId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountSid": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessAccountUpn": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCommandLine": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFileSize": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessFolderPath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "InitiatingProcessId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessIntegrityLevel": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessMD5": {
+   "shape": "hash",
+   "len": 32
+  },
+  "InitiatingProcessParentCreationTime": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessParentFileName": {
+   "shape": "basename",
+   "example": "cmd.exe"
+  },
+  "InitiatingProcessParentId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionDeviceName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessRemoteSessionIP": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSessionId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessSHA1": {
+   "shape": "hash",
+   "len": 40
+  },
+  "InitiatingProcessSHA256": {
+   "shape": "hash",
+   "len": 64
+  },
+  "InitiatingProcessTokenElevation": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessUniqueId": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoCompanyName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoFileDescription": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoInternalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoOriginalFileName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductName": {
+   "shape": "unknown"
+  },
+  "InitiatingProcessVersionInfoProductVersion": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInitiatingProcessRemoteSession": {
+   "shape": "unknown"
+  },
+  "MachineGroup": {
+   "shape": "unknown"
+  },
+  "PreviousRegistryKey": {
+   "shape": "unknown"
+  },
+  "PreviousRegistryValueData": {
+   "shape": "unknown"
+  },
+  "PreviousRegistryValueName": {
+   "shape": "unknown"
+  },
+  "RegistryKey": {
+   "shape": "unknown"
+  },
+  "RegistryValueData": {
+   "shape": "unknown"
+  },
+  "RegistryValueName": {
+   "shape": "unknown"
+  },
+  "RegistryValueType": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ },
+ "EmailEvents": {
+  "AdditionalFields": {
+   "shape": "unknown"
+  },
+  "AttachmentCount": {
+   "shape": "unknown"
+  },
+  "AuthenticationDetails": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "BulkComplaintLevel": {
+   "shape": "unknown"
+  },
+  "Cc": {
+   "shape": "unknown"
+  },
+  "ConfidenceLevel": {
+   "shape": "unknown"
+  },
+  "Connectors": {
+   "shape": "unknown"
+  },
+  "Context": {
+   "shape": "unknown"
+  },
+  "DeliveryAction": {
+   "shape": "unknown"
+  },
+  "DeliveryLocation": {
+   "shape": "unknown"
+  },
+  "DetectionMethods": {
+   "shape": "unknown"
+  },
+  "DistributionList": {
+   "shape": "unknown"
+  },
+  "EmailAction": {
+   "shape": "unknown"
+  },
+  "EmailActionPolicy": {
+   "shape": "unknown"
+  },
+  "EmailActionPolicyGuid": {
+   "shape": "unknown"
+  },
+  "EmailClusterId": {
+   "shape": "unknown"
+  },
+  "EmailDirection": {
+   "shape": "unknown"
+  },
+  "EmailLanguage": {
+   "shape": "unknown"
+  },
+  "EmailSize": {
+   "shape": "unknown"
+  },
+  "ExchangeTransportRule": {
+   "shape": "unknown"
+  },
+  "ForwardingInformation": {
+   "shape": "unknown"
+  },
+  "InternetMessageId": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsFirstContact": {
+   "shape": "unknown"
+  },
+  "LastEventExecutionTime": {
+   "shape": "unknown"
+  },
+  "LatestDeliveryAction": {
+   "shape": "unknown"
+  },
+  "LatestDeliveryLocation": {
+   "shape": "unknown"
+  },
+  "NetworkMessageId": {
+   "shape": "unknown"
+  },
+  "OrgLevelAction": {
+   "shape": "unknown"
+  },
+  "OrgLevelPolicy": {
+   "shape": "unknown"
+  },
+  "OriginalConfidenceLevel": {
+   "shape": "unknown"
+  },
+  "OriginalDetectionMethods": {
+   "shape": "unknown"
+  },
+  "OriginalThreatTypes": {
+   "shape": "unknown"
+  },
+  "RecipientDomain": {
+   "shape": "unknown"
+  },
+  "RecipientEmailAddress": {
+   "shape": "unknown"
+  },
+  "RecipientObjectId": {
+   "shape": "unknown"
+  },
+  "ReportId": {
+   "shape": "unknown"
+  },
+  "SenderDisplayName": {
+   "shape": "unknown"
+  },
+  "SenderFromAddress": {
+   "shape": "unknown"
+  },
+  "SenderFromDomain": {
+   "shape": "unknown"
+  },
+  "SenderIPv4": {
+   "shape": "unknown"
+  },
+  "SenderIPv6": {
+   "shape": "unknown"
+  },
+  "SenderMailFromAddress": {
+   "shape": "unknown"
+  },
+  "SenderMailFromDomain": {
+   "shape": "unknown"
+  },
+  "SenderObjectId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "Subject": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "ThreatClassification": {
+   "shape": "unknown"
+  },
+  "ThreatNames": {
+   "shape": "unknown"
+  },
+  "ThreatTypes": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "To": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UrlCount": {
+   "shape": "unknown"
+  },
+  "UserLevelAction": {
+   "shape": "unknown"
+  },
+  "UserLevelPolicy": {
+   "shape": "unknown"
+  }
+ },
+ "OfficeActivity": {
+  "AADGroupId": {
+   "shape": "unknown"
+  },
+  "AADTarget": {
+   "shape": "unknown"
+  },
+  "Activity": {
+   "shape": "unknown"
+  },
+  "Actor": {
+   "shape": "unknown"
+  },
+  "ActorContextId": {
+   "shape": "unknown"
+  },
+  "ActorIpAddress": {
+   "shape": "unknown"
+  },
+  "AddOnGuid": {
+   "shape": "unknown"
+  },
+  "AddonName": {
+   "shape": "unknown"
+  },
+  "AddOnType": {
+   "shape": "unknown"
+  },
+  "AffectedItems": {
+   "shape": "unknown"
+  },
+  "AppAccessContext": {
+   "shape": "unknown"
+  },
+  "AppDistributionMode": {
+   "shape": "unknown"
+  },
+  "AppId": {
+   "shape": "unknown"
+  },
+  "Application": {
+   "shape": "unknown"
+  },
+  "ApplicationId": {
+   "shape": "unknown"
+  },
+  "AppPoolName": {
+   "shape": "unknown"
+  },
+  "ArtifactsShared": {
+   "shape": "unknown"
+  },
+  "Attendees": {
+   "shape": "unknown"
+  },
+  "AzureActiveDirectory_EventType": {
+   "shape": "unknown"
+  },
+  "AzureADAppId": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "ChannelGuid": {
+   "shape": "unknown"
+  },
+  "ChannelName": {
+   "shape": "unknown"
+  },
+  "ChannelType": {
+   "shape": "unknown"
+  },
+  "ChatName": {
+   "shape": "unknown"
+  },
+  "ChatThreadId": {
+   "shape": "unknown"
+  },
+  "Client": {
+   "shape": "unknown"
+  },
+  "Client_IPAddress": {
+   "shape": "unknown"
+  },
+  "ClientAppId": {
+   "shape": "unknown"
+  },
+  "ClientInfoString": {
+   "shape": "unknown"
+  },
+  "ClientIP": {
+   "shape": "unknown"
+  },
+  "ClientMachineName": {
+   "shape": "unknown"
+  },
+  "ClientProcessName": {
+   "shape": "unknown"
+  },
+  "ClientVersion": {
+   "shape": "unknown"
+  },
+  "CommunicationType": {
+   "shape": "unknown"
+  },
+  "CrossMailboxOperations": {
+   "shape": "unknown"
+  },
+  "CustomEvent": {
+   "shape": "unknown"
+  },
+  "DataCenterSecurityEventType": {
+   "shape": "unknown"
+  },
+  "DestFolder": {
+   "shape": "unknown"
+  },
+  "DestinationFileExtension": {
+   "shape": "unknown"
+  },
+  "DestinationFileName": {
+   "shape": "unknown"
+  },
+  "DestinationRelativeUrl": {
+   "shape": "unknown"
+  },
+  "DestMailboxId": {
+   "shape": "unknown"
+  },
+  "DestMailboxOwnerMasterAccountSid": {
+   "shape": "unknown"
+  },
+  "DestMailboxOwnerSid": {
+   "shape": "unknown"
+  },
+  "DestMailboxOwnerUPN": {
+   "shape": "unknown"
+  },
+  "DeviceInformation": {
+   "shape": "unknown"
+  },
+  "EffectiveOrganization": {
+   "shape": "unknown"
+  },
+  "ElevationApprovedTime": {
+   "shape": "unknown"
+  },
+  "ElevationApprover": {
+   "shape": "unknown"
+  },
+  "ElevationDuration": {
+   "shape": "unknown"
+  },
+  "ElevationRequestId": {
+   "shape": "unknown"
+  },
+  "ElevationRole": {
+   "shape": "unknown"
+  },
+  "ElevationTime": {
+   "shape": "unknown"
+  },
+  "Event_Data": {
+   "shape": "unknown"
+  },
+  "EventSource": {
+   "shape": "unknown"
+  },
+  "ExtendedProperties": {
+   "shape": "unknown"
+  },
+  "ExternalAccess": {
+   "shape": "unknown"
+  },
+  "ExtraProperties": {
+   "shape": "unknown"
+  },
+  "Folder": {
+   "shape": "unknown"
+  },
+  "Folders": {
+   "shape": "unknown"
+  },
+  "GenericInfo": {
+   "shape": "unknown"
+  },
+  "InternalLogonType": {
+   "shape": "unknown"
+  },
+  "InterSystemsId": {
+   "shape": "unknown"
+  },
+  "IntraSystemId": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsJoinedFromLobby": {
+   "shape": "unknown"
+  },
+  "IsManagedDevice": {
+   "shape": "unknown"
+  },
+  "Item": {
+   "shape": "unknown"
+  },
+  "ItemName": {
+   "shape": "unknown"
+  },
+  "ItemType": {
+   "shape": "unknown"
+  },
+  "JoinTime": {
+   "shape": "unknown"
+  },
+  "LeaveTime": {
+   "shape": "unknown"
+  },
+  "ListItemUniqueId": {
+   "shape": "unknown"
+  },
+  "LoginStatus": {
+   "shape": "unknown"
+  },
+  "Logon_Type": {
+   "shape": "unknown"
+  },
+  "LogonUserDisplayName": {
+   "shape": "unknown"
+  },
+  "LogonUserSid": {
+   "shape": "unknown"
+  },
+  "MachineDomainInfo": {
+   "shape": "unknown"
+  },
+  "MachineId": {
+   "shape": "unknown"
+  },
+  "MailboxGuid": {
+   "shape": "unknown"
+  },
+  "MailboxOwnerMasterAccountSid": {
+   "shape": "unknown"
+  },
+  "MailboxOwnerSid": {
+   "shape": "unknown"
+  },
+  "MailboxOwnerUPN": {
+   "shape": "unknown"
+  },
+  "MeetingDetailId": {
+   "shape": "unknown"
+  },
+  "Members": {
+   "shape": "unknown"
+  },
+  "MessageId": {
+   "shape": "unknown"
+  },
+  "ModifiedObjectResolvedName": {
+   "shape": "unknown"
+  },
+  "ModifiedProperties": {
+   "shape": "unknown"
+  },
+  "Name": {
+   "shape": "unknown"
+  },
+  "NewValue": {
+   "shape": "unknown"
+  },
+  "OfficeId": {
+   "shape": "unknown"
+  },
+  "OfficeObjectId": {
+   "shape": "unknown"
+  },
+  "OfficeTenantId": {
+   "shape": "unknown"
+  },
+  "OfficeWorkload": {
+   "shape": "unknown"
+  },
+  "OldValue": {
+   "shape": "unknown"
+  },
+  "Operation": {
+   "shape": "unknown"
+  },
+  "OperationProperties": {
+   "shape": "unknown"
+  },
+  "OperationScope": {
+   "shape": "unknown"
+  },
+  "OrganizationId": {
+   "shape": "unknown"
+  },
+  "OrganizationName": {
+   "shape": "unknown"
+  },
+  "OriginatingServer": {
+   "shape": "unknown"
+  },
+  "Parameters": {
+   "shape": "unknown"
+  },
+  "RecordType": {
+   "shape": "unknown"
+  },
+  "_ResourceId": {
+   "shape": "unknown"
+  },
+  "ResultReasonType": {
+   "shape": "unknown"
+  },
+  "ResultStatus": {
+   "shape": "unknown"
+  },
+  "SendAsUserMailboxGuid": {
+   "shape": "unknown"
+  },
+  "SendAsUserSmtp": {
+   "shape": "unknown"
+  },
+  "SendonBehalfOfUserMailboxGuid": {
+   "shape": "unknown"
+  },
+  "SendOnBehalfOfUserSmtp": {
+   "shape": "unknown"
+  },
+  "SensitivityLabelId": {
+   "shape": "unknown"
+  },
+  "SharingType": {
+   "shape": "unknown"
+  },
+  "Site_": {
+   "shape": "unknown"
+  },
+  "Site_Url": {
+   "shape": "unknown"
+  },
+  "Source_Name": {
+   "shape": "unknown"
+  },
+  "SourceFileExtension": {
+   "shape": "unknown"
+  },
+  "SourceFileName": {
+   "shape": "unknown"
+  },
+  "SourceRecordId": {
+   "shape": "unknown"
+  },
+  "SourceRelativeUrl": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "SRPolicyId": {
+   "shape": "unknown"
+  },
+  "SRPolicyName": {
+   "shape": "unknown"
+  },
+  "SRRuleMatchDetails": {
+   "shape": "unknown"
+  },
+  "Start_Time": {
+   "shape": "unknown"
+  },
+  "_SubscriptionId": {
+   "shape": "unknown"
+  },
+  "SupportTicketId": {
+   "shape": "unknown"
+  },
+  "TabType": {
+   "shape": "unknown"
+  },
+  "TargetContextId": {
+   "shape": "unknown"
+  },
+  "TargetUserId": {
+   "shape": "unknown"
+  },
+  "TargetUserOrGroupName": {
+   "shape": "unknown"
+  },
+  "TargetUserOrGroupType": {
+   "shape": "unknown"
+  },
+  "TeamGuid": {
+   "shape": "unknown"
+  },
+  "TeamName": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UniqueSharingId": {
+   "shape": "unknown"
+  },
+  "UserAgent": {
+   "shape": "unknown"
+  },
+  "UserDomain": {
+   "shape": "unknown"
+  },
+  "UserId": {
+   "shape": "unknown"
+  },
+  "UserKey": {
+   "shape": "unknown"
+  },
+  "UserSharedWith": {
+   "shape": "unknown"
+  },
+  "UserType": {
+   "shape": "unknown"
+  }
+ },
+ "SecurityAlert": {
+  "AlertLink": {
+   "shape": "unknown"
+  },
+  "AlertName": {
+   "shape": "unknown"
+  },
+  "AlertSeverity": {
+   "shape": "unknown"
+  },
+  "AlertType": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CompromisedEntity": {
+   "shape": "unknown"
+  },
+  "ConfidenceLevel": {
+   "shape": "unknown"
+  },
+  "ConfidenceScore": {
+   "shape": "unknown"
+  },
+  "Description": {
+   "shape": "unknown"
+  },
+  "DisplayName": {
+   "shape": "unknown"
+  },
+  "EndTime": {
+   "shape": "unknown"
+  },
+  "Entities": {
+   "shape": "unknown"
+  },
+  "ExtendedLinks": {
+   "shape": "unknown"
+  },
+  "ExtendedProperties": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsIncident": {
+   "shape": "unknown"
+  },
+  "ProcessingEndTime": {
+   "shape": "unknown"
+  },
+  "ProductComponentName": {
+   "shape": "unknown"
+  },
+  "ProductName": {
+   "shape": "unknown"
+  },
+  "ProviderName": {
+   "shape": "unknown"
+  },
+  "RemediationSteps": {
+   "shape": "unknown"
+  },
+  "ResourceId": {
+   "shape": "unknown"
+  },
+  "SourceComputerId": {
+   "shape": "unknown"
+  },
+  "StartTime": {
+   "shape": "unknown"
+  },
+  "Status": {
+   "shape": "unknown"
+  },
+  "SubTechniques": {
+   "shape": "unknown"
+  },
+  "SystemAlertId": {
+   "shape": "unknown"
+  },
+  "Tactics": {
+   "shape": "unknown"
+  },
+  "Techniques": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "VendorName": {
+   "shape": "unknown"
+  },
+  "VendorOriginalId": {
+   "shape": "unknown"
+  },
+  "WorkspaceResourceGroup": {
+   "shape": "unknown"
+  },
+  "WorkspaceSubscriptionId": {
+   "shape": "unknown"
+  }
+ },
+ "SecurityEvent": {
+  "AccessMask": {
+   "shape": "unknown"
+  },
+  "Account": {
+   "shape": "unknown"
+  },
+  "AccountDomain": {
+   "shape": "unknown"
+  },
+  "AccountExpires": {
+   "shape": "unknown"
+  },
+  "AccountName": {
+   "shape": "unknown"
+  },
+  "AccountSessionIdentifier": {
+   "shape": "unknown"
+  },
+  "AccountType": {
+   "shape": "unknown"
+  },
+  "Activity": {
+   "shape": "unknown"
+  },
+  "AdditionalInfo": {
+   "shape": "unknown"
+  },
+  "AdditionalInfo2": {
+   "shape": "unknown"
+  },
+  "AllowedToDelegateTo": {
+   "shape": "unknown"
+  },
+  "Attributes": {
+   "shape": "unknown"
+  },
+  "AuditPolicyChanges": {
+   "shape": "unknown"
+  },
+  "AuditsDiscarded": {
+   "shape": "unknown"
+  },
+  "AuthenticationLevel": {
+   "shape": "unknown"
+  },
+  "AuthenticationPackageName": {
+   "shape": "unknown"
+  },
+  "AuthenticationProvider": {
+   "shape": "unknown"
+  },
+  "AuthenticationServer": {
+   "shape": "unknown"
+  },
+  "AuthenticationService": {
+   "shape": "unknown"
+  },
+  "AuthenticationType": {
+   "shape": "unknown"
+  },
+  "AzureDeploymentID": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CACertificateHash": {
+   "shape": "unknown"
+  },
+  "CalledStationID": {
+   "shape": "unknown"
+  },
+  "CallerProcessId": {
+   "shape": "unknown"
+  },
+  "CallerProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "CallingStationID": {
+   "shape": "unknown"
+  },
+  "CAPublicKeyHash": {
+   "shape": "unknown"
+  },
+  "CategoryId": {
+   "shape": "unknown"
+  },
+  "CertificateDatabaseHash": {
+   "shape": "unknown"
+  },
+  "Channel": {
+   "shape": "unknown"
+  },
+  "ClassId": {
+   "shape": "unknown"
+  },
+  "ClassName": {
+   "shape": "unknown"
+  },
+  "ClientAddress": {
+   "shape": "unknown"
+  },
+  "ClientIPAddress": {
+   "shape": "unknown"
+  },
+  "ClientName": {
+   "shape": "unknown"
+  },
+  "CommandLine": {
+   "shape": "unknown"
+  },
+  "CompatibleIds": {
+   "shape": "unknown"
+  },
+  "Computer": {
+   "shape": "unknown"
+  },
+  "Correlation": {
+   "shape": "unknown"
+  },
+  "DCDNSName": {
+   "shape": "unknown"
+  },
+  "DeviceDescription": {
+   "shape": "unknown"
+  },
+  "DeviceId": {
+   "shape": "unknown"
+  },
+  "DisplayName": {
+   "shape": "unknown"
+  },
+  "Disposition": {
+   "shape": "unknown"
+  },
+  "DomainBehaviorVersion": {
+   "shape": "unknown"
+  },
+  "DomainName": {
+   "shape": "unknown"
+  },
+  "DomainPolicyChanged": {
+   "shape": "unknown"
+  },
+  "DomainSid": {
+   "shape": "unknown"
+  },
+  "EAPType": {
+   "shape": "unknown"
+  },
+  "ElevatedToken": {
+   "shape": "unknown"
+  },
+  "ErrorCode": {
+   "shape": "unknown"
+  },
+  "EventData": {
+   "shape": "unknown"
+  },
+  "EventID": {
+   "shape": "unknown"
+  },
+  "EventLevelName": {
+   "shape": "unknown"
+  },
+  "EventRecordId": {
+   "shape": "unknown"
+  },
+  "EventSourceName": {
+   "shape": "unknown"
+  },
+  "ExtendedQuarantineState": {
+   "shape": "unknown"
+  },
+  "FailureReason": {
+   "shape": "unknown"
+  },
+  "FileHash": {
+   "shape": "unknown"
+  },
+  "FilePath": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "FilePathNoUser": {
+   "shape": "unknown"
+  },
+  "Filter": {
+   "shape": "unknown"
+  },
+  "ForceLogoff": {
+   "shape": "unknown"
+  },
+  "Fqbn": {
+   "shape": "unknown"
+  },
+  "FullyQualifiedSubjectMachineName": {
+   "shape": "unknown"
+  },
+  "FullyQualifiedSubjectUserName": {
+   "shape": "unknown"
+  },
+  "GroupMembership": {
+   "shape": "unknown"
+  },
+  "HandleId": {
+   "shape": "unknown"
+  },
+  "HardwareIds": {
+   "shape": "unknown"
+  },
+  "HomeDirectory": {
+   "shape": "unknown"
+  },
+  "HomePath": {
+   "shape": "unknown"
+  },
+  "InterfaceUuid": {
+   "shape": "unknown"
+  },
+  "IpAddress": {
+   "shape": "unknown"
+  },
+  "IpPort": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "KeyLength": {
+   "shape": "unknown"
+  },
+  "Keywords": {
+   "shape": "unknown"
+  },
+  "Level": {
+   "shape": "unknown"
+  },
+  "LmPackageName": {
+   "shape": "unknown"
+  },
+  "LocationInformation": {
+   "shape": "unknown"
+  },
+  "LockoutDuration": {
+   "shape": "unknown"
+  },
+  "LockoutObservationWindow": {
+   "shape": "unknown"
+  },
+  "LockoutThreshold": {
+   "shape": "unknown"
+  },
+  "LoggingResult": {
+   "shape": "unknown"
+  },
+  "LogonGuid": {
+   "shape": "unknown"
+  },
+  "LogonHours": {
+   "shape": "unknown"
+  },
+  "LogonID": {
+   "shape": "unknown"
+  },
+  "LogonProcessName": {
+   "shape": "unknown"
+  },
+  "LogonType": {
+   "shape": "unknown"
+  },
+  "LogonTypeName": {
+   "shape": "unknown"
+  },
+  "MachineAccountQuota": {
+   "shape": "unknown"
+  },
+  "MachineInventory": {
+   "shape": "unknown"
+  },
+  "MachineLogon": {
+   "shape": "unknown"
+  },
+  "ManagementGroupName": {
+   "shape": "unknown"
+  },
+  "MandatoryLabel": {
+   "shape": "unknown"
+  },
+  "MaxPasswordAge": {
+   "shape": "unknown"
+  },
+  "MemberName": {
+   "shape": "unknown"
+  },
+  "MemberSid": {
+   "shape": "unknown"
+  },
+  "MinPasswordAge": {
+   "shape": "unknown"
+  },
+  "MinPasswordLength": {
+   "shape": "unknown"
+  },
+  "MixedDomainMode": {
+   "shape": "unknown"
+  },
+  "NASIdentifier": {
+   "shape": "unknown"
+  },
+  "NASIPv4Address": {
+   "shape": "unknown"
+  },
+  "NASIPv6Address": {
+   "shape": "unknown"
+  },
+  "NASPort": {
+   "shape": "unknown"
+  },
+  "NASPortType": {
+   "shape": "unknown"
+  },
+  "NetworkPolicyName": {
+   "shape": "unknown"
+  },
+  "NewDate": {
+   "shape": "unknown"
+  },
+  "NewMaxUsers": {
+   "shape": "unknown"
+  },
+  "NewProcessId": {
+   "shape": "unknown"
+  },
+  "NewProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "NewRemark": {
+   "shape": "unknown"
+  },
+  "NewShareFlags": {
+   "shape": "unknown"
+  },
+  "NewTime": {
+   "shape": "unknown"
+  },
+  "NewUacValue": {
+   "shape": "unknown"
+  },
+  "NewValue": {
+   "shape": "unknown"
+  },
+  "NewValueType": {
+   "shape": "unknown"
+  },
+  "ObjectName": {
+   "shape": "unknown"
+  },
+  "ObjectServer": {
+   "shape": "unknown"
+  },
+  "ObjectType": {
+   "shape": "unknown"
+  },
+  "ObjectValueName": {
+   "shape": "unknown"
+  },
+  "OemInformation": {
+   "shape": "unknown"
+  },
+  "OldMaxUsers": {
+   "shape": "unknown"
+  },
+  "OldRemark": {
+   "shape": "unknown"
+  },
+  "OldShareFlags": {
+   "shape": "unknown"
+  },
+  "OldUacValue": {
+   "shape": "unknown"
+  },
+  "OldValue": {
+   "shape": "unknown"
+  },
+  "OldValueType": {
+   "shape": "unknown"
+  },
+  "Opcode": {
+   "shape": "unknown"
+  },
+  "OperationType": {
+   "shape": "unknown"
+  },
+  "PackageName": {
+   "shape": "unknown"
+  },
+  "ParentProcessName": {
+   "shape": "unknown"
+  },
+  "PasswordHistoryLength": {
+   "shape": "unknown"
+  },
+  "PasswordLastSet": {
+   "shape": "unknown"
+  },
+  "PasswordProperties": {
+   "shape": "unknown"
+  },
+  "PreviousDate": {
+   "shape": "unknown"
+  },
+  "PreviousTime": {
+   "shape": "unknown"
+  },
+  "PrimaryGroupId": {
+   "shape": "unknown"
+  },
+  "PrivateKeyUsageCount": {
+   "shape": "unknown"
+  },
+  "PrivilegeList": {
+   "shape": "unknown"
+  },
+  "Process": {
+   "shape": "unknown"
+  },
+  "ProcessId": {
+   "shape": "unknown"
+  },
+  "ProcessName": {
+   "shape": "win_path",
+   "example": "C:\\Windows\\System32\\cmd.exe"
+  },
+  "ProfilePath": {
+   "shape": "unknown"
+  },
+  "Properties": {
+   "shape": "unknown"
+  },
+  "ProtocolSequence": {
+   "shape": "unknown"
+  },
+  "ProxyPolicyName": {
+   "shape": "unknown"
+  },
+  "QuarantineHelpURL": {
+   "shape": "unknown"
+  },
+  "QuarantineSessionID": {
+   "shape": "unknown"
+  },
+  "QuarantineSessionIdentifier": {
+   "shape": "unknown"
+  },
+  "QuarantineState": {
+   "shape": "unknown"
+  },
+  "QuarantineSystemHealthResult": {
+   "shape": "unknown"
+  },
+  "RelativeTargetName": {
+   "shape": "unknown"
+  },
+  "RemoteIpAddress": {
+   "shape": "unknown"
+  },
+  "RemotePort": {
+   "shape": "unknown"
+  },
+  "Requester": {
+   "shape": "unknown"
+  },
+  "RequestId": {
+   "shape": "unknown"
+  },
+  "_ResourceId": {
+   "shape": "unknown"
+  },
+  "RestrictedAdminMode": {
+   "shape": "unknown"
+  },
+  "RowsDeleted": {
+   "shape": "unknown"
+  },
+  "SamAccountName": {
+   "shape": "unknown"
+  },
+  "ScriptPath": {
+   "shape": "unknown"
+  },
+  "SecurityDescriptor": {
+   "shape": "unknown"
+  },
+  "ServiceAccount": {
+   "shape": "unknown"
+  },
+  "ServiceFileName": {
+   "shape": "unknown"
+  },
+  "ServiceName": {
+   "shape": "unknown"
+  },
+  "ServiceStartType": {
+   "shape": "unknown"
+  },
+  "ServiceType": {
+   "shape": "unknown"
+  },
+  "SessionName": {
+   "shape": "unknown"
+  },
+  "ShareLocalPath": {
+   "shape": "unknown"
+  },
+  "ShareName": {
+   "shape": "unknown"
+  },
+  "SidHistory": {
+   "shape": "unknown"
+  },
+  "SourceComputerId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "Status": {
+   "shape": "unknown"
+  },
+  "StorageAccount": {
+   "shape": "unknown"
+  },
+  "SubcategoryGuid": {
+   "shape": "unknown"
+  },
+  "SubcategoryId": {
+   "shape": "unknown"
+  },
+  "Subject": {
+   "shape": "unknown"
+  },
+  "SubjectAccount": {
+   "shape": "unknown"
+  },
+  "SubjectDomainName": {
+   "shape": "unknown"
+  },
+  "SubjectKeyIdentifier": {
+   "shape": "unknown"
+  },
+  "SubjectLogonId": {
+   "shape": "unknown"
+  },
+  "SubjectMachineName": {
+   "shape": "unknown"
+  },
+  "SubjectMachineSID": {
+   "shape": "unknown"
+  },
+  "SubjectUserName": {
+   "shape": "unknown"
+  },
+  "SubjectUserSid": {
+   "shape": "unknown"
+  },
+  "_SubscriptionId": {
+   "shape": "unknown"
+  },
+  "SubStatus": {
+   "shape": "unknown"
+  },
+  "SystemProcessId": {
+   "shape": "unknown"
+  },
+  "SystemThreadId": {
+   "shape": "unknown"
+  },
+  "SystemUserId": {
+   "shape": "unknown"
+  },
+  "TableId": {
+   "shape": "unknown"
+  },
+  "TargetAccount": {
+   "shape": "unknown"
+  },
+  "TargetDomainName": {
+   "shape": "unknown"
+  },
+  "TargetInfo": {
+   "shape": "unknown"
+  },
+  "TargetLinkedLogonId": {
+   "shape": "unknown"
+  },
+  "TargetLogonGuid": {
+   "shape": "unknown"
+  },
+  "TargetLogonId": {
+   "shape": "unknown"
+  },
+  "TargetOutboundDomainName": {
+   "shape": "unknown"
+  },
+  "TargetOutboundUserName": {
+   "shape": "unknown"
+  },
+  "TargetServerName": {
+   "shape": "unknown"
+  },
+  "TargetSid": {
+   "shape": "unknown"
+  },
+  "TargetUser": {
+   "shape": "unknown"
+  },
+  "TargetUserName": {
+   "shape": "unknown"
+  },
+  "TargetUserSid": {
+   "shape": "unknown"
+  },
+  "Task": {
+   "shape": "unknown"
+  },
+  "TemplateContent": {
+   "shape": "unknown"
+  },
+  "TemplateDSObjectFQDN": {
+   "shape": "unknown"
+  },
+  "TemplateInternalName": {
+   "shape": "unknown"
+  },
+  "TemplateOID": {
+   "shape": "unknown"
+  },
+  "TemplateSchemaVersion": {
+   "shape": "unknown"
+  },
+  "TemplateVersion": {
+   "shape": "unknown"
+  },
+  "TenantId": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "TokenElevationType": {
+   "shape": "unknown"
+  },
+  "TransmittedServices": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UserAccountControl": {
+   "shape": "unknown"
+  },
+  "UserParameters": {
+   "shape": "unknown"
+  },
+  "UserPrincipalName": {
+   "shape": "unknown"
+  },
+  "UserWorkstations": {
+   "shape": "unknown"
+  },
+  "VendorIds": {
+   "shape": "unknown"
+  },
+  "Version": {
+   "shape": "unknown"
+  },
+  "VirtualAccount": {
+   "shape": "unknown"
+  },
+  "Workstation": {
+   "shape": "unknown"
+  },
+  "WorkstationName": {
+   "shape": "unknown"
+  }
+ },
+ "SigninLogs": {
+  "AADTenantId": {
+   "shape": "unknown"
+  },
+  "Agent": {
+   "shape": "unknown"
+  },
+  "AlternateSignInName": {
+   "shape": "unknown"
+  },
+  "AppDisplayName": {
+   "shape": "unknown"
+  },
+  "AppId": {
+   "shape": "unknown"
+  },
+  "AppliedConditionalAccessPolicies": {
+   "shape": "unknown"
+  },
+  "AppliedEventListeners": {
+   "shape": "unknown"
+  },
+  "AppOwnerTenantId": {
+   "shape": "unknown"
+  },
+  "AuthenticationAppDeviceDetails": {
+   "shape": "unknown"
+  },
+  "AuthenticationAppPolicyEvaluationDetails": {
+   "shape": "unknown"
+  },
+  "AuthenticationContextClassReferences": {
+   "shape": "unknown"
+  },
+  "AuthenticationDetails": {
+   "shape": "unknown"
+  },
+  "AuthenticationMethodsUsed": {
+   "shape": "unknown"
+  },
+  "AuthenticationProcessingDetails": {
+   "shape": "unknown"
+  },
+  "AuthenticationProtocol": {
+   "shape": "unknown"
+  },
+  "AuthenticationRequirement": {
+   "shape": "unknown"
+  },
+  "AuthenticationRequirementPolicies": {
+   "shape": "unknown"
+  },
+  "AuthenticatorAppLocation": {
+   "shape": "unknown"
+  },
+  "AutonomousSystemNumber": {
+   "shape": "unknown"
+  },
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "Category": {
+   "shape": "unknown"
+  },
+  "ClientAppUsed": {
+   "shape": "unknown"
+  },
+  "ClientCredentialType": {
+   "shape": "unknown"
+  },
+  "ClientSessionId": {
+   "shape": "unknown"
+  },
+  "ConditionalAccessAudiences": {
+   "shape": "unknown"
+  },
+  "ConditionalAccessPolicies": {
+   "shape": "unknown"
+  },
+  "ConditionalAccessStatus": {
+   "shape": "unknown"
+  },
+  "CorrelationId": {
+   "shape": "unknown"
+  },
+  "CreatedDateTime": {
+   "shape": "unknown"
+  },
+  "CrossTenantAccessType": {
+   "shape": "unknown"
+  },
+  "DeviceDetail": {
+   "shape": "unknown"
+  },
+  "DurationMs": {
+   "shape": "unknown"
+  },
+  "FederatedCredentialId": {
+   "shape": "unknown"
+  },
+  "FlaggedForReview": {
+   "shape": "unknown"
+  },
+  "GlobalSecureAccessIpAddress": {
+   "shape": "unknown"
+  },
+  "HomeTenantId": {
+   "shape": "unknown"
+  },
+  "HomeTenantName": {
+   "shape": "unknown"
+  },
+  "Id": {
+   "shape": "unknown"
+  },
+  "Identity": {
+   "shape": "unknown"
+  },
+  "IncomingTokenType": {
+   "shape": "unknown"
+  },
+  "IPAddress": {
+   "shape": "unknown"
+  },
+  "IPAddressFromResourceProvider": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "IsInteractive": {
+   "shape": "unknown"
+  },
+  "IsRisky": {
+   "shape": "unknown"
+  },
+  "IsTenantRestricted": {
+   "shape": "unknown"
+  },
+  "IsThroughGlobalSecureAccess": {
+   "shape": "unknown"
+  },
+  "Level": {
+   "shape": "unknown"
+  },
+  "Location": {
+   "shape": "unknown"
+  },
+  "LocationDetails": {
+   "shape": "unknown"
+  },
+  "MfaDetail": {
+   "shape": "unknown"
+  },
+  "NetworkLocationDetails": {
+   "shape": "unknown"
+  },
+  "OperationName": {
+   "shape": "unknown"
+  },
+  "OperationVersion": {
+   "shape": "unknown"
+  },
+  "OriginalRequestId": {
+   "shape": "unknown"
+  },
+  "OriginalTransferMethod": {
+   "shape": "unknown"
+  },
+  "ProcessingTimeInMilliseconds": {
+   "shape": "unknown"
+  },
+  "Resource": {
+   "shape": "unknown"
+  },
+  "ResourceDisplayName": {
+   "shape": "unknown"
+  },
+  "ResourceGroup": {
+   "shape": "unknown"
+  },
+  "ResourceId": {
+   "shape": "unknown"
+  },
+  "ResourceIdentity": {
+   "shape": "unknown"
+  },
+  "ResourceOwnerTenantId": {
+   "shape": "unknown"
+  },
+  "ResourceProvider": {
+   "shape": "unknown"
+  },
+  "ResourceServicePrincipalId": {
+   "shape": "unknown"
+  },
+  "ResourceTenantId": {
+   "shape": "unknown"
+  },
+  "ResultDescription": {
+   "shape": "unknown"
+  },
+  "ResultSignature": {
+   "shape": "unknown"
+  },
+  "ResultType": {
+   "shape": "unknown"
+  },
+  "RiskDetail": {
+   "shape": "unknown"
+  },
+  "RiskEventTypes": {
+   "shape": "unknown"
+  },
+  "RiskEventTypes_V2": {
+   "shape": "unknown"
+  },
+  "RiskLevel": {
+   "shape": "unknown"
+  },
+  "RiskLevelAggregated": {
+   "shape": "unknown"
+  },
+  "RiskLevelDuringSignIn": {
+   "shape": "unknown"
+  },
+  "RiskState": {
+   "shape": "unknown"
+  },
+  "RootActorID": {
+   "shape": "unknown"
+  },
+  "ServicePrincipalId": {
+   "shape": "unknown"
+  },
+  "ServicePrincipalName": {
+   "shape": "unknown"
+  },
+  "SessionId": {
+   "shape": "unknown"
+  },
+  "SessionLifetimePolicies": {
+   "shape": "unknown"
+  },
+  "SignInIdentifier": {
+   "shape": "unknown"
+  },
+  "SignInIdentifierType": {
+   "shape": "unknown"
+  },
+  "SourceAppClientId": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "Status": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "TokenIssuerName": {
+   "shape": "unknown"
+  },
+  "TokenIssuerType": {
+   "shape": "unknown"
+  },
+  "TokenProtectionStatusDetails": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  },
+  "UniqueTokenIdentifier": {
+   "shape": "unknown"
+  },
+  "UserAgent": {
+   "shape": "unknown"
+  },
+  "UserDisplayName": {
+   "shape": "unknown"
+  },
+  "UserId": {
+   "shape": "unknown"
+  },
+  "UserPrincipalName": {
+   "shape": "unknown"
+  },
+  "UserType": {
+   "shape": "unknown"
+  }
+ },
+ "Syslog": {
+  "_BilledSize": {
+   "shape": "unknown"
+  },
+  "CollectorHostName": {
+   "shape": "unknown"
+  },
+  "Computer": {
+   "shape": "unknown"
+  },
+  "EventTime": {
+   "shape": "unknown"
+  },
+  "Facility": {
+   "shape": "unknown"
+  },
+  "HostIP": {
+   "shape": "unknown"
+  },
+  "HostName": {
+   "shape": "unknown"
+  },
+  "_IsBillable": {
+   "shape": "unknown"
+  },
+  "ProcessID": {
+   "shape": "unknown"
+  },
+  "ProcessName": {
+   "shape": "unknown"
+  },
+  "_ResourceId": {
+   "shape": "unknown"
+  },
+  "SeverityLevel": {
+   "shape": "unknown"
+  },
+  "SourceSystem": {
+   "shape": "unknown"
+  },
+  "_SubscriptionId": {
+   "shape": "unknown"
+  },
+  "SyslogMessage": {
+   "shape": "unknown"
+  },
+  "TimeGenerated": {
+   "shape": "unknown"
+  },
+  "Type": {
+   "shape": "unknown"
+  }
+ }
+}
